@@ -27,6 +27,7 @@
 ; tube to block, M4 countersunk from inside: degrees from straight down, distance from the middle
 [let saddle-pts #[#[-40.0 -42.0] #[-13.0 -42.0] #[13.0 -42.0] #[40.0 -42.0] #[-40.0 -14.0] #[40.0 -14.0] #[-40.0 14.0] #[40.0 14.0] #[-40.0 42.0] #[-13.0 42.0] #[13.0 42.0] #[40.0 42.0]]]
 [let saddle-holes [fn [d] [fold-u [map [fn [p] [translate 0.0 [nth p 1] 0.0 [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 -80.0 [cylinder-n [/ d 2.0] 25.0 24]]]]] saddle-pts]]]]
+; COUNTERSINKS NOT DRAWN, tell the shop: 90 degree cones from the tube's inside, 8.4 across at the inner face, no flat bottom
 [let knee-tube0 [pipe [ky 0.0 0.0 T_O -56.2 56.2] [difference [ky 0.0 0.0 T_I -60.0 60.0]]
   [difference [saddle-holes 4.5]]
   [difference [translate 20.0 0.0 -70.0 [cylinder-n 8.0 20.0 32]]]]]    ; cables, down through the block
