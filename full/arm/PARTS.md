@@ -40,7 +40,7 @@ All 7075. Work on every part: quote needed.
 | Upper end block | 1 | 8 mm plate, holes in the edge | 27 |
 | Lower end block | 1 | 24 mm plate, holes in the edge | 90 |
 | Elbow plates: leg, back | 1 each | cut from sheet, 6 and 4 mm | 202 together |
-| Forearm angles a1 to a4 | 1 each | milled from bar | 205 together |
+| Forearm angles a1 to a4 | 1 each | milled from bar | 207 together |
 
 About 1.03 kg finished. **Raw metal:** about 5 kg per arm with what is milled away, estimated. At the price of [12 x 12 x 1/2 inch 7075-T651, $157.56 for 3.3 kg](https://www.speedymetals.com/p-2725-12-7075-t651-aluminum-plate.aspx), read 2026-12-26, that is about $240 per arm.
 
@@ -56,8 +56,7 @@ Lengths come from the drawings. **Buy none before the thread depths of the real 
 | --- | ---: |
 | M3x8 countersunk | 30 |
 | M3x12, countersunk 8 and cap head 8 | 16 |
-| M4x8 countersunk | 6 |
-| M4x10 countersunk, front arm plate | 8 |
+| M4x10 countersunk, front arm plate 8, bracket's rear leg 6 | 14 |
 | M4x14 countersunk | 10 |
 | M4x16 cap head | 6 |
 | M4x20, countersunk 6 and cap head 6 | 12 |
