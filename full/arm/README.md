@@ -37,10 +37,10 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 | | the same with the push reversed | 1.9 |
 | | twist, 36 N·m | 3.4 |
 | | forward, 51 N·m | 6.4 |
-| Elbow box (1.0, 0.8, 0.67 mm) (1) | arm level to the side, 3 kg | 1.6 |
-| | the same with the push reversed (1.25 mm) | 3.4 |
-| | elbow motor's full 36 N·m (1.25 mm) | 5.2 |
-| | 3 kg sideways at the hand, forearm turned 90 degrees (1.25 mm) | 2.3 |
+| Elbow box (two or three of 1.0, 0.8, 0.67 mm) (1) | arm level to the side, 3 kg | 1.6 |
+| | the same with the push reversed | 3.0 |
+| | elbow motor's full 36 N·m | 4.8 |
+| | 3 kg sideways at the hand, forearm turned 90 degrees | 3.0 |
 | | upper-arm motor's full 36 N·m, twisting | 1.9 |
 | a1, elbow to forearm motor (0.5, 0.4 mm) | lowest of 5: full motor torques and 3 kg from every side, sideways and twisting also on the finer grid | 2.5 |
 | a2, forearm motor to wrist (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 2.6 |
