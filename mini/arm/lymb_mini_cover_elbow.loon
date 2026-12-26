@@ -37,7 +37,7 @@
 [let lip [difference [at4 48.0 [bx 200.0 -20.0 -4.2 210.0 -10.0 4.2]] [difference [disc 29.1 -25.0 -10.0] [union [disc 30.3 -18.4 -13.2] [disc 31.0 -18.4 -16.4]]]]]
 
 ; ---- pads and ribs ----
-[let pad4 [fn [a] [at4 a [bx 201.0 -25.0 -2.0 208.0 -19.0 2.0]]]]        ; on the motor's housing, a = angle downwards from the arm's line
+[let pad4 [fn [a] [at4 a [bx 201.0 -25.0 -2.0 212.0 -19.0 2.0]]]]        ; on the motor's housing, a = angle downwards from the arm's line
 [let pads [fn [v] [difference [disc 28.7 -40.0 0.0] [fold [pad4 [nth v 0]] [fn [o a] [union o [pad4 a]]] v]]]]
 [let ribs [union [bx 126.0 -26.8 18.5 136.0 -25.2 40.0] [union [bx 112.0 -40.0 6.0 140.0 -36.2 7.6] [bx 128.0 -33.5 24.6 160.0 -31.9 40.0]]]]
 [let blocks [fn [z0 z1] [flat #[#[101.2 -30.3] #[107.2 -30.3] #[109.8 -33.2] #[109.8 -45.0] #[101.2 -45.0]] z0 z1]]]
@@ -63,10 +63,10 @@
 [let above [bx 90.0 -60.0 [+ zs 0.1] 220.0 60.0 60.0]]
 [let below [bx 90.0 -60.0 -60.0 220.0 60.0 [- zs 0.1]]]
 [pub let elbow-shell [difference [pocket b-lid up] [difference [union [pocket b-rear down] [pocket b-tip tip]] [difference [bore 1.05 -10.0 1.2] [difference [union way back] [intersection above
-  [union wall [union lip [intersection inside [union ribs [union [pads #[-45.0 -135.0]] [blocks -9.0 2.2]]]]]]]]]]]]
+  [union wall [union lip [intersection inside [union ribs [union [pads #[-45.0 -110.0]] [blocks -9.0 2.2]]]]]]]]]]]]
 [pub let elbow-lid [difference [bore 2.65 -60.0 -10.0] [difference [bore 1.45 -20.0 0.0] [difference [ball4 0.8]
   [union [union [tongue t-lid up 1.2] [bump b-lid up]] [intersection below [union wall [intersection inside [blocks -60.0 -8.0]]]]]]]]]
-[pub let elbow-cap [intersection [union [bx 170.0 -40.0 -10.0 210.0 -28.0 -3.0] [union [disc 30.4 -20.0 -10.0] [ball4 0.4]]] [union [union [union [tongue t-rear down 1.1] [bump b-rear down]] [union [tongue t-tip tip 1.2] [bump b-tip tip]]] [intersection below [union wall [union lip [intersection inside [pads #[90.0 135.0]]]]]]]]]
+[pub let elbow-cap [intersection [union [bx 170.0 -40.0 -10.0 210.0 -28.0 -3.0] [union [disc 30.4 -20.0 -10.0] [ball4 0.4]]] [union [union [union [tongue t-rear down 1.1] [bump b-rear down]] [union [tongue t-tip tip 1.2] [bump b-tip tip]]] [intersection below [union wall [union lip [intersection inside [pads #[90.0 100.0]]]]]]]]]
 [root elbow-shell "print"]
 [root [translate 0.0 0.0 -40.0 elbow-lid] "print"]
 [root [translate 0.0 0.0 -80.0 elbow-cap] "print"]

@@ -1,6 +1,6 @@
 // Current per limb port and from the pack, mini and full. Run:
-//   node --experimental-strip-types load.ts TRACE.booster.tsv...
-// P = positive mech / ETA + k*HOT*tau^2. Walking: K1 hardware traces, scaled. Everything else: simple statics, one time series per case.
+//   node --experimental-strip-types load.ts TRACE.tsv...
+// P = positive mech / ETA + k*HOT*tau^2. Walking: traces from another real robot, scaled. Everything else: simple statics, one time series per case.
 import { readFileSync } from 'node:fs'
 const ETA = .85, HOT = 1.3, g = 9.81, DT = .005 // ETA: gear+iron+driver (guess). HOT: copper at ~100 C against 25 C
 const k = (o: number, kt: number) => 1.5 * o / kt ** 2 * HOT

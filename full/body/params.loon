@@ -22,7 +22,7 @@
   [let t [clamp u 0.0 1.0]]
   [* t t [- 3.0 [* 2.0 t]]]]]
 
-; ---- Full variant constants (from k1_structure VARIANTS['full']) ----
+; ---- Full variant constants (from the older structure script) ----
 [let R 1.703]
 [let PLATE_T 6.35]
 [let GAP 1.0]
@@ -41,7 +41,7 @@
 [let WAIST_YAW_Z [+ Z_D0 PLATE_T GAP RS04_HL]]           ; 60.698
 [let PELVIS_TOP_Z [+ WAIST_YAW_Z RS04_HL GAP PLATE_T]]   ; 94.148
 [let WAIST_ROLL_Z0 [+ PELVIS_TOP_Z GAP RS04_R]]          ; 155.148
-[let WAIST_LEAN_Z [+ WAIST_ROLL_Z0 43.0]]                ; 198.148 (H2 differential roll+pitch centre)
+[let WAIST_LEAN_Z [+ WAIST_ROLL_Z0 43.0]]                ; 198.148 (differential roll+pitch centre)
 [let WAIST_YF 58.0]                                      ; lean pair inner face |y|
 [let WAIST_YM [+ WAIST_YF RS04_HL]]                      ; 84.10 lean pair motor centre |y|
 [let WAIST_DRUM_Y [+ WAIST_YM RS04_HL GAP PLATE_T 4.0]]  ; 121.55
