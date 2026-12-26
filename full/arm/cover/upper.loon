@@ -23,8 +23,8 @@
 [let shoulder [fn [z] [bx -19.0 19.0 25.7 38.6 [- z 1.2] [+ z 1.2]]]]
 ; cut to the wall's inside, so nothing shows
 [let hold [intersection [skin-of LOW-T16] [union [union [difference [union [corner 1.0] [corner -1.0]] tube] [union [shoulder -158.0] [shoulder -178.0]]] [rod 5.5 -28.5 39.0]]]]
-; in front of the outer plate's slanted edge
-[let rib [extrude 0.0 5.4 0.0 [sketch 0.0 19.8 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon #[18.3 -202.0 27.6 -202.0 23.4 -211.0 12.2 -211.0]]]]]]
+; in front of the outer plate's slanted edge, runs into the wall
+[let rib [intersection [skin-of LOW-T16] [extrude 0.0 5.4 0.0 [sketch 0.0 19.8 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon #[18.3 -202.0 45.0 -202.0 45.0 -211.0 12.2 -211.0]]]]]]]
 ; room for the inner elbow plate's front corner, 1.2 of wall stays
 [let nook [bx 22.0 28.35 -26.4 -20.0 -202.0 -186.0]]
 [pub let shell [difference [union nook [rod 1.25 -30.0 -13.0]] [union [union hold rib] [intersection [bx -90.0 90.0 [+ LINE 0.1] 90.0 -300.0 0.0] wall]]]]
