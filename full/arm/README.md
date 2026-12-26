@@ -9,7 +9,7 @@ Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with
 | Part | File | Per arm | Made from | Weight, all |
 | --- | --- | --- | --- | --- |
 | Shoulder bracket | `shoulder_bracket.loon` | 1 | 7075, milled | 183 g |
-| Arm plates: front, rear | `arm_plates.loon` | 1 each | 7075, milled | 131 g |
+| Arm plates: front, rear | `arm_plates.loon` | 1 each | 7075, milled | 135 g |
 | Elbow plates: leg, back | `elbow_leg.loon` | 1 each | 7075 sheet 6 and 4 mm, flat | 202 g |
 | Upper end block | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 27 g |
 | Lower end block | `small_parts.loon` | 1 | 7075, 24 mm, holes in the edge | 90 g |
@@ -33,10 +33,10 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 | Shoulder bracket (1.0, 0.71, 0.5 mm) | second shoulder motor's full 60 N·m and the arm's weight, worst direction | 2.2 |
 | | 60 N·m round the first axis | 12 |
 | | arm forward and level, 3 kg in the hand | 8.7 |
-| Arm plates, both together (1.0, 0.8, 0.5 mm) | sideways, 51 N·m | 1.6 |
-| | the same with the push reversed | 1.9 |
-| | twist, 36 N·m | 3.4 |
-| | forward, 51 N·m | 6.4 |
+| Arm plates, both together (1.0, 0.8, 0.67, 0.5, 0.4, 0.33 mm) | sideways, 51 N·m | 1.6 |
+| (1.0, 0.8, 0.67, 0.5 mm) | the same with the push reversed | 2.2 |
+| | twist, 36 N·m | 3.3 |
+| | forward, 51 N·m | 6.0 |
 | Elbow box (two or three of 1.0, 0.8, 0.67 mm) (1) | arm level to the side, 3 kg | 1.6 |
 | | the same with the push reversed | 3.0 |
 | | elbow motor's full 36 N·m | 4.8 |
@@ -48,6 +48,8 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 | a4, wrist to hand lock (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 1.8 |
 
 **Bearing pin and bush, by hand:** about 870 N, 6 MPa on the plastic bush and 6 MPa bending in the journal. Far below what either can take.
+
+**The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. The countersinks in these two plates are drawn as real cones.
 
 **a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is 0.6 wider with a beveled edge. Outside nothing changed. Both motors have 0.5 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
 

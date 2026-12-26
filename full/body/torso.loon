@@ -124,7 +124,7 @@
   [union col yoke]]]
 
 ; ---- Low-clavicle tapered chest loft (CHEST_ZB -> CLAVICLE_Z = 520 mm) ----
-; Subtle ~14% rib-to-waist V-taper, G2-smooth Booster K1-inspired pec-to-clavicle blend,
+; Subtle ~14% rib-to-waist V-taper, G2-smooth sleek pec-to-clavicle blend,
 ; and anatomical S-curve spine (gentle lumbar hollow + upper-back scapula fullness).
 [let column-chest-low [fn []
   [let H_col [- CHEST_Z1 CHEST_ZB]]
@@ -180,7 +180,7 @@
 
 ; ---- Concave-flared anatomical neck base (Z = 510 -> CHEST_NECK_Z = 536 mm) ----
 ; Cubic concave trumpet flare from wide clavicle into Ø78 -> Ø72 -> Ø78 mm (R = 39 mm ends)
-; collar at CHEST_NECK_Z, matching skul pro and human / Booster T2 / Unitree H2 curvature.
+; collar at CHEST_NECK_Z, matching skul pro and human curvature, sleek.
 [let concave-neck-flare [fn []
   [let z0 [- CLAVICLE_Z 10.0]]
   [let z1 CHEST_NECK_Z]

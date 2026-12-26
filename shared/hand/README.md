@@ -14,7 +14,7 @@
 
 Status: design only. Nothing built, bought, quoted or cut. Names locked by Cam (2026-12-16): the tool changer is **chuk** (as in a drill chuck). The line brief called it "nub",
 and earlier commits on this branch called it "knub". **knub** is now the ball end: the arm's default end effector
-when no tool is fitted, a round ball like the Booster K1's hands.
+when no tool is fitted, a plain round ball.
 
 Shop names (Cam, 2026-12-16): this doc's "mini / lymb / pro" are the shop's **lymb mini / lymb pro / lymb max**.
 gryp fits lymb pro and max; gryp mini fits lymb mini.

@@ -85,8 +85,10 @@
   [difference cable-room [difference pass [difference front-out [wall OUT 20.0]]]]
   [rearward S-REAR [pad 11.1]] [frontal S-OUT [pad 2.1]]]]]]
 [let tongue [fn [z0 z1 y1] [union [bx -36.3 57.0 z0 -33.5 62.9 z1] [bx -35.0 61.0 [+ z0 0.7] -33.6 y1 [- z1 0.7]]]]]
+; the motor's room at the top. In front, beside the ring, the wall stays: it carries the flange with the screw
+[let motor-top [difference [bx 20.0 40.0 -100.0 40.0 59.4 -50.0] [bx -28.5 46.0 -98.3 31.7 70.0 -60.0]]]
 [pub let hip-arm-in [difference [frontal S-IN sink] [fold-u #[
-  [difference [bx -28.5 46.0 -98.3 31.7 70.0 -60.0] [difference cable-room [difference pass [difference front-in [wall IN -87.0]]]]]
+  [difference motor-top [difference cable-room [difference pass [difference front-in [wall IN -87.0]]]]]
   [frontal S-IN [pad 2.05]] [tongue -120.0 -104.0 69.5] [tongue -138.0 -124.0 67.5]]]]]
 [let mir [fn [o] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]
 [pub let hip-arm-out-r [mir hip-arm-out]] [pub let hip-arm-in-r [mir hip-arm-in]]

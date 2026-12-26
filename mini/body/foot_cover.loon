@@ -64,6 +64,7 @@
 [let ZI #[-40.0 -34.0 -33.0 -32.0 -31.0 -30.0 -29.2 -28.5 -27.9 -27.3 -26.7 -26.1 -25.5 -24.9 -24.3 -23.7 -23.1 -22.4 -21.4 -20.0 -18.5 -17.0 -15.5 -14.0 -12.5 -11.0 -9.5 -8.2 -7.0 -5.9 -4.9 -4.0 -3.1 -2.2 -1.4 -0.6 0.1 0.8 1.4 2.0 2.5]]
 [let full [loft [map [fn [z] [ring [fn [x y] [< [outside x y z] 0.0]] z 15]] ZO]]]
 [let hollow [loft [map [fn [z] [ring [fn [x y] [> [deep x y z] W]] z 13]] ZI]]]
+[let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
 [let arc [fn [cu cv r a0 a1 n]
   [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
 [let ext-z [fn [pts z0 z1] [extrude 0.0 0.0 [- z1 z0] [sketch 0.0 0.0 z0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten pts]]]]]]]
@@ -78,8 +79,8 @@
   [let r [collar-r a [+ 0.2 [- 1.4 [sqrt [- 1.96 [* u u]]]]]]] #[[* r [cos [* D2R a]]] [* r [sin [* D2R a]]]]] [range 0 144]]]]]]]]
 [let opening [loft [map [fn [k] [collar-at [+ -8.05 [* 0.25 k]]]] [range 0 59]]]]
 [let wall [difference opening [difference hollow full]]]
-; ---- lips under the plate at heel and toes, 1.5 thick, 0.2 of air ----
-[let lips [intersection full [union [bx -42.0 -13.0 -34.7 -33.0 13.0 -33.2] [bx 97.5 -13.0 -34.7 106.0 13.0 -33.2]]]]
+; ---- lips under the plate at heel and toes, 1.5 thick, 0.2 of air. The rear one runs into the wall, the front one is joined to it by a block ahead of the plate, 0.6 of air ----
+[let lips [intersection full [fold-u #[[bx -46.0 -13.0 -34.7 -33.0 13.0 -33.2] [bx 97.5 -13.0 -34.7 106.0 13.0 -33.2] [bx 102.6 -13.0 -34.7 120.0 13.0 -29.0]]]]]
 ; ---- seam at x 9, two pieces 0.2 apart. Tabs of the rear piece lie on the plate, the front piece's blocks on the tabs ----
 [let XS 9.0] [let SX 13.0] [let SY 25.5]
 [let both [fn [f] [union [f 1.0] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 [f 1.0]]]]]
