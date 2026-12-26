@@ -59,8 +59,12 @@
 [let block [intersection [translate 0.0 64.8 Z_P [rotate -90.0 0.0 0.0 [cylinder-n 54.0 21.2 72]]]
   [extrude 120.0 0.0 0.0 [sketch -60.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 #[[polygon #[64.0 860.0 86.0 860.0 86.0 918.6 84.0 918.6 70.0 932.6 70.0 990.0 64.0 990.0]]]]]]]
 [let arm-solid [fold-u #[wall block [turn-lo R_A 849.0 860.0] [at-pitch [hub-body 14.0]]]]]
+; room for the turn motor. The bottom corner is round with 3, in a 1.5 deep groove outside the motor's screws, because the motor's own edge is sharp
+[let arc-pts [fn [cr cz0 r a0 a1 n] [flatten [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cr [* r [cos a]]] [+ cz0 [* r [sin a]]]]] [range 0 [+ n 1]]]]]]
+[let motor-room [translate 0.0 Y_H 0.0 [revolve 0.0 0.0 0.0 0.0 0.0 1.0 360.0 [sketch 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0
+  #[[polygon [flatten #[#[0.0 860.0 56.5 860.0 56.5 858.5] [arc-pts 58.0 861.5 3.0 -90.0 0.0 6] #[61.0 913.4 0.0 913.4]]]]]]]]]
 [let hip-arm [pipe arm-solid
-  [difference [turn-cz 61.0 860.0 913.4]]
+  [difference motor-room]
   [difference [intersection [bx -70.0 86.0 905.0 70.0 200.0 940.0] [turn-cz 61.0 900.0 945.0]]]
   [difference [turn-cz 50.0 850.0 861.0]] [difference [turn-cz 46.0 840.0 852.0]]
   [difference [at-pitch [cz 31.0 -1.0 22.0]]]
