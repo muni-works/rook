@@ -160,15 +160,14 @@ Cut at the seam. **On: front half first,** its two screws from below. Then the r
 It works out the drawing itself, without the exporter's kernel, and checks edges, surface and volume. It uses 8 threads (`PARTS`), about a minute and a half for the rear half. Front half: closed, but the tool says WRONG: 41 of 554,990 points are 0.05 to 0.1 mm off, all on the left side wall, none more. Probably the faces between two slices, which are not flat and get split into triangles.
 Rear half before the duct: closed, no edge shared by more than two triangles, 72,128 triangles. The tool says WRONG here too: at its default step 148 of 10.5 million points are 0.1 to 0.2 mm off, 3,621 are 0.05 to 0.1, none more. None over 0.05 at the screws or where a tongue runs, so it is accepted for this part. An older export was open; keep only one with 0 open edges. The biggest are inside, at the lower left near (-59, 35, 60) and (-44, 41, 61).
 
-### Rear half: two bodies in one file, for the first print only
+### Rear half: one body since 2026-12-26
 
-The drawing is one design with two named parts, `shell` and `duct`. The export doesn't join them, joining them bent some walls. So the file holds two closed bodies that overlap inside the shell's wall. As soon as they join cleanly, the file becomes one body again.
+Shell and duct used to be two overlapping bodies in one file, because joining them bent some walls. They join cleanly now, and so do the two parts in each battery holder.
 
-- **Both bodies:** closed, surfaces outwards, volume positive: shell 101.0 cm3, duct 14.1, overlap about 1.2.
-- **Two crumbs of the duct,** 0.01 mm3 each, are left in the wall of the rear screws' posts at (-40.5, ±28, 35). Harmless in the print, but a service may ask about four bodies instead of two.
-- **Overlap along the whole joint:** 0.89 mm at the least, near (-16.5, -44, 133). At least 0.85 is left to the outer skin, near (-57, ±27, 37), so the duct comes through nowhere. Checked on the two exported bodies, points every 0.25.
-- **The overlap must come out solid.** Some slicers and print services count twice-covered areas as empty, then there is a gap exactly at the joint. **Before printing: slice it and look at the layers all along the joint.** A print service has to be told: two overlapping bodies, merge them into one solid part, don't remove one. No repair function on the file, a changed file has to be measured again.
-- **Measured independently (steps of 0.25):** both closed, nothing doubled, nothing over 0.2 off. Shell 148 points between 0.1 and 0.2, duct 2,346, nearly all on its wall towards the neck. Nothing over 0.05 at the screws. sha256 of the file: 2b2a1fcaab8957d0.
+- **Shape unchanged:** lines through the old and the new file along x, y and z, 0.4 apart (holders 0.15), found nothing that differs by more than 0.02.
+- **Exported file:** closed, one body, nothing covered twice. The two crumbs of the duct in the wall of the rear screws' posts are gone. sha256 of the file: 22066bf5a984ca65.
+- **Joint:** the duct reaches at least 0.89 into the shell's wall, near (-16.5, -44, 133). At least 0.85 is left to the outer skin, near (-57, ±27, 37).
+- No repair function on the file: a changed file has to be measured again.
 
 `bowgap.rs` was the check against the support's bow and lugs, which are dropped.
 
@@ -208,7 +207,7 @@ The exported shell, arms, screws and hooks, down to the turn motor. 29 pushes, e
 
 ## Older: push along the seam with the shell's points held still (`seam_push.rs`)
 
-Calculated on the exported files, two separate bodies that touch only in the joint: tongues, ends of the tongues, and the cut faces where the halves butt. 42 spots, each push spread over 10 mm, PA12 with 1870 MPa. Screws and pegs held. All holders and the duct are in, all solves converged. Shell and duct count as one solid piece here, **so this only holds if the slicer fuses them.** Room is counted to the computer with its plugs, heat sink and NVIDIA's own 3D file, not to the frame and the small parts. Not measured on a print.
+Calculated on the exported files, two separate bodies that touch only in the joint: tongues, ends of the tongues, and the cut faces where the halves butt. 42 spots, each push spread over 10 mm, PA12 with 1870 MPa. Screws and pegs held. All holders and the duct are in, all solves converged. Shell and duct count as one solid piece here, and in the file they are. Room is counted to the computer with its plugs, heat sink and NVIDIA's own 3D file, not to the frame and the small parts. Not measured on a print.
 
 | Push | Smallest room to the computer | Goal |
 |---|---:|---|

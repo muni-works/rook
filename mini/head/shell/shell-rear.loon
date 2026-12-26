@@ -100,8 +100,7 @@
 [let pack-bar [fn [s r x0 x1] [extrude [- x1 x0] 0.0 0.0 [sketch x0 [* s 39.6] 130.2 0.0 1.0 0.0 0.0 0.0 1.0 #[[polygon [round r 24]]]]]]]
 [let pack-post [fn [s] [intersection [skin-of GROOVE] [pack-bar s 3.5 -70.0 -32.45]]]]
 [let whole [union-all [flatten #[hook-blocks #[shell [cut hook-room rib-less] [cut hook-room [difference crown cheek]] [post 1.0] [post -1.0] [rear-post 1.0] [rear-post -1.0] [socket 1.0] [socket -1.0] [pack-post 1.0] [pack-post -1.0]]]]]]
-; Two bodies in one file: the duct overlaps the shell inside its wall by about 0.8, the slicer fuses them. Joining them in the export moved walls by up to 0.8
+; Shell and duct are joined into one body. The duct reaches about 0.8 into the shell's wall
 ; shallow hollow inside, 0.3 at its middle: a hard push from the left brings this place closest to the computer
 [let hollow [extrude 10.99499 -0.31067 0.11692 [sketch -7.79750 -45.94466 124.64154 0.00000 -0.35223 -0.93591 0.03018 0.93549 -0.35207 #[[polygon #[-9.00000 1.83943 -7.58473 1.19401 -6.12358 0.66052 -4.62540 0.24221 -3.09923 -0.05841 -1.55432 -0.23951 0.00000 -0.30000 1.55432 -0.23951 3.09923 -0.05841 4.62540 0.24221 6.12358 0.66052 7.58473 1.19401 9.00000 1.83943 9.00000 6.00000 -9.00000 6.00000]]]]]]
-[root [cut [flatten #[#[way-in hollow] slots air-holes #[[bx [- SEAM_X SPLIT] -80.0 0.0 120.0 80.0 200.0] [head-room 1.0] [head-room -1.0] [nth arm-ways 0] [nth arm-ways 1] [rear-hole 1.0 2.95 20.0 SEAT_Z] [rear-hole -1.0 2.95 20.0 SEAT_Z] [rear-hole 1.0 1.7 30.0 60.0] [rear-hole -1.0 1.7 30.0 60.0] [peg-hole 1.0] [peg-hole -1.0] [pack-bar 1.0 1.25 -42.0 -30.0] [pack-bar -1.0 1.25 -42.0 -30.0]]]] whole] "print"]
-[root duct-low "print"]
+[root [union [cut [flatten #[#[way-in hollow] slots air-holes #[[bx [- SEAM_X SPLIT] -80.0 0.0 120.0 80.0 200.0] [head-room 1.0] [head-room -1.0] [nth arm-ways 0] [nth arm-ways 1] [rear-hole 1.0 2.95 20.0 SEAT_Z] [rear-hole -1.0 2.95 20.0 SEAT_Z] [rear-hole 1.0 1.7 30.0 60.0] [rear-hole -1.0 1.7 30.0 60.0] [peg-hole 1.0] [peg-hole -1.0] [pack-bar 1.0 1.25 -42.0 -30.0] [pack-bar -1.0 1.25 -42.0 -30.0]]]] whole] duct-low] "print"]

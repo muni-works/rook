@@ -7,6 +7,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 pcb=$1; out=$2; mkdir -p "$out/real" "$out/proof"
+# order.sh only takes a board whose check ran on exactly these three files
+rm -f "$out/checked.sha256"
+sum=$(cat "$pcb" nerv-pro.kicad_pro nerv-pro.kicad_dru | sha256sum)
 for d in real proof; do
   # classes in the board file would win over the project's
   sed '/^\t(net_class/,/^\t)/d' "$pcb" > "$out/$d/nerv-pro.kicad_pcb"
@@ -29,3 +32,4 @@ process.exit(errors?1:0)' "$out"
 node ../../shared/metal-check/metal.ts "$out/real/nerv-pro.kicad_pcb" nerv-pro.metal.json --parts nerv-pro.parts.json --volts nerv-pro.volts.json --filled
 node ../../shared/via-check/vias.ts "$out/real/nerv-pro.kicad_pcb" nerv-pro.current.json
 node ../../shared/thin-check/thin.ts "$out/real/nerv-pro.kicad_pcb" nerv-pro.thin.json
+echo "$sum" > "$out/checked.sha256"

@@ -139,7 +139,7 @@
  {"value": "XT30PW(2+2)-M left arm", "footprint": "AMASS_XT30PW22_M", "maker": "Amass", "mpn": "XT30PW(2+2)-M.G.B", "lcsc": "C19268030"},
  {"value": "XT30PW(2+2)-M waist", "footprint": "AMASS_XT30PW22_M", "maker": "Amass", "mpn": "XT30PW(2+2)-M.G.B", "lcsc": "C19268030"},
  {"value": "XT90PW-M pack in", "footprint": "AMASS_XT90PW_M_2026", "maker": "Amass", "mpn": "XT90PW-M.G.Y", "lcsc": "C3040689"},
- {"value": "MIDI 80A 58VDC bolted", "footprint": "Fuse_MIDI_30mm_M5", "maker": "JDT", "mpn": "0498080.J", "lcsc": "C55118131"},
+ {"value": "MIDI 80A 58VDC bolted", "footprint": "Fuse_MIDI_30mm_M5", "maker": "JDT", "mpn": "0498080.J", "lcsc": "C55118131", "hand": "bolted on, with two M5 spacers under its lugs, screws and nuts"},
  {"value": "brake resistor 2.2 to 2.4 ohm beside the battery", "footprint": "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", "maker": "Molex", "mpn": "436500200", "lcsc": "C192562"},
  {"value": "16.8 V to the head, Nano-Fit RA", "footprint": "Molex_Nano-Fit_105313-xx02_1x02_P2.50mm_Horizontal", "maker": "Molex", "mpn": "1053131102", "lcsc": "C564339"},
  {"value": "47u 6.5A", "footprint": "L_Bourns_SRP1245A", "maker": "Bourns", "mpn": "SRP1265A-470M", "lcsc": "C840530"},
