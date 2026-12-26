@@ -16,7 +16,7 @@ Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with
 | Motor ring | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 85 g |
 | Spacers, 5 kinds | `small_parts.loon` | 6 | 7075 sheet, 3, 5 and 6 mm | 85 g |
 | Bearing pin | `small_parts.loon` | 1 | 7075, turned | 24 g |
-| Forearm angles a1 to a4 | `forearm.loon` | 1 each | 7075, milled | 205 g |
+| Forearm angles a1 to a4 | `forearm.loon` | 1 each | 7075, milled | 207 g |
 
 1.03 kg per arm without screws. The goal was at most 1.8 kg. Left and right use the same parts. Only the two elbow plates differ: same cut, countersunk from the other side.
 
@@ -26,7 +26,7 @@ Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with
 
 ## Strength
 
-Peak stress in the exported part against yield: 125 MPa for 5083, 480 for 7075. Goal 1.5, missed at one spot of the elbow box and only at full motor torque. Blocks touching a clamped face are left out, they show the clamp and not the part. Grid in brackets.
+Peak stress in the exported part against yield: 125 MPa for 5083, 480 for 7075. Goal 1.5. The elbow box and a1 to a4 were calculated again on finer grids until the number stopped moving, and only with grids that fit the plate thickness. The lowest one counts. The last 1 mm beside a clamped face is left out, it shows the clamp and not the part. Grid in brackets.
 
 | Part | Load | Safety |
 | --- | --- | --- |
@@ -36,20 +36,21 @@ Peak stress in the exported part against yield: 125 MPa for 5083, 480 for 7075. 
 | Side plate (1 mm) | sideways, 51 N·m at the motor ring | 1.5 |
 | | twist, 36 N·m | 3.6 |
 | | forward, 51 N·m | 8.8 |
-| Elbow box (1.25 mm) (1) | arm level to the side, 3 kg | 2.0 |
-| | the same with the push reversed | 3.4 |
-| | elbow motor's full 36 N·m | 5.2 |
-| | 3 kg sideways at the hand, forearm turned 90 degrees | 2.3 |
-| | upper-arm motor's full 36 N·m, twisting | **1.36, below the goal** |
-| a1, elbow to forearm motor (0.9 mm) | lowest of 5: full motor torques and 3 kg from every side, two of them repeated after its hub went from 5 to 4 mm | 3.4 |
-| a2, forearm motor to wrist (0.75 mm) | lowest of 3, 14 N·m each | 2.9 |
-| a3, between the wrist motors (0.75 mm) | bending, twisting, sideways | 1.5, 1.5, 1.7 |
-| | sideways (0.9 mm, before a small bevel was added) | 1.9 |
-| a4, wrist to hand lock (0.75 mm) | lowest of 3, 14 N·m each | 1.7 |
+| Elbow box (1.0, 0.8, 0.67 mm) (1) | arm level to the side, 3 kg | 1.6 |
+| | the same with the push reversed (1.25 mm) | 3.4 |
+| | elbow motor's full 36 N·m (1.25 mm) | 5.2 |
+| | 3 kg sideways at the hand, forearm turned 90 degrees (1.25 mm) | 2.3 |
+| | upper-arm motor's full 36 N·m, twisting | 1.9 |
+| a1, elbow to forearm motor (0.5, 0.4 mm) | lowest of 5: full motor torques and 3 kg from every side, sideways and twisting also on the finer grid | 2.5 |
+| a2, forearm motor to wrist (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 2.6 |
+| a3, between the wrist motors (0.5, 0.375 mm) | bending, twisting, sideways | 1.6, 1.7, 1.9 |
+| a4, wrist to hand lock (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 1.8 |
+
+**a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is 0.6 wider with a beveled edge. Outside nothing changed. Both motors have 0.5 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
 
 The elbow motor hangs on one plate only, so a sideways load at the hand with the forearm turned 90 degrees twists that plate. It is in the table.
 
-**(1) Plates held at their screws only,** not glued to the blocks: each screw presses plate and block together in a circle of 5.2 mm radius (M4) or 6 mm (M5). The first version had 1.0 and 0.8 at the front corner of a lower block that was only 8 mm tall. Now that block is 24 mm tall with four M5 per side, and the outer plate is 6 mm instead of 5. What is left: at the upper-arm motor's full torque two points beside the front screw reach 1.36. Everything else is at 1.7 or more there.
+**(1) Plates held at their screws only,** not glued to the blocks: each screw presses plate and block together in a circle of 5.2 mm radius (M4) or 6 mm (M5). The first version had 1.0 and 0.8 at the front corner of a lower block that was only 8 mm tall. Now that block is 24 mm tall with four M5 per side, and the outer plate is 6 mm instead of 5. The rim of that circle is a perfectly sharp edge in the calculation, there the number gets worse with every finer grid (1.36, 1.06, 0.94) and says nothing about the metal. So the last 1 mm beside the rim is left out, like beside a clamp.
 
 ## Screws and threads
 
