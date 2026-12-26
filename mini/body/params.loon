@@ -6,7 +6,7 @@
 ; Frame: pelvis world frame, x fore, y left, z up, mm, degrees.
 ; Pure parametric Loon source for vcad (no Python / STL intermediaries).
 ;
-; Actuator baseline (K1-class ~1.03 m humanoid on real RobStride envelopes):
+; Actuator baseline (~1.03 m humanoid on real RobStride envelopes):
 ;   - Hip roll / hip pitch / knee: RS06 (Ø88.0 x 64.0 mm, 36 N·m peak, 0.621 kg)
 ;   - Hip yaw / waist yaw:         RS02 (Ø78.5 x 41.5 mm, 17 N·m peak, 0.380 kg)
 ;   - Dual calf ankle actuators:   RS00 (Ø57.0 x 51.0 mm, 14 N·m peak, 0.310 kg)
@@ -63,14 +63,14 @@
 [let RS03_L 56.6]
 
 ; ---- Pelvis & 1-DOF RS02 waist-yaw Z stack ----
-[let HIP_ROLL_X 5.0]                    ; exact K1 mini hip-roll fore offset
+[let HIP_ROLL_X 5.0]                    ; hip-roll fore offset
 [let HIP_ROLL_Y 48.0]                   ; 8.0 mm medial gap between L/R RS06 cans (96 - 88)
 [let HIP_ROLL_Z -30.0]                  ; RS06 occupies z in [-74.0, +14.0]
 [let WAIST_YAW_Z 38.0]                  ; RS02 occupies z in [17.25, 58.75] (+3.25 mm clear over HR)
 [let PELVIS_TOP_Z 66.0]                 ; top of pelvis deck / waist reveal collar
 [let WAIST_TOP_Z 84.0]                  ; bottom of chest skirt (18 mm waist reveal gap)
 
-; ---- Joint limits (deg, K1-inspired + Option D solid rear pelvis) ----
+; ---- Joint limits (deg, Option D solid rear pelvis) ----
 [let WAIST_YAW_LO -90.0]
 [let WAIST_YAW_HI  90.0]
 [let HIP_ROLL_LO -24.0]

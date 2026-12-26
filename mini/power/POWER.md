@@ -3,7 +3,7 @@
 Current per limb, pack current and braking energy, for sizing nerv, the pack leads and the brake.
 
 **Nothing here is measured on rose.** Three kinds of number:
-- **scaled**: joint torque and speed recorded on a Booster K1 walking at 0.3 m/s or slower, scaled by weight and height
+- **scaled**: joint torque and speed recorded on another robot of similar size, walking at 0.3 m/s or slower, scaled by weight and height
 - **calculated**: statics for an assumed motion
 - **guessed**: the motion itself is a guess
 
@@ -12,7 +12,7 @@ Treat all of it as +/-30 %. Assumed weight and height: mini 24.5 kg / 1.06 m, fu
 **The full body's numbers are too low.** Its parts add up to 60 kg, not 45, and its tables are not redone yet; [`../mass/MASS.md`](../mass/MASS.md) shows how much the main ones change. The mini tables use 24.5 kg; its parts now add up to 26.4. **Where the walking simulation has a figure, that one counts:** [`../walk/WALK.md`](../walk/WALK.md).
 
 ## A long walk sits at the limit of the mini's leg motors
-**Read this before planning any walking time.** Taken from 14 recordings of a real K1 (5 to 40 s each, walking slowly) and scaled to the mini, 24.5 kg and 1.06 m. **+-30 %, a guess. Our own robot walks in simulation since 23 December, with 8.8 N.m at the knee: [`../walk/WALK.md`](../walk/WALK.md).** Script `walk-rms.mjs`.
+**Read this before planning any walking time.** Taken from 14 recordings of that robot (5 to 40 s each, walking slowly) and scaled to the mini, 24.5 kg and 1.06 m. **+-30 %, a guess. Our own robot walks in simulation since 23 December, with 8.8 N.m at the knee: [`../walk/WALK.md`](../walk/WALK.md).** Script `walk-rms.mjs`.
 
 | Worse leg, N.m rms while walking | 11 recordings, 0 to 0.2 m/s | 3 earlier ones | Highest | Maker: stalled for good | Maker: turning, rated |
 |---|---:|---:|---:|---:|---:|
@@ -190,9 +190,9 @@ Each ankle motor, 1:1 linkage, walking slowly (scaled):
 
 ## What would shrink the +/-30 % most
 1. **RS04 and RS06 on a bench:** supply power at a few known torques, holding and moving, cold and warm. It replaces the winding resistance and the 85 % gear and driver guess.
-2. **K1 battery current recorded with its joint torques,** at normal walking speed and 500 Hz or more. It checks the whole method and covers faster walking and short spikes.
+2. **That robot's battery current recorded with its joint torques,** at normal walking speed and 500 Hz or more. It checks the whole method and covers faster walking and short spikes.
 
 ## Scripts
 `load.ts` (ports and pack), `regen.ts` (braking), `ankle.ts` (ankles, mini worst case), `split.ts` (where the walking power goes), `port-times.ts` (how long a leg port stays above a current), `reserve.ts` (walking time, stumble on a weak pack). Each takes the recordings as arguments; they are not in this repo:
-`node --experimental-strip-types load.ts TRACE.booster.tsv...`
+`node --experimental-strip-types load.ts TRACE.tsv...`
 Motor constants: Kt, rated and peak torque from the RobStride manuals; winding resistance from `arm/thermal_v10.py` and [`frog/sim/src/sizing.rs`](https://github.com/muni-works/rook/blob/mini-look-locked-2026-12-25/frog/sim/src/sizing.rs). Every motor is capped at its peak torque in `load.ts`.

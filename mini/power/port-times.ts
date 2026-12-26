@@ -1,5 +1,5 @@
-// Mini, from the K1 recordings scaled as in load.ts / regen.ts: how long one leg port stays above a current, and what walking returns to the 48 V bus.
-//   node --experimental-strip-types port-times.ts TRACE.booster.tsv...
+// Mini, from the recordings of another real robot scaled as in load.ts / regen.ts: how long one leg port stays above a current, and what walking returns to the 48 V bus.
+//   node --experimental-strip-types port-times.ts TRACE.tsv...
 import { readFileSync } from 'node:fs'
 const kk = (o: number, kt: number) => 1.5 * o / kt ** 2, ETA = .85, HOT = 1.3
 const R = [kk(.23, 1.09), kk(.23, 1.09), kk(.55, 1.22), kk(.23, 1.09)], A = kk(1.5, 1.48), PK = [36, 36, 17, 36]

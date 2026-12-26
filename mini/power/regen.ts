@@ -1,5 +1,5 @@
 // Braking energy that reaches the 48 V bus, mini and full. Run:
-//   node --experimental-strip-types regen.ts TRACE.booster.tsv...
+//   node --experimental-strip-types regen.ts TRACE.tsv...
 // Bus power = sum(tau*w + k*tau^2). Winding loss is the ONLY loss counted; gear, iron and driver losses would lower every number, so these err high.
 // Most a motor can return at speed w is w^2/4k, at tau = w/2k. More torque than that returns LESS.
 import { readFileSync } from 'node:fs'

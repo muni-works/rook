@@ -1,4 +1,4 @@
-; full_trunk.loon -- jointed assembly of rook full's native-Loon pelvis, H2 waist, and torso.
+; full_trunk.loon -- jointed assembly of rook full's native-Loon pelvis, differential waist, and torso.
 ; Validates clearances and joint limits via `vcad eval-json`, `vcad check-joint-range`,
 ; and `vcad render --photoreal`.
 ;
@@ -39,7 +39,7 @@
 [let in-waist-lean [fn [s] [translate 0.0 0.0 [- 0.0 WAIST_LEAN_Z] s]]]
 [let in-hip-roll [fn [sy s] [translate [- 0.0 HIP_ROLL_X] [- 0.0 [* sy HIP_ROLL_Y]] [- 0.0 HIP_ROLL_Z] s]]]
 
-; Virtual gimbal carrier between waist_roll and waist_pitch (coincident H2 lean centre)
+; Virtual gimbal carrier between waist_roll and waist_pitch (coincident lean centre)
 [let waist-gimbal [pipe [sphere 8.0]]]
 
 [assembly
