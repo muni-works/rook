@@ -8,7 +8,7 @@
 ; GOES ON elbow bent about 34 degrees, upper-arm cover off: strip over the motor, shell from outside, lid from the body's side
 ; HOLDS   two M3x16 screws for plastic, x 30 and -30, z -335, from the body's side. Two tongues keep the line even
 ; PRINT   PETG or ASA. Shell and lid stand on the lower end, strip on one slot edge
-[use full.arm.cover.skin.elbow_out [ELBOW-OUT]] [use full.arm.cover.skin.elbow_in [ELBOW-IN]] [use full.arm.cover.skin.elbow_t12 [ELBOW-T12]] [use full.arm.cover.skin.elbow_t16 [ELBOW-T16]] [use full.arm.cover.skin.elbow_t22 [ELBOW-T22]] [use full.arm.cover.skin.elbow_t33 [ELBOW-T33]] [use full.arm.cover.skin.elbow_t345 [ELBOW-T345]] [use full.arm.cover.skin.elbow_t465 [ELBOW-T465]] [use full.arm.cover.skin.tongues [ELBOW-F ELBOW-R]]
+[use full.arm.cover.skin.elbow_out [ELBOW-OUT]] [use full.arm.cover.skin.elbow_in [ELBOW-IN]] [use full.arm.cover.skin.elbow_t12 [ELBOW-T12]] [use full.arm.cover.skin.elbow_t16 [ELBOW-T16]] [use full.arm.cover.skin.elbow_t22 [ELBOW-T22]] [use full.arm.cover.skin.elbow_t36 [ELBOW-T36]] [use full.arm.cover.skin.elbow_t375 [ELBOW-T375]] [use full.arm.cover.skin.elbow_t495 [ELBOW-T495]] [use full.arm.cover.skin.tongues [ELBOW-F ELBOW-R]]
 [use full.arm.lib [arc slab bar cyx cyy cyz]]
 [let E -291.0]
 [let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [- 0.0 [nth r 0]] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
@@ -28,15 +28,15 @@
 [let side [fn [g] [bar [flatten #[#[#[-90.0 -200.0] #[[+ -29.5 g] -200.0]] [map [fn [k] [let z [- -296.0 [* 5.0 k]]] #[[+ [lineat z] g] z]] [range 0 13]] #[#[[+ -22.0 g] -400.0] #[-90.0 -400.0]]]] -90.0 90.0]]]
 ; ---- strip ----
 [let ends [fn [a b c d y0 y1] [union [fan a b y0 y1] [fan c d y0 y1]]]]
-[let tong [union [intersection [ends -47.0 -36.5 41.5 50.5 -28.0 16.0] [difference [more ELBOW-T33] [skin-of ELBOW-T22]]]
-  [union [intersection [ends -39.8 -36.5 41.5 44.8 -28.0 16.0] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]
-         [intersection [ends -46.5 -41.0 46.0 50.0 -6.0 -4.0] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]]]]
+[let tong [union [intersection [ends -47.0 -36.5 41.5 50.5 -28.0 16.0] [difference [more ELBOW-T36] [skin-of ELBOW-T22]]]
+  [union [intersection [ends -39.8 -34.0 39.0 44.8 -28.0 16.0] [difference [more ELBOW-T36] [skin-of ELBOW-T12]]]
+         [intersection [ends -46.5 -41.0 46.0 50.0 -6.0 -4.0] [difference [more ELBOW-T36] [skin-of ELBOW-T16]]]]]]
 [pub let strip [union tong [intersection [fan -39.87 44.87 -29.5 18.5] wall]]]
 ; ---- shell ----
 ; pocket for the strip's tongues: floor under them where the motor is thinner, closed end, stop, groove for the bump
-[let pocket [union [intersection [ends -49.0 -41.0 46.0 54.0 -28.4 -14.5] [difference [more ELBOW-T465] [skin-of ELBOW-T345]]]
-  [union [intersection [ends -49.0 -47.3 52.3 54.0 -28.4 -14.5] [difference [more ELBOW-T465] [skin-of ELBOW-T16]]]
-         [intersection [ends -49.0 -41.0 46.0 54.0 16.3 18.4] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]]]]
+[let pocket [union [intersection [ends -50.6 -41.0 46.0 56.0 -28.4 -14.5] [difference [more ELBOW-T495] [skin-of ELBOW-T375]]]
+  [union [intersection [ends -50.6 -47.3 52.3 56.0 -28.4 -14.5] [difference [more ELBOW-T495] [skin-of ELBOW-T16]]]
+         [intersection [ends -50.6 -41.0 46.0 56.0 16.3 18.4] [difference [more ELBOW-T36] [skin-of ELBOW-T16]]]]]]
 [let groove [intersection [ends -48.0 -39.0 44.0 53.0 -6.3 -3.7] [skin-of ELBOW-T12]]]
 [let inside [skin-of ELBOW-T16]]
 [let clamp [fn [y0 y1] [difference [cyz 28.55 -360.0 -350.0] [intersection [bx -60.0 60.0 y0 y1 -356.5 -352.5] inside]]]]
