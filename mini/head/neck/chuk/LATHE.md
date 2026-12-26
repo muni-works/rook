@@ -32,7 +32,7 @@
 - **No pin holes.** Those are for a motor's disc, here friction holds.
 - Six M4 on a 24 circle, their heads 2.8 over the chest plate. Pick the length from that.
 - By hand: 100 N sideways on the crown gives 17.8 Nm at the plate, 123 N on the worst screw. Tightened to 2 Nm each holds about 2,500 N.
-- Exported file: closed, matches the drawing (0.000). The head's plate turns in and its contacts meet exactly as with the EL05 one.
+- Exported file: closed, matches the drawing (0.001). The head's plate turns in and its contacts meet exactly as with the EL05 one.
 
 ## The 3.60 and the spring's force
 
@@ -55,7 +55,7 @@ By hand, same sum as in `shared/hand/chuk-spring-load.mjs`, nothing tested. Each
 
 | | Result |
 |---|---|
-| Against the drawing | closed, deepest difference 0.023 (RS00), 0.012 (EL05), 0.000 (chest) |
+| Against the drawing | closed, deepest difference 0.023 (RS00), 0.018 (EL05), 0.001 (chest) |
 | Against the older files | differ only at the slots, the dimple holes and the filled relief |
 | Arm tool's plate turned in (`lathe-turn.rs`) | touches nowhere from 48 degrees to the lock, room over the lugs 1.03, the same as before |
 | Past the lock | stops after 1 degree on the whole flat wall, the same as before |

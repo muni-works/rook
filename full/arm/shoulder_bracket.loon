@@ -1,28 +1,27 @@
-; rook full arm: shoulder bracket. One folded sheet: base on the first shoulder motor's output, front leg carries the second shoulder motor (RS03), rear leg holds the bush opposite it.
+; rook full arm: shoulder bracket. Base on the first shoulder motor's output. Front leg screwed to the second shoulder motor's output, rear leg holds the bearing pin opposite it. That motor turns with the arm, between the legs.
 ; One per arm, SAME PART left and right (symmetric in z).
 ; FRAME     x forward, y along the first shoulder axis, away from the body, z across. Origin = middle of the shoulder. The first motor's mounting face is at y -77.3 (PROVISIONAL, waits for the new chest), the chest plate on it is 6 thick, its opening 56 in radius.
-; METAL     5083-O or H111 sheet (yield 125 MPa counted). Cut flat, then folded. DO NOT MAKE, NOT RELEASED: calculated only, no flat pattern yet.
-; SHEET     6 mm, 2 folds, inside radius 8
-; SCREWS    6x M4x16 cap head on hard washers 9 wide, 0.8 thick (without them the heads press into the soft sheet) + 3 pins 4 mm into the first motor through a 5 mm spacer, 4.2 go in (6 is all there is). 8x M4x12 countersunk through the front leg into the second motor, 6 go in (8 there), tightened less: 3 N.m
-; BUSH      plastic, 20 inside, 23 outside, 6 long, in the rear leg
-[use shared.robstride #[RS03_OUT_PTS RS03_PIN_PTS RS03_FRONT_PTS]]
-[use full.arm.lib [arc flat bar rrect cyx cyy hx hy]]
-[let T 6.0] [let RI 8.0] [let RO 14.0]
-[let XF 28.0] [let XR -27.1] [let FACE -77.3] [let YB [+ FACE 7.5]]        ; inside of the front leg = motor's face, inside of the rear leg, underside of the base
-[let yc [+ [+ YB T] RI]]
-; the bent strip seen along z
+; METAL     7075-T651, one piece. DO NOT MAKE, NOT RELEASED: calculated only.
+; WHY MILLED the legs end flush in the round shoulder, so they can only be 5 thick beside the motor. Folded 5083 sheet has 0.46 there, the goal is 1.5
+; SCREWS    base: 6x M4x16 cap head + 3 pins 4 mm into the first motor through a 5 mm spacer, 5 go in (6 is all there is). Front leg: 6x M4x20 countersunk + 3 pins into the second motor through two 5 mm spacers, 5 go in (6 is all there is). Rear leg: 6x M4x10 countersunk + 3 pins into the bearing pin's flange, 5 go in. LONGER ONES PRESS INTO THE MOTOR
+; FITS      pin holes 4.0 H7. Inside of the legs square to the base within 0.05, both hole circles on one line within 0.05, one set-up (proposal)
+[use shared.robstride #[RS03_OUT_PTS RS03_PIN_PTS]]
+[use full.arm.lib [arc flat bar slab rrect hx hy]]
+[let T 5.0] [let TB 6.0] [let RI 6.0] [let RO 11.0]                        ; legs, base, inside and outside corner radius
+[pub let XF 41.0] [let XR -41.0] [let FACE -77.3] [let YB [+ FACE 7.5]]    ; inside faces of the legs, underside of the base
+[let yc [+ [+ YB TB] RI]] [let yo [+ YB RO]]                                 ; corner centres inside and outside: the base is 1 thicker than the legs
+; the piece seen along z
 [let profile [flat [flatten #[
-  #[#[[- XR T] 60.0] #[[- XR T] yc]] [slice [arc [+ XR RI] yc RO 180.0 270.0 16] 1 17]
-  [arc [- XF RI] yc RO 270.0 360.0 16] #[#[[+ XF T] 60.0] #[XF 60.0]]
+  #[#[[- XR T] 60.0] #[[- XR T] yo]] [slice [arc [+ XR RI] yo RO 180.0 270.0 16] 1 17]
+  [arc [- XF RI] yo RO 270.0 360.0 16] #[#[[+ XF T] 60.0] #[XF 60.0]]
   [arc [- XF RI] yc RI 360.0 270.0 16] [arc [+ XR RI] yc RI 270.0 180.0 16] #[#[XR 60.0]]]] -60.0 60.0]]
-[let W 32.5]                                         ; half width at the base: inside 56 where it turns in the chest
-; front: a 54 ring round the motor's 70 ring. rear: 19 round the bush
-[let front-o [flatten #[#[#[-80.0 [- 0.0 W]]] [arc 0.0 0.0 54.0 -108.0 108.0 48] #[#[-80.0 W]]]]]
-[let rear-o  [flatten #[#[#[-80.0 [- 0.0 W]] #[-52.0 [- 0.0 W]]] [arc 0.0 0.0 19.0 -80.0 80.0 40] #[#[-52.0 W] #[-80.0 W]]]]]
-[let outline [union [bar front-o 5.0 50.0] [bar rear-o -50.0 5.0]]]
-[let cuts [union
-  [union [union [cyx 35.1 20.0 50.0] [hx RS03_FRONT_PTS 4.5 20.0 50.0]] [hx [map [fn [p] p] RS03_FRONT_PTS] 8.4 31.8 40.0]]
-  [union [cyx 11.5 -50.0 -20.0]
+; seen along x: both legs end round, 26 about the motor's axis
+[let W 25.0]
+[let leg-o [flatten #[#[#[-80.0 [- 0.0 W]] #[-7.0 [- 0.0 W]]] [arc 0.0 0.0 26.0 -74.0 74.0 48] #[#[-7.0 W] #[-80.0 W]]]]]
+; the wires come up through the base behind the first motor's spacer, 6.5 by 13
+[let wire-hole [slab [rrect -32.5 -26.0 -6.5 6.5 3.2] -90.0 -60.0]]
+[let cuts [union wire-hole [union
+  [union [union [hx RS03_OUT_PTS 4.5 -60.0 60.0] [hx RS03_PIN_PTS 4.0 -60.0 60.0]] [union [hx RS03_OUT_PTS 8.4 43.8 60.0] [hx RS03_OUT_PTS 8.4 -60.0 -43.8]]]
   [union [hy RS03_OUT_PTS 4.5 -90.0 -50.0] [hy RS03_PIN_PTS 4.0 -90.0 -50.0]]]]]
-[pub let bracket [difference cuts [intersection profile outline]]]
-[root bracket "al5083"]
+[pub let bracket [difference cuts [intersection profile [bar leg-o -60.0 60.0]]]]
+[root bracket "al7075"]

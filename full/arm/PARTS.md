@@ -1,6 +1,6 @@
 # rook full: parts for one arm, rough prices
 
-**A plan, not an order.** The shoulder in this list is a proposal that isn't approved and isn't drawn yet: milled bracket, two stepped arm plates. The metal in this folder still shows the older shoulder. Nothing here is released to be made.
+**A plan, not an order.** Nothing here is released to be made.
 
 - **quote needed** = no public price. No guess stands in for it.
 - Prices are without shipping and tax. Look again before buying.
@@ -31,10 +31,10 @@ All 7075. Work on every part: quote needed.
 
 | Part | Per arm | How | g each |
 | --- | ---: | --- | ---: |
-| Shoulder bracket, proposed | 1 | milled from a block about 98 x 50 x 97 | 180 |
-| Arm plate front, proposed | 1 | milled from 18 mm plate | 79 |
-| Arm plate rear, proposed | 1 | milled from 18 mm plate | 55 |
-| Bearing pin, to be redrawn | 1 | turned | about 24 |
+| Shoulder bracket | 1 | milled from a block about 98 x 50 x 100 | 183 |
+| Arm plate front | 1 | milled from 18 mm plate | 75 |
+| Arm plate rear | 1 | milled from 20 mm plate | 56 |
+| Bearing pin | 1 | turned | 21 |
 | Motor ring | 1 | 8 mm plate, holes in the edge | 85 |
 | Spacers: 3x `s5`, one each of `t5`, `t3`, `t6` | 6 | cut from sheet | about 80 together |
 | Upper end block | 1 | 8 mm plate, holes in the edge | 27 |
@@ -56,8 +56,7 @@ Lengths come from the drawings. **Buy none before the thread depths of the real 
 | --- | ---: |
 | M3x8 countersunk | 30 |
 | M3x12, countersunk 8 and cap head 8 | 16 |
-| M4x8 countersunk | 6 |
-| M4x10 countersunk, front arm plate, length not final | 8 |
+| M4x10 countersunk, front arm plate 8, bracket's rear leg 6 | 14 |
 | M4x14 countersunk | 10 |
 | M4x16 cap head | 6 |
 | M4x20, countersunk 6 and cap head 6 | 12 |

@@ -1,0 +1,22 @@
+; rook full arm: the two arm plates, front and rear. They carry the arm: screwed to the edge of J3's ring at the bottom. The front one sits on the second shoulder motor's fixed ring, the rear one turns on the bearing pin.
+; One of each per arm, SAME PARTS left and right (symmetric in y).
+; FRAME     arm frame, see lib.loon
+; METAL     7075-T651, one piece each. DO NOT MAKE, NOT RELEASED: calculated only.
+; WHY MILLED they step 13 mm outward within 25 mm of height, from the motor's face to the outside of J3's ring. Sheet that can be folded that sharply is too soft
+; SCREWS    front: 8x M4x10 countersunk into the motor, 6 go in (8 there). Bottom, both: 2x M5x16 countersunk into the ring's edge, 12 go in
+; BUSH      in the rear plate: plastic, 20 inside, 23 outside, 7 long, pressed in from the motor's side, its end 0.5 behind the hub's faces. Bore 23 H7
+[use shared.robstride [RS03_FRONT_PTS]]
+[use full.arm.lib [arc bar slab cyx hx]]
+; seen along y, front one: 4 thick on the motor, stepping out to 4 thick beside J3
+[let prof [slab #[#[28.5 60.0] #[32.5 60.0] #[32.5 -48.0] #[37.5 -52.0] #[39.0 -57.0] #[44.8 -71.0] #[45.5 -76.0] #[45.5 -114.0] #[41.5 -114.0] #[41.5 -73.0] #[40.6 -71.0] #[36.5 -64.0] #[35.5 -61.0] #[35.5 -56.5] #[28.5 -56.5]] -60.0 60.0]]
+; seen along x: the strip lies between two of J3's lugs
+[let strip #[#[-16.0 -20.0] #[-16.0 -64.0] #[-14.8 -73.0] #[-13.0 -82.0] #[-11.5 -91.0] #[-10.5 -97.0] #[-10.5 -114.0] #[10.5 -114.0] #[10.5 -97.0] #[11.5 -91.0] #[13.0 -82.0] #[14.8 -73.0] #[16.0 -64.0] #[16.0 -20.0]]]
+[let disc [fn [r] [arc 0.0 0.0 r 0.0 355.0 71]]]
+[let low #[#[-4.9 -110.0] #[4.9 -110.0]]]
+[let low-cut [union [hx low 5.3 30.0 60.0] [hx low 9.6 42.9 60.0]]]
+[let front-cut [union [cyx 35.1 20.0 34.0] [union [hx RS03_FRONT_PTS 4.5 20.0 34.0] [hx RS03_FRONT_PTS 8.4 30.3 60.0]]]]
+[pub let front [difference [union low-cut front-cut] [intersection prof [union [bar strip 20.0 50.0] [bar [disc 53.5] 20.0 50.0]]]]]
+; rear, drawn at the front and turned round: hub 36 across, 8 long, round the bush
+[let rear-o [intersection prof [union [bar #[#[-24.0 0.0] #[-16.0 -40.0] #[16.0 -40.0] #[24.0 0.0]] 20.0 50.0] [union [bar strip 20.0 50.0] [bar [disc 24.0] 20.0 50.0]]]]]
+[pub let rear [rotate 0.0 0.0 180.0 [difference [union low-cut [cyx 11.5 20.0 50.0]] [union rear-o [cyx 18.0 27.1 35.1]]]]]
+[root front "al7075"] [root rear "al7075"]

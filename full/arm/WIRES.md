@@ -9,14 +9,14 @@
 | Joint | How the wire moves | Wire in the joint | Tightest bend, radius | Extra pair fits? |
 | --- | --- | --- | --- | --- |
 | Shoulder, first (120 each way assumed) | hairpin round the motor's axis, power on one half of the circle, CAN on the other | 155 | **5.4** power, 7.2 CAN | yes, lies beside CAN: 3.6 of 5.5 mm |
-| Shoulder, sideways (24 in to 175 up) | hairpin in the gap between bracket and rear side plate, fixed leg inside, moving leg outside | 165 | 9 | yes, second layer: 8.4 mm gap |
+| Shoulder, sideways (12 in to 145 up) | up through an oval hole in the bracket's base, then a hairpin round the pivot between bracket and rear arm plate, fixed leg inside, moving leg outside | 165 | 8 | yes, second layer: 8.5 mm gap |
 | Upper arm turn (150 each way) | hairpin below the motor ring, round the elbow plates | 185 | 14 | yes |
 | Elbow (14 back to 125) | flat across the back of the motor | 90 to 110 | 15 | yes, up to 1.8 thick: 2.9 mm gap |
 | Forearm turn (150 each way) | hairpin round the motor | 145 | 9 | yes |
 | Wrist, side to side (30 each way) | flat across, on the body side | 56 | 14 | yes, 3.4 mm gap |
 | Wrist, palm (70 each way) | flat across, on the rear side | 56 to 74 | 9 | yes, up to 1.8 thick: 2.4 mm gap |
 
-The wrist angles belong to a cover proposal that isn't approved yet.
+The wrist angles are the approved ones.
 
 **Checked:** the bundle's middle line with the arm hanging straight, from the second shoulder joint to the lock, against all exported parts and motors and the outside shape with a 1.8 mm wall. It goes through everywhere. The tightest place is the second wrist joint, 0.3 mm of air on each side.
 
