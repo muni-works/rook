@@ -10,13 +10,13 @@ Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with
 | --- | --- | --- | --- | --- |
 | Shoulder bracket | `shoulder_bracket.loon` | 1 | 7075, milled | 183 g |
 | Arm plates: front, rear | `arm_plates.loon` | 1 each | 7075, milled | 135 g |
-| Elbow plates: leg, back | `elbow_leg.loon` | 1 each | 7075 sheet 6 and 4 mm, flat | 202 g |
+| Elbow plates: leg, back | `elbow_leg.loon` | 1 each | 7075 sheet 6 and 4 mm, flat | 204 g |
 | Upper end block | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 27 g |
 | Lower end block | `small_parts.loon` | 1 | 7075, 24 mm, holes in the edge | 90 g |
 | Motor ring | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 85 g |
 | Spacers, 5 kinds | `small_parts.loon` | 6 | 7075 sheet, 3, 5 and 6 mm | 85 g |
 | Bearing pin | `small_parts.loon` | 1 | 7075, turned | 21 g |
-| Forearm angles a1 to a4 | `forearm.loon` | 1 each | 7075, milled | 207 g |
+| Forearm angles a1 to a4 | `forearm.loon` | 1 each | 7075, milled | 210 g |
 
 1.03 kg per arm without screws. The goal was at most 1.8 kg. Left and right use the same parts. Only the two elbow plates differ: same cut, countersunk from the other side.
 
@@ -49,7 +49,7 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 
 **Bearing pin and bush, by hand:** about 870 N, 6 MPa on the plastic bush and 6 MPa bending in the journal. Far below what either can take.
 
-**The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. The countersinks in these two plates are drawn as real cones.
+**The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. All countersinks in this folder are now drawn as real 90 degree cones. They used to be flat steps, and a shop would have cut them that way. The other parts were calculated again with the cones and none got weaker, so the table keeps their older, slightly lower numbers.
 
 **a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is 0.6 wider with a beveled edge. Outside nothing changed. Both motors have 0.5 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
 
