@@ -158,26 +158,48 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 | Hip turn | RS04 | 18 / 26 | 29 to 40 | 73 | 120 |
 | Knee | 2 x RS04 | 53 / 73 | 57 to 80 | 182 | 240 |
 | Ankle, both motors, rods about 1.7:1 | 2 x RS06 | 25 / 16 | 28 to 38 | 128 | 125 |
-| Waist lean, both motors through rods | 2 x RS04 | 56 at 30 degrees | 57 to 80 | 79 at 45 degrees | 240 |
+| Waist lean, both motors through rods, 0.44:1 at 30 degrees | 2 x RS04 | 56 at 30 degrees | 25 to 35 | 56 at 30 degrees | 105 |
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
 | Upper arm turn, elbow | RS06 | 5 | 8 to 11 | 15 with 3 kg | 36 |
 | Forearm turn, 2 wrist joints | RS00 | 1 | 3.6 to 5 | 3.6 with 3 kg | 14 |
 
 - "All the time" is the maker's figure, standing still to turning, on a large metal plate. A real mount gives less. **An RS04 holds its full 120 only for 1 to 3 seconds.**
-- Leg figures are the mini's simulation, scaled by weight and height, +-30 %. The rest is by hand. The simulated knee and hip were cut off at 120.
+- Leg figures are the mini's simulation, scaled by weight and height, +-30 %. The rest is by hand. **Holding the chest 30 degrees forward takes 64 per motor, more than it gives all the time: only for a while.** Deeper bending comes from the hips. The simulated knee and hip were cut off at 120.
 - **Hip sideways is the one to watch.** Recordings of another small robot, scaled the same way, gave up to 60 there on average instead of 30. Standing on one leg takes 77.
 
 ## Do the motors fit?
 ![Motors inside the outer shape](look/look-motors.jpg)
 
-Every motor and the battery keep at least 5 mm to the outside, the lower ankle motor 4.5, 3 in the arms, room for a 2.5 mm cover included. Not checked: brackets, cables, the computer, raised arms.
+Every motor and the battery keep at least 5 mm to the outside, the lower ankle motor 4.5, 3 in the arms, room for a 2.5 mm cover included. Not checked: brackets, raised arms. Chest and waist are checked closer below.
 
-- **Moved from the enlarged positions, no joint moved except the hip turn:** waist lean motors 17 mm forward, ankle motors 10 and 23 mm back and 16 mm down, upper arm motor 85 instead of 132 mm from the shoulder. The first shoulder motor stays where it was, its face is now 77.3 mm from the shoulder's middle.
+- **Moved from the enlarged positions, no joint moved except the hip turn:** waist lean motors 49 mm forward, ankle motors 10 and 23 mm back and 16 mm down, upper arm motor 85 instead of 132 mm from the shoulder. The first shoulder motor stays where it was, its face is now 77.3 mm from the shoulder's middle.
 - **The battery is a new block,** 140 x 124 x 227 mm, 3 layers of 32 cells, between the shoulder motors. The old block ran into them, that was a mistake in the first layout.
 - Hand and forearm clear the hips by 26 mm when the arm swings.
-- **Waist lean** works like the mini's ankle: a cross joint in the waist, its middle at z 1090, two RS04 low in the chest, two rods. It should need no extra height, but takes the lowest 12 cm of the chest. It weighs about 3.7 kg, the two motors included (metal guessed).
+- **Waist lean** works like the mini's ankle: a cross joint in the waist, its middle at z 1090, two RS04 low in the chest, two rods. It needs no extra height, but takes the lowest 12 cm of the chest. It weighs about 3.7 kg, the two motors included (metal guessed).
 - The waist cover has to give way when the chest leans. Not drawn.
+
+### Chest and waist, everything at once
+Boxes and cylinders in the approved outside, standing. Not real parts: screws, rod ends and cables' plugs are not in it, except the legs' plugs on nerv pro. Air in mm.
+
+| | Place, x y z | Closest |
+|---|---|---|
+| Waist turn RS03 | 0, 0, 1021 | hip motors 4.4, outside 5.0 |
+| Two waist lean RS04, held by their rear rings, outputs outward | 3.7, +-28.1, 1196.9 | battery 3.6, each other 4.0, outside 6.0 |
+| Battery, 140 x 124 x 227 | -10, 0, 1374 | shoulder motors 4.7, outside 7.4 |
+| nerv pro, 110 left to right x 100 x 31 high | -6, 0, 1504 | battery 1.0, outside 7.1 |
+| Heat pad and plate on it, together at most 5.5 | up to z 1525 | outside 3.2 at the corners: **round them** |
+| Shoulder motor plates, 6 | at the motors' faces | outside 7.6 |
+| Brake resistors, two per side, one above the other | -10, +-71.5, 1315 | 2 all round, off the battery |
+| Place for a fan, 60 x 60 x 25 | -75, 0, 1218 | lean motors 6.7, outside 11.7 |
+| Collar, round 80, free for the head's lock | from z 1525 up | |
+
+Outside means the cover's outer face, 2.5 of it is the cover.
+
+- **The lean motors had to move 32 mm further forward.** Where they were, the rods had a leverage of only about 0.3 forward. The table above used to count with 1.
+- **Lean range: 30 forward, 15 back, 20 to each side,** all combined. Rods 8 mm thick, cranks 64.9, lower joints at x -32, y +-27, z 1069.2. Leverage 0.40 to 0.52 forward, 0.45 or more sideways, at least 1.7 mm of air. 45 straight forward would clear, but takes 116 per motor to hold.
+- **A frame of bent sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. Not drawn, strength not checked.
+- **The legs' wires are tight at one spot.** There is a way 14 mm wide down to the waist, then only 3.7 to 4.2 beside and behind the waist turn motor, for wires about 3.5 thick. The waist cover has to be about 1.2 thick there on the inside, that leaves about 1.5 of air at the side and behind. Wires flat side by side, the loop for turning above the motor.
 
 ## Weight, kg
 | | | Range | From |
