@@ -50,9 +50,9 @@
 [let front-side #[#[14.0 -362.0] #[17.4 -338.0] #[24.0 -315.0] #[29.0 -290.0] #[33.4 -262.0] #[36.5 -238.0] #[38.5 -217.0] #[40.0 -190.0] #[42.0 -126.0] #[42.0 -48.0] #[-47.4 -46.0]]]
 ; the rear edge: 3.2 under the cover down to z0, then in to the box's rear at z1, inner corner round with r.
 ; The ankle rods are bent outward and pass outside the sheets beside the motors
-[let X_R -14.1]
+[let X_R -15.1]            ; 1 behind the box beside its top, the sheets carry most there. Flush with it from 25 further down, the lower ankle rod needs the room
 [let rear [fn [z0 z1 r] [let m [/ [- z0 z1] 30.5]] [let zc [+ z1 [* r [- m [sqrt [+ 1.0 [* m m]]]]]]]
-  [flatten #[#[#[-47.4 -140.0] #[-46.7 -175.0] #[-45.6 -205.0] #[-44.6 z0]] [arc [- X_R r] zc r [/ [atan2 1.0 m] D2R] 0.0 12] #[#[X_R -346.0]]]]]]
+  [flatten #[#[#[-47.4 -140.0] #[-46.7 -175.0] #[-45.6 -205.0] #[-44.6 z0]] [arc [- X_R r] zc r [/ [atan2 1.0 m] D2R] 0.0 12] #[#[X_R -276.7] #[-14.1 -301.7] #[-14.1 -346.0]]]]]]
 [let box-pts #[#[-3.0 -274.0] #[15.0 -274.0] #[-3.0 -314.0] #[15.0 -314.0] #[-4.0 -350.0] #[9.0 -350.0]]]
 ; both motors go without their rear bottom screw, the rods pass close by there. The upper one also without the rear top one, its hole weakened the edge that carries most.
 ; The lower one also without the front bottom one, its hole would be 0.4 from the sheet's edge
