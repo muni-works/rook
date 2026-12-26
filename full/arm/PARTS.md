@@ -32,8 +32,8 @@ All 7075. Work on every part: quote needed.
 | Part | Per arm | How | g each |
 | --- | ---: | --- | ---: |
 | Shoulder bracket | 1 | milled from a block about 98 x 50 x 100 | 183 |
-| Arm plate front | 1 | milled from 18 mm plate | 75 |
-| Arm plate rear | 1 | milled from 20 mm plate | 56 |
+| Arm plate front | 1 | milled from 18 mm plate | 78 |
+| Arm plate rear | 1 | milled from 20 mm plate | 58 |
 | Bearing pin | 1 | turned | 21 |
 | Motor ring | 1 | 8 mm plate, holes in the edge | 85 |
 | Spacers: 3x `s5`, one each of `t5`, `t3`, `t6` | 6 | cut from sheet | about 80 together |
