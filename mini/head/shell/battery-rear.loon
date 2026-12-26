@@ -31,6 +31,4 @@
   [pb PR -20.9 -33.9 -7.0 -19.4 -20.0 -2.0] [pb PR -12.0 -33.9 -7.0 12.0 -32.4 -2.0]
   [ear 1.0] [ear -1.0]
 ]]]
-[root [cut #[[bar 3.8 -60.0 -32.3 39.6 130.2] [bar 3.8 -60.0 -32.3 -39.6 130.2] [bar 1.7 -40.0 -20.0 39.6 130.2] [bar 1.7 -40.0 -20.0 -39.6 130.2]] [intersection [near 0.988 0.5] lid]] "print"]
-; second body: overlaps the floor by 0.3 to 0.4, the slicer fuses them
-[root [intersection [near 0.993 0.3] hood] "print"]
+[root [union [cut #[[bar 3.8 -60.0 -32.3 39.6 130.2] [bar 3.8 -60.0 -32.3 -39.6 130.2] [bar 1.7 -40.0 -20.0 39.6 130.2] [bar 1.7 -40.0 -20.0 -39.6 130.2]] [intersection [near 0.988 0.5] lid]] [intersection [near 0.993 0.3] hood]] "print"]
