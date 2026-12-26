@@ -66,7 +66,7 @@
   [union wall [union lip [intersection inside [union ribs [union [pads #[-45.0 -110.0]] [blocks -9.0 2.2]]]]]]]]]]]]
 [pub let elbow-lid [difference [bore 2.65 -60.0 -10.0] [difference [bore 1.45 -20.0 0.0] [difference [ball4 0.8]
   [union [union [tongue t-lid up 1.2] [bump b-lid up]] [intersection below [union wall [intersection inside [blocks -60.0 -8.0]]]]]]]]]
-[pub let elbow-cap [intersection [union [bx 170.0 -40.0 -10.0 210.0 -28.0 -3.0] [union [disc 30.4 -20.0 -10.0] [ball4 0.4]]] [union [union [union [tongue t-rear down 1.1] [bump b-rear down]] [union [tongue t-tip tip 1.2] [bump b-tip tip]]] [intersection below [union wall [union lip [intersection inside [pads #[90.0 110.0]]]]]]]]]
+[pub let elbow-cap [intersection [union [bx 170.0 -40.0 -10.0 210.0 -28.0 -3.0] [union [disc 30.4 -20.0 -10.0] [ball4 0.4]]] [union [union [union [tongue t-rear down 1.1] [bump b-rear down]] [union [tongue t-tip tip 1.2] [bump b-tip tip]]] [intersection below [union wall [union lip [intersection inside [pads #[90.0 100.0]]]]]]]]]
 [root elbow-shell "print"]
 [root [translate 0.0 0.0 -40.0 elbow-lid] "print"]
 [root [translate 0.0 0.0 -80.0 elbow-cap] "print"]
