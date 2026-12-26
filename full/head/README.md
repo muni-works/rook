@@ -10,7 +10,7 @@
 | Rear bracket, left and right | `shell/bracket-left.loon`, `bracket-right.loon` | same |
 | Neck, one piece | `neck/neck.loon`, written by `neck/neck.mjs` from the mini's cover | robot's color. Replaces the mini's cover, same screws |
 
-**Cameras, a proposal, not bought:** two [Waveshare IMX219-120](https://www.robotshop.com/products/waveshare-imx219-120-camera-120-fov-applicable-for-jetson-nano): color, 8 MP, rolling shutter, 120 degrees corner to corner, about 100 across (by hand). The black mount is one piece with a dark ring round the lens, so lens and ring look like one lens. Sizes come from the [maker's 3D file](https://docs.waveshare.com/IMX219-X-Camera/Resources-And-Documents).
+**Cameras, decided, not bought:** two [Waveshare IMX219-120](https://www.robotshop.com/products/waveshare-imx219-120-camera-120-fov-applicable-for-jetson-nano): color, 8 MP, rolling shutter, 120 degrees corner to corner, about 100 across (by hand). The black mount is one piece with a dark ring round the lens, so lens and ring look like one lens. Sizes come from the [maker's 3D file](https://docs.waveshare.com/IMX219-X-Camera/Resources-And-Documents).
 
 No metal except chuk, motors and screws. No battery in this head: 68 x 64 x 44 mm at the top stay free for one.
 
