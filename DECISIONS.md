@@ -10,6 +10,9 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-26 | **rook full's shoulder: a round cap that ends flush, with one thin seam.** The arm goes 145 degrees out and 12 inward. Bracket and arm plates are milled for it | Cam | clean look |
+| 2026-12-26 | **rook full's elbow and arm covers: thin ring seams,** an 8 mm slot for the plate on the outside, a 3 mm slot for the wires on the body side. The elbow bends to 120 degrees, with a soft hollow above it | Cam | |
+| 2026-12-26 | **rook full's wrist: version C.** The palm bends 70 degrees each way, 30 side to side | Cam | |
 | 2026-12-26 | **rook full's hip: one ordinary ball bearing at each of the three joints,** 61816-2RS, 80 x 100 x 10 mm, a brand that states at least 13.3 kN static. No crossed rollers, no fork | coordinator, after Cam found crossed rollers too expensive | about $17 to 25 each. [Loads](full/SIZE.md) |
 | 2026-12-26 | **rook full's hip motors drive through five thin spring steel sheets,** 0.2 mm each, the same kit at all three joints | coordinator | the motor turns the leg but doesn't get tipped |
 | 2026-12-26 | **rook full's hip arm is milled from 7075.** The rest of the frame stays sheet where that holds | coordinator | ordinary aluminum is too weak there |

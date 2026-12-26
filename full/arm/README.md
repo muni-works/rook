@@ -8,21 +8,21 @@ Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with
 
 | Part | File | Per arm | Made from | Weight, all |
 | --- | --- | --- | --- | --- |
-| Shoulder bracket | `shoulder_bracket.loon` | 1 | 5083 sheet 6 mm, 2 folds | 221 g |
-| Side plate | `side_plate.loon` | 2 | 7075 sheet 4 mm, flat | 86 g |
+| Shoulder bracket | `shoulder_bracket.loon` | 1 | 7075, milled | 183 g |
+| Arm plates: front, rear | `arm_plates.loon` | 1 each | 7075, milled | 131 g |
 | Elbow plates: leg, back | `elbow_leg.loon` | 1 each | 7075 sheet 6 and 4 mm, flat | 202 g |
 | Upper end block | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 27 g |
 | Lower end block | `small_parts.loon` | 1 | 7075, 24 mm, holes in the edge | 90 g |
 | Motor ring | `small_parts.loon` | 1 | 7075, 8 mm, holes in the edge | 85 g |
 | Spacers, 5 kinds | `small_parts.loon` | 6 | 7075 sheet, 3, 5 and 6 mm | 85 g |
-| Bearing pin | `small_parts.loon` | 1 | 7075, turned | 24 g |
+| Bearing pin | `small_parts.loon` | 1 | 7075, turned | 21 g |
 | Forearm angles a1 to a4 | `forearm.loon` | 1 each | 7075, milled | 205 g |
 
 1.03 kg per arm without screws. The goal was at most 1.8 kg. Left and right use the same parts. Only the two elbow plates differ: same cut, countersunk from the other side.
 
-**Why only one folded part.** Aluminum that folds well is soft. Folded side plates and a folded elbow part were drawn first and failed in the calculation (0.3, the goal is 1.5), because the folds sat right beside the motors. Flat 7075 plates screwed to the edges of solid blocks hold.
+**Why nothing is folded.** Aluminum that folds well is soft. Folded side plates and a folded elbow part were drawn first and failed in the calculation (0.3, the goal is 1.5), because the folds sat right beside the motors. Flat 7075 plates screwed to the edges of solid blocks hold.
 
-**Why five parts aren't sheet.** The pin is the round journal the arm turns on. The four angles each carry their load on one side only and start 1 mm beside a round motor, so there is no room for a fold radius or a screwed corner.
+**Why eight parts aren't sheet.** The bracket's legs end flush in the round shoulder, so they can only be 5 mm thick beside the motor: folded sheet reaches 0.46 there. The two arm plates step 13 mm outward within 25 mm of height, too sharp for a fold in strong aluminum. The pin is the round journal the arm turns on. The four angles each carry their load on one side only and start 1 mm beside a round motor, so there is no room for a fold radius or a screwed corner.
 
 ## Strength
 
@@ -74,7 +74,7 @@ Measured between the exported parts and plain motor shapes, points 1 mm apart, m
 
 | Joint | Free range | Closest there |
 | --- | --- | --- |
-| Shoulder, sideways | 24 inward to 175 up | 1.0 mm |
+| Shoulder, sideways, as approved | 12 inward to 145 up | 4 mm or more, except side by side at the pivot |
 | Upper arm turn | 150 each way | 1.5 mm |
 | Elbow | 20 back to 130 bent | 1.1 mm |
 | Wrist, first | 90 each way, touches at about 100 | 1.1 mm |
