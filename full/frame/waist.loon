@@ -1,0 +1,92 @@
+; !! DO NOT MAKE: draft. Real motors, bearing and tube to be measured, stops and cables not finished !!
+;
+; Lean motors and rods are being moved again, see the lean range. Strength not checked yet.
+; waist.loon -- rook full, waist joint: turns on the pelvis, leans on a cross joint. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
+;
+; PARTS  waist-saddle  2x  6061, milled. Sits on the pelvis tube, in front and mirrored behind. 6x M5 from inside the tube, countersinks there NOT DRAWN: true 90 degree cones, 9.4 across
+;        waist-cage    1x  7075, turned, then milled. Holds the RS03's front and the bearing, two fingers go down between the motor's lugs to the saddles
+;        waist-keeper  1x  stainless sheet 1.5, laser cut. Holds the bearing down, 8x M2.5
+;        waist-hub     1x  7075, turned, then milled. Sits in the bearing, its two ears carry the cross at the sides, two horns behind the rods' lower joints
+;        waist-clamp   1x  steel, turned. Under the bearing's inner ring and the drive sheets, 12x M3 from above
+;        waist-spacer  1x  6061, 2.5 thick, on the motor's output
+;        waist-sheet   5x  spring steel 0.2, laser cut, like the hip's
+;        waist-cross   1x  steel, four pins of 10
+;        chest-yoke    1x  7075, milled. Front and rear ears on the cross, screwed between the two motor plates
+;        lean-plate    2x  7075 sheet, 4 thick, laser cut, flat. Each holds a lean motor by its rear ring
+; BUY    61816-2RS, 80 x 100 x 10, the hip's: 1x. Sleeves 10 x 14 x 10 for the cross: 4x, kind still open
+; MOTORS turn RS03, face up, plugs to the sides. Lean 2x RS04, outputs outward
+[use shared.robstride [RS03_FRONT_PTS RS03_OUT_PTS RS04_BACK_PTS]]
+[let D2R 0.017453292519943295]
+[let Z_P 928.3] [let T_O 63.5]            ; pelvis tube, along y
+[let Z_F 1046.8]                          ; turn motor's front face
+[let Z_C 1090.0]                          ; cross
+[let X_L 3.7] [let Z_L 1196.9] [let Y_R 15.2]  ; lean motors' axis; their rear rings
+[let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+[let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let cz [fn [r z0 z1] [translate 0.0 0.0 z0 [cylinder-n r [- z1 z0] 128]]]]
+[let hz [fn [x y r z0 z1] [translate x y z0 [cylinder-n r [- z1 z0] 24]]]]
+[let ky [fn [x z r y0 y1 n] [translate x y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] n]]]]]
+[let kx [fn [y z r x0 x1 n] [translate x0 y z [rotate 0.0 90.0 0.0 [cylinder-n r [- x1 x0] n]]]]]
+[let ext-y [fn [pts y0 y1] [extrude 0.0 [- y1 y0] 0.0 [sketch 0.0 y0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]
+[let arc [fn [cu cv r a0 a1 n] [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
+[let polar [fn [n r a0] [map [fn [k] [let a [* D2R [+ a0 [* k [/ 360.0 n]]]]] #[[* r [cos a]] [* r [sin a]]]] [range 0 n]]]]
+[let at-z [fn [pts r z0 z1] [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] r z0 z1]] pts]]]]
+[let up [fn [o] [translate 0.0 0.0 Z_F o]]]   ; own frame of the turning parts: z = 0 at the motor's face
+
+; ---- saddle, front one. A sector of a tube round the pelvis tube, and a flat upright for the cage's finger
+[let F_I 51.2] [let F_O 55.0]             ; finger, inner and outer radius; the motor is 51 between its lugs
+[let tube-spots #[#[53.0 -18.0] #[53.0 0.0] #[53.0 18.0] #[66.0 -18.0] #[66.0 0.0] #[66.0 18.0]]]   ; degrees from straight up, y
+[let finger-spots #[#[-8.0 979.0] #[8.0 979.0] #[-8.0 996.0] #[8.0 996.0]]]
+[let waist-saddle-front [pipe [union
+    [ext-y [flatten #[[arc 0.0 Z_P 74.5 18.0 50.0 16] #[#[47.9 985.3] #[41.3 985.3] #[41.3 960.0] #[50.0 940.0]]]] -26.0 26.0]
+    [bx 41.3 -26.0 965.0 [- F_I 0.05] 26.0 1003.0]]
+  [difference [bx [- F_I 0.05] -13.3 969.0 90.0 13.3 1010.0]]
+  [difference [ky 0.0 Z_P T_O -40.0 40.0 128]]
+  [difference [fold-u [map [fn [p] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 60.0 [cylinder-n 2.1 30.0 24]]]]] tube-spots]]]
+  [difference [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 30.0 60.0 24]] finger-spots]]]]]
+[let waist-saddle-rear [mirror 0.0 0.0 0.0 1.0 0.0 0.0 waist-saddle-front]]
+
+; ---- cage
+[let sink [fn [z] [translate 0.0 0.0 [- z 1.93] [cone 2.28 4.51 2.23]]]]   ; M4, 8.4 across at height z
+[let fingers [intersection [difference [cz F_I -90.0 -0.0] [cz F_O [- 971.0 Z_F] 4.0]] [bx -60.0 -13.0 -90.0 60.0 13.0 5.0]]]
+[let waist-cage [up [pipe [union [cz 53.8 0.0 14.0] fingers]
+  [difference [cz 50.0 4.0 15.0]]
+  [difference [cz 43.2 2.5 5.0]]
+  [difference [cz 35.05 -1.0 3.0]]
+  [difference [at-z RS03_FRONT_PTS 2.25 -1.0 5.0]]
+  [difference [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 0.0 [sink 4.0]]] RS03_FRONT_PTS]]]
+  [difference [at-z [polar 8 51.85 0.0] 1.0 6.0 15.0]]
+  [difference [fold-u [map [fn [p] [kx [nth p 0] [- [nth p 1] Z_F] 2.75 -60.0 60.0 24]] finger-spots]]]]]]
+[let waist-keeper [up [pipe [cz 53.6 14.0 15.5] [difference [cz 46.5 13.0 16.0]] [difference [at-z [polar 8 51.85 0.0] 1.35 13.0 16.0]]]]]
+
+; ---- between motor and hub
+[let waist-spacer [up [pipe [cz 21.5 2.5 5.0] [difference [cz 7.0 2.0 6.0]] [difference [at-z RS03_OUT_PTS 2.25 2.0 6.0]]]]]
+[let waist-sheet [up [pipe [cz 39.6 5.0 5.2] [difference [cz 7.0 4.0 6.0]] [difference [at-z RS03_OUT_PTS 2.2 4.0 6.0]] [difference [at-z [polar 12 35.5 15.0] 1.65 4.0 6.0]]]]]
+[let waist-clamp [up [pipe [union [cz 42.8 2.9 4.0] [cz 39.6 2.9 5.0]] [difference [cz 31.0 2.0 6.0]] [difference [at-z [polar 12 35.5 15.0] 1.25 2.0 6.0]]]]]
+
+; ---- hub: 6 to 14 in the bearing, land on its inner ring, floor, ears left and right, horns behind for the rods
+[let ear-y [fn [y0 y1] [ext-y [flatten #[[arc 0.0 [- Z_C Z_F] 10.5 0.0 180.0 24] #[#[-13.0 17.0] #[13.0 17.0]]]] y0 y1]]]
+[let BALL_X -32.0] [let BALL_Y 27.0] [let BALL_Z [- 1069.2 Z_F]]
+[let waist-hub [up [pipe [fold-u #[[cz 39.98 6.0 14.0] [cz 43.0 14.0 20.0] [ear-y 19.0 29.0] [ear-y -29.0 -19.0]]]
+  [difference [cz 31.0 5.0 14.5]]
+  [difference [at-z RS03_OUT_PTS 3.8 10.0 30.0]]
+  [difference [cz 5.0 10.0 21.0]]
+  [difference [at-z [polar 12 35.5 15.0] 1.7 5.0 21.0]]
+  [difference [ky 0.0 [- Z_C Z_F] 7.0 -40.0 40.0 48]]]]]
+
+; ---- cross
+[let waist-cross [fold-u #[[bx -9.5 -9.5 [- Z_C 9.5] 9.5 9.5 [+ Z_C 9.5]] [ky 0.0 Z_C 7.5 -18.6 18.6 48] [ky 0.0 Z_C 5.0 -29.0 29.0 48] [kx 0.0 Z_C 7.5 -12.6 12.6 48] [kx 0.0 Z_C 5.0 -23.0 23.0 48]]]]
+
+; ---- chest side: yoke between two flat plates
+[let yoke-spots #[#[-24.0 1118.0] #[-24.0 1132.0] #[0.0 1132.0] #[24.0 1118.0] #[24.0 1132.0]]]
+[let Y_IN [- Y_R 4.0]]
+[let chest-yoke [pipe [ext-y #[#[-23.0 1079.5] #[23.0 1079.5] #[23.0 1106.0] #[31.0 1112.0] #[31.0 1140.0] #[-31.0 1140.0] #[-31.0 1112.0] #[-23.0 1106.0]] [- 0.0 Y_IN] Y_IN]
+  [difference [bx -13.0 -20.0 1070.0 13.0 20.0 1106.0]]
+  [difference [kx 0.0 Z_C 7.0 -40.0 40.0 48]]
+  [difference [difference [kx 0.0 Z_C 10.5 -40.0 40.0 48] [bx -40.0 -20.0 1070.0 40.0 20.0 Z_C]]]
+  [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.1 -20.0 20.0 24]] yoke-spots]]]]]
+[let lean-plate-left [pipe [ext-y #[#[-31.0 1112.0] #[31.0 1112.0] #[66.0 1165.0] #[66.0 1257.5] #[-83.0 1257.5] #[-83.0 1172.0]] Y_IN Y_R]
+  [difference [ky X_L Z_L 47.5 0.0 20.0 128]]
+  [difference [fold-u [map [fn [p] [ky [+ X_L [nth p 0]] [+ Z_L [nth p 1]] 2.25 0.0 20.0 24]] RS04_BACK_PTS]]]
+  [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.75 0.0 20.0 24]] yoke-spots]]]]]
+[let lean-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-plate-left]]
