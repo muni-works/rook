@@ -7,7 +7,7 @@
 | Height | 1.82 m |
 | Weight with battery | goal 70 kg, the list adds up to 68, likely 63 to 74 |
 | Joints | 31: 6 per leg, 7 per arm, 3 waist, 2 neck |
-| Width | 53.5 cm at the shoulders, 57 with the arms hanging, 40 at the hips |
+| Width | 53.5 cm at the shoulders, 61 with the arms hanging, 40 at the hips |
 
 ![Front, three-quarter and side](look/look.jpg)
 
@@ -22,12 +22,12 @@ The outer shape is in [`look/`](look/): shapes, the check that every motor fits,
 | Hip, forward/back axis | 928 | Shin, knee to ankle | 387 |
 | Hip, turn and sideways axes cross | 780 | Between the legs' middles | 260 |
 | Knee | 447 | Hips, outside | 396 |
-| Ankle | 60 | Arms hanging, outside | 573 |
+| Ankle | 60 | Arms hanging, outside | 608 |
 
 ## Hip: the turn motor sits above the sideways motor
 Order from the pelvis down: forward/back, turn, sideways. The mini has forward/back, sideways, turn. That takes the turn motor out of the thigh, which gets 110 x 107 mm in the middle instead of 128 x 128.
 
-**In the walking simulation it costs nothing.** Mini scaled to 70 kg, straight walk of about 0.8 m/s, same 24 shoves for both ([`hip-order.ts`](../mini/walk/new-legs/hip-order.ts)). N.m, mini's order / this one, runs that stayed up:
+**In the walking simulation it costs nothing.** Mini scaled to 70 kg, straight walk set to 0.8 m/s, which really made about 0.55, same 24 shoves for both ([`hip-order.ts`](../mini/walk/new-legs/hip-order.ts)). N.m, mini's order / this one, runs that stayed up:
 
 | | Average (rms) | 99 % of the time under | Highest, motors held to 120 |
 |---|---:|---:|---:|
@@ -43,7 +43,75 @@ With 24 other shoves 14 / 20 stayed up, and tipping reached 134 / 195 once. Not 
 
 **The forward/back motor runs at its rating (35 to 40 with good cooling).** Its heat has to go into the frame.
 
-**A bearing of our own carries the tipping,** because RobStride gives no limit. One per side, in the pelvis wall in front of the motor: slim crossed roller, 80 x 96 x 8 mm, full of rollers (IKO CRBS 808 V, 15.5 kN static). It takes 4.0 kN at the 146 spike and 8.3 kN at the 195 one, so 3.9 and 1.9 times margin. The motor drives through a thin disc that gives in tipping. Guess: 0.3 kg more per side. The two motors move 4 mm inward each, 3.6 mm stay between them.
+**A bearing of our own carries the tipping,** because RobStride gives no limit. One at each of the three hip joints: an ordinary ball bearing, 61816-2RS, 80 x 100 x 10 mm, sealed. Force and tipping together, at the simulation's hardest moments:
+
+| Joint | Tipping, N.m | Margin at 11.2 kN | at 13.3 kN | Tips by, degrees |
+|---|---:|---:|---:|---:|
+| Forward/back | 195 | 1.5 | **1.8** | 0.14 to 0.16 |
+| Turn | 170 | 2.2 | **2.6** | 0.14 to 0.16 |
+| Sideways | 203 | 1.8 | **2.1** | 0.15 to 0.16 |
+
+Sellers state 11.2 to 15 kN static for the same size, so buy one that says 13.3 or more. By calculation, with stiff rings and an estimated ball size.
+
+**The motor drives through five spring steel sheets,** 0.2 mm each, held inside at radius 23 and outside at 31. They bend with the tipping, 120 to 135 MPa typical and 186 at most, and carry the full 120 N.m with 36 MPa. 3 N.m of tipping still reach the motor. **Sideways push isn't kept from it:** 1.1 to 4.7 kN, depending on how stiff the motor's own bearing is. Nobody has stated that.
+
+![Hip metal](look/hip.jpg)
+Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.**
+
+| Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
+|---|---:|---|---:|---:|
+| Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.9 with its rings |
+| Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
+| Hip arm | 2 | 7075, milled | 390 g | 2.3 |
+| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 280 g, 380 with its ring | 2.6 |
+| Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
+
+Margins are from the exported parts, at the simulation's hardest moments, calculated as if everything that touches were joined solidly.
+
+**Open:** the screws between tube, rings and hub, the holder up to the waist motor, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+
+**Checked again with the loads of both walks below, shoves included.** Thigh head 3.6, hip arm 2.9, bracket 3.3, pelvis tube 2.9, bearings about 2.1 forward/back, 1.8 turn, 2.2 sideways. The turn joint tips more than before, up to 225 N.m instead of 170. All stay over 1.5.
+
+## Walk and heat
+**Default walk: 0.4 m/s, with a straighter standing knee. 0.55 m/s for short stretches, with the old walk's settings.** Both in [`walk/walk.json`](walk/walk.json), printed by [`walk/table.ts`](walk/table.ts). At 0.4 the body is 2 cm higher than in the old walk, steps are 10 % longer and slower. After a shove both take quick short steps for 1.5 seconds.
+
+| | 0.4, old walk | **0.4, default** | **0.55, old walk, used** | From |
+|---|---:|---:|---:|---|
+| Standing knee bent, degrees | 45 | 38 | 44 | simulation |
+| Forward/back, average N.m | 34 | **28** | **42** | simulation |
+| Sideways | 30 | **29** | **30** | simulation |
+| Turn | 23 | **18** | **26** | simulation |
+| Knee, both motors together | 71 | **53** | **73** | simulation |
+| Falls without a shove, runs of 7 seconds | 0 of 32 | 1 of 56 | 0 of 32 | simulation |
+| Still up after a shove | 78 of 96 | 68 of 96 | 79 of 96 | simulation |
+| Heat, both forward/back motors together, W | 163 | **111** | **249** | torque x maker's figures |
+| Minutes to 75 degrees, no heat lost | 11 | **14** | **8** | estimate |
+| Minutes, metal behind and a plain cover | 14 | **28** | **10** | estimate |
+| Minutes, with a small fan and vents | 19 to 26 | **60 or more** | **12 to 15** | estimate |
+
+- Minutes count from 25 degrees to the first motor's housing at 75. With heat loss that's the knee at 0.4 before, the forward/back pair in the others.
+- **The heat paths are estimates, nothing is measured:** 2,300 J per degree for two motors in their tube, 1,050 for the sideways motor, 700 to 1,300 for the metal behind at 1.2 to 3 W per degree, 0.5 W per degree through the cover, 1.2 to 2 W per degree with a fan.
+- **The price of the straighter knee:** it catches fewer shoves. At 0.55 m/s that was 60 of 96 for only 2 minutes more, so the old walk stays there.
+- Not drawn: fan and vents. No belt.
+
+## Thigh and knee metal
+
+![Thigh metal](look/thigh.jpg)
+Left thigh, drawn in [`frame/thigh.loon`](frame/thigh.loon). **Draft, not for making.** **The knee is being changed:** its motors move into the shin, two side plates on the thigh hold them. Saddle, knee tube and knee plates below will be replaced.
+
+| Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
+|---|---:|---|---:|---:|
+| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.3 |
+| Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 172 long | 400 g | over 1.9 |
+| Saddle, thigh tube to knee tube | 2 | 6061, turned, one curved cut | 280 g | over 1.9 |
+| Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 360 g | over 1.9 |
+| Knee plate | 4 | 6061 sheet, 4 mm, laser cut | 50 g | over 1.9 |
+
+Both thighs: 3.6 kg. Margins as at the hip: exported parts, hardest moments, joined solidly.
+
+**The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
+
+**Open:** the screws, the shin's side plates on the knee motors, end stops, cables. The knee's cover has to get up to 2 mm fuller low at the back, left and right, or the knee tube's ends come too close to it.
 
 ## Knee: two RS04 on one axis
 **Decided: (b).** 
@@ -66,13 +134,13 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 **Speed is enough.** In the mini's walking simulation, shoved, the knee reaches what would be 7.8 rad/s here. An RS04 still gives about 95 N.m at 13.6 rad/s. Holding every joint to about 6 rad/s didn't make it fall more often: 16 of 24 shoves ended upright, against 15 without the limit.
 
 ## Motors and torque, N.m
-| Joint | Motor | Needed on average, slow / quicker walk | It gives all the time | Needed at most | Peak |
+| Joint | Motor | Needed on average, 0.4 / 0.55 m/s | It gives all the time | Needed at most | Peak |
 |---|---|---:|---:|---:|---:|
-| Hip forward/back | RS04 | 25 / **46** | 29 to 40 | **120** | 120 |
-| Hip sideways | RS04 | 31 / 37 | 29 to 40 | 105 | 120 |
-| Hip turn | RS04 | 16 / 25 | 29 to 40 | 73 | 120 |
-| Knee | 2 x RS04 | 38 / 53 | 57 to 80 | 182 | 240 |
-| Ankle, both motors, rods about 1.8:1 | 2 x RS06 | - / 15 | 29 to 40 | 128 | 130 |
+| Hip forward/back | RS04 | 28 / **42** | 29 to 40 | **120** | 120 |
+| Hip sideways | RS04 | 29 / 30 | 29 to 40 | 105 | 120 |
+| Hip turn | RS04 | 18 / 26 | 29 to 40 | 73 | 120 |
+| Knee | 2 x RS04 | 53 / 73 | 57 to 80 | 182 | 240 |
+| Ankle, both motors, rods about 1.8:1 | 2 x RS06 | 25 / 16 | 29 to 40 | 128 | 130 |
 | Waist lean, both motors through rods | 2 x RS04 | 56 at 30 degrees | 57 to 80 | 79 at 45 degrees | 240 |
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
@@ -81,7 +149,7 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 
 - "All the time" is the maker's figure, standing still to turning, on a large metal plate. A real mount gives less. **An RS04 holds its full 120 only for 1 to 3 seconds.**
 - Leg figures are the mini's simulation, scaled by weight and height, +-30 %. The rest is by hand. The simulated knee and hip were cut off at 120.
-- **Hip sideways is the one to watch.** Recordings of another small robot, scaled the same way, gave up to 60 there on average instead of 31. Standing on one leg takes 77.
+- **Hip sideways is the one to watch.** Recordings of another small robot, scaled the same way, gave up to 60 there on average instead of 30. Standing on one leg takes 77.
 
 ## Do the motors fit?
 ![Motors inside the outer shape](look/look-motors.jpg)

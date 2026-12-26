@@ -1,0 +1,168 @@
+(version 1)
+
+# nerv pro: distances for nets that can reach 30 V or more in a fault (classes HV and HVS, 0.3 mm). Same rules as nerv.kicad_dru.
+# Values from shared/rules-check/README.md. Where two rules fit, KiCad takes the later one.
+
+# Areas stay a little further from pads: a part's metal can reach past its pad, and the part can sit 0.1 mm out of place
+(rule "areas beside pads"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName")
+  (constraint clearance (min 0.29mm)))
+(rule "areas beside pads HV"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS')")
+  (constraint clearance (min 0.41mm)))
+(rule "areas beside the gates of the big transistors"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && B.Pad_Number == '1' && (B.memberOfFootprint('Q1') || B.memberOfFootprint('Q72') || B.memberOfFootprint('Q2') || B.memberOfFootprint('Q3') || B.memberOfFootprint('Q71') || B.memberOfFootprint('Q11') || B.memberOfFootprint('Q12') || B.memberOfFootprint('Q13') || B.memberOfFootprint('Q14') || B.memberOfFootprint('Q15') || B.memberOfFootprint('Q21') || B.memberOfFootprint('Q22') || B.memberOfFootprint('Q23') || B.memberOfFootprint('Q24') || B.memberOfFootprint('Q25') || B.memberOfFootprint('Q51') || B.memberOfFootprint('Q52') || B.memberOfFootprint('Q61') || B.memberOfFootprint('Q62'))")
+  (constraint clearance (min 0.57mm)))
+# Metal that reaches past its own pad: areas stay 0.3 mm from the metal, with the part 0.15 mm out of place
+(rule "areas beside metal, 0.38 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R17') || B.memberOfFootprint('R18') || B.memberOfFootprint('R19') || B.memberOfFootprint('R90') || B.memberOfFootprint('R94') || B.memberOfFootprint('R105') || B.memberOfFootprint('R170') || B.memberOfFootprint('R194') || B.memberOfFootprint('R208'))")
+  (constraint clearance (min 0.38mm)))
+(rule "areas beside metal, 0.40 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C11') || B.memberOfFootprint('C89') || B.memberOfFootprint('C90'))")
+  (constraint clearance (min 0.40mm)))
+(rule "areas beside metal, 0.42 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R84'))")
+  (constraint clearance (min 0.42mm)))
+(rule "areas beside metal, 0.48 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R96') || B.memberOfFootprint('R196'))")
+  (constraint clearance (min 0.48mm)))
+(rule "areas beside metal, 0.50 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C14') || B.memberOfFootprint('C15') || B.memberOfFootprint('C17') || B.memberOfFootprint('C18') || B.memberOfFootprint('C24') || B.memberOfFootprint('C66') || B.memberOfFootprint('L2'))")
+  (constraint clearance (min 0.50mm)))
+(rule "areas beside metal, 0.52 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C39') || B.memberOfFootprint('C57') || B.memberOfFootprint('C105') || B.memberOfFootprint('FB2'))")
+  (constraint clearance (min 0.52mm)))
+(rule "areas beside metal, 0.56 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C3') || B.memberOfFootprint('C300') || B.memberOfFootprint('C700') || B.memberOfFootprint('C400') || B.memberOfFootprint('C500') || B.memberOfFootprint('C600'))")
+  (constraint clearance (min 0.56mm)))
+(rule "areas beside metal, 0.66 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('D48'))")
+  (constraint clearance (min 0.66mm)))
+(rule "areas beside metal, 0.70 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R10') || B.memberOfFootprint('R93') || B.memberOfFootprint('R193'))")
+  (constraint clearance (min 0.70mm)))
+(rule "areas beside metal, 0.72 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('F2') || B.memberOfFootprint('F3') || B.memberOfFootprint('F4') || B.memberOfFootprint('F5'))")
+  (constraint clearance (min 0.72mm)))
+(rule "areas beside metal, 0.74 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('D42'))")
+  (constraint clearance (min 0.74mm)))
+(rule "areas beside metal, 0.76 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('L1'))")
+  (constraint clearance (min 0.76mm)))
+(rule "areas beside metal, 0.86 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C1') || B.memberOfFootprint('C8') || B.memberOfFootprint('C9') || B.memberOfFootprint('C12') || B.memberOfFootprint('C50') || B.memberOfFootprint('C51') || B.memberOfFootprint('C52') || B.memberOfFootprint('C53') || B.memberOfFootprint('C58') || B.memberOfFootprint('C59') || B.memberOfFootprint('C60') || B.memberOfFootprint('C61') || B.memberOfFootprint('C62') || B.memberOfFootprint('C63') || B.memberOfFootprint('C95') || B.memberOfFootprint('C96') || B.memberOfFootprint('C98') || B.memberOfFootprint('C100') || B.memberOfFootprint('C101') || B.memberOfFootprint('C303') || B.memberOfFootprint('C403') || B.memberOfFootprint('C503') || B.memberOfFootprint('C603') || B.memberOfFootprint('Q4') || B.memberOfFootprint('Q8') || B.memberOfFootprint('Q18') || B.memberOfFootprint('Q41') || B.memberOfFootprint('Q42') || B.memberOfFootprint('Q43') || B.memberOfFootprint('Q44') || B.memberOfFootprint('Q45'))")
+  (constraint clearance (min 0.86mm)))
+(rule "areas beside metal, 0.90 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('Q1') || B.memberOfFootprint('Q2') || B.memberOfFootprint('Q3') || B.memberOfFootprint('Q11') || B.memberOfFootprint('Q12') || B.memberOfFootprint('Q13') || B.memberOfFootprint('Q14') || B.memberOfFootprint('Q15') || B.memberOfFootprint('Q21') || B.memberOfFootprint('Q22') || B.memberOfFootprint('Q23') || B.memberOfFootprint('Q24') || B.memberOfFootprint('Q25') || B.memberOfFootprint('Q51') || B.memberOfFootprint('Q52') || B.memberOfFootprint('Q61') || B.memberOfFootprint('Q62') || B.memberOfFootprint('Q71') || B.memberOfFootprint('Q72'))")
+  (constraint clearance (min 0.90mm)))
+(rule "areas beside metal, 0.96 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C103') || B.memberOfFootprint('C104') || B.memberOfFootprint('C110'))")
+  (constraint clearance (min 0.96mm)))
+(rule "areas beside metal, 1.10 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('RS1') || B.memberOfFootprint('RS2') || B.memberOfFootprint('RS11') || B.memberOfFootprint('RS12') || B.memberOfFootprint('RS13') || B.memberOfFootprint('RS14') || B.memberOfFootprint('RS15'))")
+  (constraint clearance (min 1.10mm)))
+(rule "areas beside metal, 1.12 mm"
+  (layer outer)
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('L3') || B.memberOfFootprint('L4'))")
+  (constraint clearance (min 1.12mm)))
+(rule "HV inner layers"
+  (layer inner)
+  (condition "(A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS')")
+  (constraint clearance (min 0.2mm)))
+(rule "bare pads HV"
+  (layer outer)
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS')")
+  (constraint clearance (min 0.5mm)))
+
+# Two pads of one part, as its maker made them
+(rule "own pads 0402 resistors"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('R*')")
+  (constraint clearance (min 0.47mm)))
+(rule "own pads 0402 capacitors"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.memberOfFootprint('C*')")
+  (constraint clearance (min 0.39mm)))
+(rule "own pads TOLL"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('Q1') || A.memberOfFootprint('Q72') || A.memberOfFootprint('Q2') || A.memberOfFootprint('Q3') || A.memberOfFootprint('Q71') || A.memberOfFootprint('Q11') || A.memberOfFootprint('Q12') || A.memberOfFootprint('Q13') || A.memberOfFootprint('Q14') || A.memberOfFootprint('Q15') || A.memberOfFootprint('Q21') || A.memberOfFootprint('Q22') || A.memberOfFootprint('Q23') || A.memberOfFootprint('Q24') || A.memberOfFootprint('Q25') || A.memberOfFootprint('Q51') || A.memberOfFootprint('Q52') || A.memberOfFootprint('Q61') || A.memberOfFootprint('Q62'))")
+  (constraint clearance (min 0.39mm)))
+(rule "own pads XT30 with signal pins"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('J13') || A.memberOfFootprint('J14') || A.memberOfFootprint('J15'))")
+  (constraint clearance (min 0.39mm)))
+(rule "own pads SOT-23-6"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('U1') || A.memberOfFootprint('U22') || A.memberOfFootprint('U42'))")
+  (constraint clearance (min 0.34mm)))
+(rule "own pads LM5013 and LM5164"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('U5') || A.memberOfFootprint('U39') || A.memberOfFootprint('U40'))")
+  (constraint clearance (min 0.44mm)))
+(rule "own pads 0.5 mm pitch"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && (A.memberOfFootprint('U2') || A.memberOfFootprint('U7') || A.memberOfFootprint('U11') || A.memberOfFootprint('U12') || A.memberOfFootprint('U13') || A.memberOfFootprint('U14') || A.memberOfFootprint('U15') || A.memberOfFootprint('U29') || A.memberOfFootprint('U44'))")
+  (constraint clearance (min 0.19mm)))
+
+# A high-voltage track leaving a 0.5 mm pitch chip passes its neighbour pad. Only inside the chip's own outline
+(rule "escape U2"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U2') && A.intersectsCourtyard('U2')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U7"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U7') && A.intersectsCourtyard('U7')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U11"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U11') && A.intersectsCourtyard('U11')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U12"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U12') && A.intersectsCourtyard('U12')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U13"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U13') && A.intersectsCourtyard('U13')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U14"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U14') && A.intersectsCourtyard('U14')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U15"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U15') && A.intersectsCourtyard('U15')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U29"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U29') && A.intersectsCourtyard('U29')")
+  (constraint clearance (min 0.19mm)))
+(rule "escape U44"
+  (condition "A.Type == 'Track' && B.Type == 'Pad' && (A.NetClass == 'HV' || A.NetClass == 'HVS' || B.NetClass == 'HV' || B.NetClass == 'HVS') && B.memberOfFootprint('U44') && A.intersectsCourtyard('U44')")
+  (constraint clearance (min 0.19mm)))
+
+# These ground pads have one thermal spoke plus their own track to a ground via. KiCad doesn't count that track.
+(rule "ground pad U38.2"
+  (condition "A.memberOfFootprint('U38') && A.Pad_Number == '2'")
+  (constraint min_resolved_spokes 1))
+(rule "ground pad C706.2"
+  (condition "A.memberOfFootprint('C706') && A.Pad_Number == '2'")
+  (constraint min_resolved_spokes 1))
+# These four ground pads have their own track to a ground via; the sliver of ground area beside each touches with one spoke
+(rule "U34 pad 4 has its own track"
+  (condition "A.memberOfFootprint('U34') && A.Pad_Number == '4'")
+  (constraint min_resolved_spokes 1))
+(rule "U26 pad 3 has its own track"
+  (condition "A.memberOfFootprint('U26') && A.Pad_Number == '3'")
+  (constraint min_resolved_spokes 1))
+(rule "R502 pad 2 has its own track"
+  (condition "A.memberOfFootprint('R502') && A.Pad_Number == '2'")
+  (constraint min_resolved_spokes 1))
+(rule "C700 pad 2 has its own track"
+  (condition "A.memberOfFootprint('C700') && A.Pad_Number == '2'")
+  (constraint min_resolved_spokes 1))
