@@ -12,6 +12,8 @@
 |---|---|---|---|
 | 2026-12-26 | **rook full's shoulder: a round cap that ends flush, with one thin seam.** The arm goes 145 degrees out and 12 inward. Bracket and arm plates are milled for it | Cam | clean look |
 | 2026-12-26 | **rook full's elbow and arm covers: thin ring seams,** an 8 mm slot for the plate on the outside, a 3 mm slot for the wires on the body side. The elbow bends to 120 degrees, with a soft hollow above it | Cam | |
+| 2026-12-26 | **rook full's arm covers open along two thin lines,** one down the front and one down the back, on the side facing the body. Outer shell plus lid | Cam | yes to the picture |
+| 2026-12-26 | **The strip over the top of rook full's elbow is its own small piece,** without screws. It adds two short lines across the joint, between the two slots | Cam | plate and wires keep it from being part of either half |
 | 2026-12-26 | **rook full's wrist: version C.** The palm bends 70 degrees each way, 30 side to side | Cam | |
 | 2026-12-26 | **rook full's hips: about 6 mm wider per side, and the leg goes 38 degrees out.** The opening stays hidden while standing | Cam | yes to the picture. [Shape](full/look/look.jpg) |
 | 2026-12-26 | **rook full's knee: round seams, flush with the leg's sides. Both knee motors sit in the shin, it bends 110 degrees.** The thigh is 3 to 6 mm fuller just above the knee | Cam | yes to the picture. The metal is next |

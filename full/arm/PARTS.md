@@ -46,7 +46,7 @@ About 1.03 kg finished. **Raw metal:** about 5 kg per arm with what is milled aw
 
 ## Covers
 
-Not drawn yet. Scaled from the mini's arm covers: about 700 g of ASA per arm, so 2 spools for both arms, [$26.99](https://www.matterhackers.com/store/c/asa) each, read 2026-12-25, out of stock then.
+Two of them are drawn, see [the README](README.md#covers). Scaled from the mini's arm covers: about 700 g of ASA per arm, so 2 spools for both arms, [$26.99](https://www.matterhackers.com/store/c/asa) each, read 2026-12-25, out of stock then.
 
 ## Small parts, per arm
 

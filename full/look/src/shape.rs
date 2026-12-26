@@ -149,3 +149,7 @@ pub fn leg(z: f64) -> (f64, f64) {
     let w = |g: &dyn Fn(f64, f64) -> f64, lo: f64, hi: f64| { let v: Vec<f64> = (0..=n).map(|i| lo + (hi - lo) * i as f64 / n as f64).filter(|&a| (-20..=20).any(|b| g(a, b as f64) < 0.0)).collect(); v.last().unwrap_or(&0.0) - v.first().unwrap_or(&0.0) };
     (w(&|a, b| f(b, a), 50., 210.), w(&|a, b| f(a, HIP[1] + b), -90., 90.))
 }
+/// the left arm alone, hanging: x forward, u out, d down from the shoulder. Upper arm and forearm
+fn raw(x: f64, u: f64, d: f64) -> Q { Q { x, y: 0.0, z: 0.0, s: 0.0, sa: 0.0, d, u, fx: x, fd: d } }
+pub fn upper_at(x: f64, u: f64, d: f64) -> f64 { upper0(&raw(x, u, d)) }
+pub fn fore_at(x: f64, u: f64, d: f64) -> f64 { fore0(&raw(x, u, d)) }

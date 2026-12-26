@@ -4,7 +4,7 @@
 
 ![metal of the whole arm](arm.jpg)
 
-Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. Covers aren't drawn yet.
+Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. The first two covers are drawn, see [Covers](#covers).
 
 | Part | File | Per arm | Made from | Weight, all |
 | --- | --- | --- | --- | --- |
@@ -92,5 +92,17 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 
 - **Elbow covers:** the shape is approved: a soft hollow in the front of the upper arm, so the elbow bends the full 120 degrees with 2 mm or more between the covers. It is in `../look`. The covers themselves aren't drawn yet.
 - **Wires:** see [WIRES.md](WIRES.md). By the numbers they fit through every joint. Drawn from the shoulder to the elbow (`wires.loon`), nothing tried with real wire.
-- **Wrist cover:** the approved forearm is closed down to the hand, so the wrist can't bend yet. Where the cover is cut isn't decided.
+- **Wrist cover:** version C is agreed (palm 70 degrees each way, 30 side to side), but not drawn as parts yet.
 - The motor sizes come from the maker's drawings. Measure a real one first.
+
+## Covers
+
+![elbow cover, closed and pulled apart](cover/elbow.jpg)
+
+**Drawings, do not print yet.** In `cover/`: `upper.loon` (upper arm below the ring seam, shell and lid) and `elbow.loon` (shell, lid and the strip over the top). Still missing: the piece above the ring seam, which comes with the shoulder caps, and the forearm, which comes with the wrist.
+
+- Drawn for the left arm, the right one is the mirror image. Wall 1.8 mm. All five pieces together about 160 cm³ of plastic.
+- One screw holds the upper arm's lid, two hold the elbow's. All three are on the side facing the body.
+- The elbow motor's body belongs to the upper arm and turns inside the elbow cover, so that cover only touches a1 and the forearm motor.
+- The wires have to lie flat, side by side, in the elbow's 3 mm slot. A round bundle doesn't fit.
+- `skin/` holds the approved shape as rings, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.
