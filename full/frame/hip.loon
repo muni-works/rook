@@ -5,8 +5,8 @@
 ; PARTS  pelvis-tube   1x  stock tube 5 x 1/8 inch, 6061-T6, 128.6 long. Holds both forward/back motors
 ;        ring          4x  6061, turned and drilled. Bearing seat and motor mount: 2 in the pelvis, 2 on the brackets. All the same
 ;        hip-arm       1x left, 1x right (mirrored), milled 7075-T651
-;        bracket-tube  2x  the pelvis's tube, 51.1 long, its front turned to a slight cone
-;        bracket-hub   2x  6061, turned, one curved cut
+;        bracket-tube  2x  the pelvis's tube, 51.1 long, its front 9 mm turned down to 122.4
+;        bracket-hub   2x  6061, turned, one curved cut with the tube's step
 ;        drive-sheet  30x  spring steel 0.2, laser cut, 5 per joint
 ; BUY    61816-2RS, 80 x 100 x 10, at least 13.3 kN static: 6x
 ; MOTORS RS04. Front against the ring, 10x M4 from the bearing's side, heads sunk
@@ -70,14 +70,17 @@
   [difference [at-turn [spots 10 53.0 18.0 36.0 4.5 -1.0 12.0]]]
   [difference [at-turn [spots 10 53.0 18.0 36.0 7.5 5.0 12.0]]]]]
 
-; ---- bracket: tube round the sideways motor, ring in front, hub on top
+; ---- bracket: tube round the sideways motor, ring in front, hub on top. The tube's front is turned down for the thigh's cover, the hub's foot follows that step
+[let R_C 61.2] [let Z_C 2.0]              ; radius in front, where it begins
 [let bracket-tube [pipe [at-side [cz T_O -40.1 11.0]]
   [difference [at-side [cz T_I -42.0 12.0]]]
-  [difference [intersection [bx 20.0 50.0 700.0 40.0 210.0 [+ Z_S 80.0]] [at-side [difference [translate 0.0 0.0 2.0 [cone T_O 61.2 9.0]] [cz 80.0 2.0 11.0]]]]]
+  [difference [at-side [difference [cz R_C [- Z_C 1.0] 13.0] [cz 80.0 Z_C 12.0]]]]
   [difference [intersection [bx -40.0 100.0 [+ Z_S 40.0] 23.0 160.0 870.0] [turn-cz 24.5 [+ Z_S 40.0] 870.0]]]]]  ; reaching the 9x M5
 [let bracket-hub [pipe [at-turn [union [cz 40.0 3.0 50.0] [cz 43.0 10.2 50.0]]]
   [difference [at-turn [hub-cuts 14.0]]]
-  [difference [at-side [cz T_O -100.0 100.0]]]
+  [difference [at-side [cz T_O -100.0 Z_C]]]
+  [difference [at-side [cz R_C [- Z_C 1.0] 12.0]]]
+  [difference [at-side [cz T_O 11.0 100.0]]]
   [difference [bx -80.0 40.0 600.0 80.0 220.0 [+ Z_S 20.0]]]]]
 
 ; ---- pelvis tube, open on top for the cables

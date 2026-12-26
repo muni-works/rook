@@ -10,6 +10,8 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-26 | **rook full's hips: about 6 mm wider per side, and the leg goes 38 degrees out.** The opening stays hidden while standing | Cam | yes to the picture. [Shape](full/look/look.jpg) |
+| 2026-12-26 | **rook full's knee: round seams, flush with the leg's sides. Both knee motors sit in the shin, it bends 110 degrees.** The thigh is 3 to 6 mm fuller just above the knee | Cam | yes to the picture. The metal is next |
 | 2026-12-26 | **rook full's hip: one ordinary ball bearing at each of the three joints,** 61816-2RS, 80 x 100 x 10 mm, a brand that states at least 13.3 kN static. No crossed rollers, no fork | coordinator, after Cam found crossed rollers too expensive | about $17 to 25 each. [Loads](full/SIZE.md) |
 | 2026-12-26 | **rook full's hip motors drive through five thin spring steel sheets,** 0.2 mm each, the same kit at all three joints | coordinator | the motor turns the leg but doesn't get tipped |
 | 2026-12-26 | **rook full's hip arm is milled from 7075.** The rest of the frame stays sheet where that holds | coordinator | ordinary aluminum is too weak there |
@@ -284,3 +286,4 @@ On paper, nothing drawn for making. Details in `body/chest-plan/NARROW.md` in [#
 | 2026-12-25 | **Mini knee as drawn:** shallower bow in front, 7 mm groove beside the roll on the inside of the leg | Cam | "beautiful" |
 | 2026-12-25 | **Mini hip: the leg's cable is fully hidden.** A flat strip lies coiled between pelvis and hip arm. The forward/back stops become one bridge over it, with two 4 mm bars each instead of one of 5.5 | Cam | "Fully hidden", chosen over a loop that shows. The outside and the leg's swing stay as they are |
 | 2026-12-25 | **Mini forearm 35 mm shorter.** From the elbow to the hand's face it is now 144 instead of 179. Upper arm, elbow and hand stay | Cam | "Yes, it's much better", from a picture. With the gripper on, the arms looked too long |
+| 2026-12-26 | **Rook full eyes: a black mount with a dark ring round a small wide camera,** two Waveshare IMX219-120. Not bought yet, see [the head's notes](full/head/README.md) | Cam | "Lgtm", from a picture. The loose plates are gone, the outside stays as it is |
