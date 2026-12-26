@@ -62,11 +62,11 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 |---|---:|---|---:|---:|
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
-| Hip arm | 2 | 7075, milled | 390 g | 2.2 |
+| Hip arm | 2 | 7075, milled | 390 g | 1.6, [all grids](#margins-on-every-grid) |
 | Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
-Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. Grid 1.5 mm or finer: 2 mm, used before, made them look up to twice as good.
+Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. The hip arm on four grids down to 0.8 mm, the others on 1.5 or finer: 2 mm, used before, made them look up to twice as good.
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
@@ -105,21 +105,42 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
-| Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 3.0 |
-| Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.7 |
-| Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.9 |
+| Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.2 |
+| Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.3 |
+| Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.8 |
 | Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 2.1 |
 | Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
-| Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.5 |
-| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 2.5 |
-| Shin block, knee tube to shin sheets | 2 | 7075, milled | 350 g | 2.2 |
+| Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
+| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.1 |
+| Shin block, knee tube to shin sheets | 2 | 7075, milled | 380 g | 2.1 |
 | Shin sheets, knee to ankle | 2 of each | 7075 sheet, 4 mm, laser cut | 210 g | 1.5 |
 | Box between the sheets, low | 2 | 7075, milled, 96 long | 210 g | 1.5 |
 
-Both legs from the thigh head to the ankle: 5.9 kg without screws. Margins are from the exported parts at the hardest moments of both walks, on grids down to 1 mm (knee tube, knee plates and thigh tube 1.2), each alloy with its own yield (7075: 435, 6061: 240). Below the thigh tube the parts touch only round their screws. The last 1 mm beside a clamped face or a screw's rim is left out, it shows the calculation, not the part. If the two ankle motors carried nothing at all, the shin would have 1.48.
+Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
+
+### Margins on every grid
+| Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
+|---|---:|---:|---:|---:|
+| Hip arm | 2.10 | 2.24 | **1.59** | 1.94 |
+| Thigh head | 3.24 | 3.03 | 3.18 | **2.17** |
+| Thigh tube | 2.67 | **2.26** | 2.49 | 2.39 |
+| Fork block | 1.97 | 2.02 | 1.93 | **1.82** |
+| Side plates | 2.33 | **2.06** | 2.10 | 2.29 |
+| Knee tube | 2.18 | 1.93 | **1.71** | 1.77 |
+| Knee plates | 7.93 | **3.08** | 4.49 | 4.94 |
+| Shin block | 3.19 | 3.01 | 2.33 | **2.11** |
+| Shin sheets and box: ankle to the lower motor | 1.85 | 1.91 | 1.86 | **1.76** |
+| beside the box's top | 1.84 | **1.54** | 1.59 | 1.60 |
+| round the lower motor | 2.78 | 2.39 | 2.29 | **2.28** |
+| round the upper motor | 2.17 | 2.12 | **1.70** | 1.85 |
+
+From the exported parts at the hardest moments of both walks, shoves included, each alloy with its own yield (7075: 435, 6061: 240). Below the thigh tube the parts touch only round their screws. The last 1 mm beside a clamped face or a screw's rim is left out: there the number belongs to the calculation, not to the part. If the two ankle motors carried nothing at all, the lowest spot, beside the box's top, would have 1.49.
+
+- **Two parts were changed because of the finer grids:** the shin block holds the knee tube further round, with 12 screws instead of 10 (the tube had fallen to 1.36). The shin sheets are 1 mm wider at the rear beside the box's top (1.48 before).
+- **For the shop:** the knee tube's twelve M4 countersinks are not drawn. True 90 degree cones from the inside, 8.4 across at the inner face. They are in the calculation. The thigh tube's eight M5 are drawn, from the outside.
 
 - **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
-- **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.1 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
+- **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
 - **The side plates are 3.2 mm, not 4.** With 4 the thigh's cover would have 0.6 mm left at one spot.
 - **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
 - **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side. At 30 toes up with 10 sideways the rods don't reach.
