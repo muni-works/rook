@@ -62,11 +62,13 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 |---|---:|---|---:|---:|
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
-| Hip arm | 2 | 7075, milled | 390 g | 1.8 |
+| Hip arm | 2 | 7075, milled | 390 g | 2.2 |
 | Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
 Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. Grid 1.5 mm or finer: 2 mm, used before, made them look up to twice as good.
+
+The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
 **Open:** the screws between tube, rings and hub, the holder up to the waist motor, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
 
@@ -103,7 +105,7 @@ Left thigh, drawn in [`frame/thigh.loon`](frame/thigh.loon). **Draft, not for ma
 
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
-| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.8 |
+| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 3.0 |
 | Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 172 long | 400 g | over 1.9 |
 | Saddle, thigh tube to knee tube | 2 | 6061, turned, one curved cut | 280 g | over 1.9 |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 360 g | over 1.9 |
