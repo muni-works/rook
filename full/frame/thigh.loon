@@ -25,7 +25,7 @@
 ; what the bracket sweeps when the leg swings sideways: r 64.7, up to 0.6 in front of the bearing ring
 ; its inner corner is a round of 3, drawn as three small steps, to be milled round. The bracket is turned down there
 ; 8x M5 countersunk hold its lower end on the fork block's plug
-[let plug-holes [fn [d z] [at-thigh [fold-u [map [fn [k] [translate 0.0 0.0 z [rotate 0.0 90.0 [* 45.0 [+ 0.5 k]] [translate 0.0 0.0 30.0 [cylinder-n [/ d 2.0] 20.0 24]]]]] [range 0 8]]]]]]
+[let plug-holes [fn [d z] [at-thigh [fold-u [map [fn [k] [translate 0.0 0.0 z [rotate 0.0 0.0 [* 45.0 [+ 0.5 k]] [rotate 0.0 90.0 0.0 [translate 0.0 0.0 30.0 [cylinder-n [/ d 2.0] 20.0 24]]]]]] [range 0 8]]]]]]
 [let thigh-tube [pipe [at-thigh [cz R_T Z_LOW Z_TOP]] [difference [at-thigh [cz R_TI 460.0 830.0]]] [difference [plug-holes 5.5 539.7]]]]
 [let thigh-head [pipe [union [intersection [translate X_H Y_H 0.0 [cz R_H [+ Z_TOP 8.0] 824.0]] [bx X_CUT 60.0 600.0 80.0 200.0 900.0]] [at-thigh [union [cz R_T Z_TOP 712.0] [cz [- R_TI 0.05] 660.0 [+ Z_TOP 1.0]]]]]
   [difference [at-side [cz 64.7 -80.0 8.6]]]
