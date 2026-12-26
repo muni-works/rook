@@ -37,11 +37,11 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 | (1.0, 0.8, 0.67, 0.5 mm) | the same with the push reversed | 2.2 |
 | | twist, 36 N·m | 3.3 |
 | | forward, 51 N·m | 6.0 |
-| Elbow box (two or three of 1.0, 0.8, 0.67 mm) (1) | arm level to the side, 3 kg | 1.6 |
-| | the same with the push reversed | 3.0 |
+| Elbow box (1.0, 0.8, 0.67, 0.5 mm) (1) | arm level to the side, 3 kg | 1.7 |
+| (1.0, 0.67 mm) | the same with the push reversed | 3.0 |
 | | elbow motor's full 36 N·m | 4.8 |
 | | 3 kg sideways at the hand, forearm turned 90 degrees | 3.0 |
-| | upper-arm motor's full 36 N·m, twisting | 1.9 |
+| (1.0, 0.8, 0.67, 0.5 mm) | upper-arm motor's full 36 N·m, twisting | 1.5 |
 | a1, elbow to forearm motor (0.5, 0.4 mm) | lowest of 5: full motor torques and 3 kg from every side, sideways and twisting also on the finer grid | 2.5 |
 | a2, forearm motor to wrist (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 2.6 |
 | a3, between the wrist motors (0.5, 0.375 mm) | bending, twisting, sideways | 1.6, 1.7, 1.9 |
@@ -49,7 +49,7 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 
 **Bearing pin and bush, by hand:** about 870 N, 6 MPa on the plastic bush and 6 MPa bending in the journal. Far below what either can take.
 
-**The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. All countersinks in this folder are now drawn as real 90 degree cones. They used to be flat steps, and a shop would have cut them that way. The other parts were calculated again with the cones and none got weaker, so the table keeps their older, slightly lower numbers.
+**The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. All countersinks in this folder are now drawn as real 90 degree cones. They used to be flat steps, and a shop would have cut them that way. The other parts were calculated again with the cones. The elbow box has its new numbers in the table: twisting gives 2.67, 1.54, 2.16 and 1.87 from coarse to fine, the 1.54 is a single cell. The other parts stayed the same or got slightly better, and the table keeps their older numbers.
 
 **a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is 0.6 wider with a beveled edge. Outside nothing changed. Both motors have 0.5 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
 
