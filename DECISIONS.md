@@ -15,6 +15,8 @@
 | 2026-12-26 | **rook full's wrist: version C.** The palm bends 70 degrees each way, 30 side to side | Cam | |
 | 2026-12-26 | **rook full's hips: about 6 mm wider per side, and the leg goes 38 degrees out.** The opening stays hidden while standing | Cam | yes to the picture. [Shape](full/look/look.jpg) |
 | 2026-12-26 | **rook full's knee: round seams, flush with the leg's sides. Both knee motors sit in the shin, it bends 110 degrees.** The thigh is 3 to 6 mm fuller just above the knee | Cam | yes to the picture. The metal is next |
+| 2026-12-26 | **rook full's shin: two flat 7075 sheets, full width past both ankle motors, a milled block above and a milled box below. No plate in front or behind.** The ankle rods are bent outward to pass outside the sheets | rose, choice left open by the coordinator | the lightest of the versions tried that holds 1.5. [Figures](full/SIZE.md) |
+| 2026-12-26 | **rook full's knee side plates: 3.2 mm, not 4** | rose | the thigh's cover needs the room |
 | 2026-12-26 | **rook full's hip: one ordinary ball bearing at each of the three joints,** 61816-2RS, 80 x 100 x 10 mm, a brand that states at least 13.3 kN static. No crossed rollers, no fork | coordinator, after Cam found crossed rollers too expensive | about $17 to 25 each. [Loads](full/SIZE.md) |
 | 2026-12-26 | **rook full's hip motors drive through five thin spring steel sheets,** 0.2 mm each, the same kit at all three joints | coordinator | the motor turns the leg but doesn't get tipped |
 | 2026-12-26 | **rook full's hip arm is milled from 7075.** The rest of the frame stays sheet where that holds | coordinator | ordinary aluminum is too weak there |

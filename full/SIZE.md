@@ -62,11 +62,11 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 |---|---:|---|---:|---:|
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
-| Hip arm | 2 | 7075, milled | 390 g | 2.2 |
+| Hip arm | 2 | 7075, milled | 390 g | 1.6, [all grids](#margins-on-every-grid) |
 | Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
-Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. Grid 1.5 mm or finer: 2 mm, used before, made them look up to twice as good.
+Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. The hip arm on four grids down to 0.8 mm, the others on 1.5 or finer: 2 mm, used before, made them look up to twice as good.
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
@@ -98,24 +98,58 @@ The hip arm's inner corner beside the turn motor is round with 3 mm now, before 
 - **The price of the straighter knee:** it catches fewer shoves. At 0.55 m/s that was 60 of 96 for only 2 minutes more, so the old walk stays there.
 - Not drawn: fan and vents. No belt.
 
-## Thigh and knee metal
+## Thigh, knee and shin metal
 
-![Thigh metal](look/thigh.jpg)
-Left thigh, drawn in [`frame/thigh.loon`](frame/thigh.loon). **Draft, not for making.** **The knee is being changed:** its motors move into the shin, two side plates on the thigh hold them. Saddle, knee tube and knee plates below will be replaced.
+![Leg metal](look/thigh.jpg)
+Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`](frame/shin.loon). **Draft, not for making.** Both knee motors and both ankle motors sit in the shin. The thigh holds the knee motors' outputs with two side plates.
 
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
-| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 3.0 |
-| Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 172 long | 400 g | over 1.9 |
-| Saddle, thigh tube to knee tube | 2 | 6061, turned, one curved cut | 280 g | over 1.9 |
-| Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 360 g | over 1.9 |
-| Knee plate | 4 | 6061 sheet, 4 mm, laser cut | 50 g | over 1.9 |
+| Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.2 |
+| Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.3 |
+| Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.8 |
+| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 2.1 |
+| Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
+| Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
+| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.1 |
+| Shin block, knee tube to shin sheets | 2 | 7075, milled | 380 g | 2.1 |
+| Shin sheets, knee to ankle | 2 of each | 7075 sheet, 4 mm, laser cut | 210 g | 1.5 |
+| Box between the sheets, low | 2 | 7075, milled, 96 long | 210 g | 1.5 |
 
-Both thighs: 3.6 kg. Margins as at the hip: exported parts, hardest moments, joined solidly.
+Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
+
+### Margins on every grid
+| Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
+|---|---:|---:|---:|---:|
+| Hip arm | 2.10 | 2.24 | **1.59** | 1.94 |
+| Thigh head | 3.24 | 3.03 | 3.18 | **2.17** |
+| Thigh tube | 2.67 | **2.26** | 2.49 | 2.39 |
+| Fork block | 1.97 | 2.02 | 1.93 | **1.82** |
+| Side plates | 2.33 | **2.06** | 2.10 | 2.29 |
+| Knee tube | 2.18 | 1.93 | **1.71** | 1.77 |
+| Knee plates | 7.93 | **3.08** | 4.49 | 4.94 |
+| Shin block | 3.19 | 3.01 | 2.33 | **2.11** |
+| Shin sheets and box: ankle to the lower motor | 1.85 | 1.91 | 1.86 | **1.76** |
+| beside the box's top | 1.84 | **1.54** | 1.59 | 1.60 |
+| round the lower motor | 2.78 | 2.39 | 2.29 | **2.28** |
+| round the upper motor | 2.17 | 2.12 | **1.70** | 1.85 |
+
+From the exported parts at the hardest moments of both walks, shoves included, each alloy with its own yield (7075: 435, 6061: 240). Below the thigh tube the parts touch only round their screws. The last 1 mm beside a clamped face or a screw's rim is left out: there the number belongs to the calculation, not to the part. If the two ankle motors carried nothing at all, the lowest spot, beside the box's top, would have 1.49.
+
+- **Two parts were changed because of the finer grids:** the shin block holds the knee tube further round, with 12 screws instead of 10 (the tube had fallen to 1.36). The shin sheets are 1 mm wider at the rear beside the box's top (1.48 before).
+- **For the shop:** the knee tube's twelve M4 countersinks are not drawn. True 90 degree cones from the inside, 8.4 across at the inner face. They are in the calculation. The thigh tube's eight M5 are drawn, from the outside.
+
+- **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
+- **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
+- **The side plates are 3.2 mm, not 4.** With 4 the thigh's cover would have 0.6 mm left at one spot.
+- **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
+- **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side. At 30 toes up with 10 sideways the rods don't reach.
+- Over the whole bend of 0 to 110 the metal keeps at least 2 mm to the other half's cover. Between the side plates and the knee tube are 0.5 mm.
+- Kept free in the thigh tube: a round place of 82 x 40, z 600 to 640, for a fan.
 
 **The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
 
-**Open:** the screws, the shin's side plates on the knee motors, end stops, cables. The knee's cover has to get up to 2 mm fuller low at the back, left and right, or the knee tube's ends come too close to it.
+**Open:** the head's screws into the tube, end stops, cables, foot and ankle joint, the rods' ends.
 
 ## Knee: two RS04 on one axis
 **Decided: (b).** 
@@ -144,7 +178,7 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 | Hip sideways | RS04 | 29 / 30 | 29 to 40 | 105 | 120 |
 | Hip turn | RS04 | 18 / 26 | 29 to 40 | 73 | 120 |
 | Knee | 2 x RS04 | 53 / 73 | 57 to 80 | 182 | 240 |
-| Ankle, both motors, rods about 1.8:1 | 2 x RS06 | 25 / 16 | 29 to 40 | 128 | 130 |
+| Ankle, both motors, rods about 1.7:1 | 2 x RS06 | 25 / 16 | 28 to 38 | 128 | 125 |
 | Waist lean, both motors through rods | 2 x RS04 | 56 at 30 degrees | 57 to 80 | 79 at 45 degrees | 240 |
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
@@ -158,13 +192,12 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 ## Do the motors fit?
 ![Motors inside the outer shape](look/look-motors.jpg)
 
-Every motor and the battery keep at least 5 mm to the outside, 3 in the arms, room for a 2.5 mm cover included. Not checked: brackets, cables, the computer, raised arms.
+Every motor and the battery keep at least 5 mm to the outside, the lower ankle motor 4.5, 3 in the arms, room for a 2.5 mm cover included. Not checked: brackets, cables, the computer, raised arms.
 
-- **Moved from the enlarged positions, no joint moved except the hip turn:** waist lean motors 17 mm forward, ankle motors 10 and 23 mm back, upper arm motor 85 instead of 132 mm from the shoulder. The first shoulder motor stays where it was, its face is now 77.3 mm from the shoulder's middle.
+- **Moved from the enlarged positions, no joint moved except the hip turn:** waist lean motors 17 mm forward, ankle motors 10 and 23 mm back and 16 mm down, upper arm motor 85 instead of 132 mm from the shoulder. The first shoulder motor stays where it was, its face is now 77.3 mm from the shoulder's middle.
 - **The battery is a new block,** 140 x 124 x 227 mm, 3 layers of 32 cells, between the shoulder motors. The old block ran into them, that was a mistake in the first layout.
-- One ankle rod passes the lower ankle motor with 0.8 mm. To be solved with the metal.
 - Hand and forearm clear the hips by 26 mm when the arm swings.
-- **Waist lean** works like the mini's ankle: a cross joint in the waist, two RS04 low in the chest, two rods. It should need no extra height, but takes the lowest 12 cm of the chest. It weighs about 3.7 kg, the two motors included (metal guessed).
+- **Waist lean** works like the mini's ankle: a cross joint in the waist, its middle at z 1090, two RS04 low in the chest, two rods. It should need no extra height, but takes the lowest 12 cm of the chest. It weighs about 3.7 kg, the two motors included (metal guessed).
 - The waist cover has to give way when the chest leans. Not drawn.
 
 ## Weight, kg

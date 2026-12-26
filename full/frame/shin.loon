@@ -1,0 +1,79 @@
+; !! DO NOT MAKE: draft. Real motors and tube to be measured, screws, stops and cables not finished !!
+;
+; shin.loon -- rook full, shin metal with both knee motors, left side. Run with VCAD_LOON_PATH=<repo root>. mm.
+; Measured from the knee, leg's middle: x forward, y left, z up, standing. The parts at the end are in their places above the floor
+;
+; PARTS  knee-tube    2x  the pelvis's 5 x 1/8 inch tube, 112.4 long. Both knee motors slide in, one from each side
+;        knee-plate   4x  7075 sheet, 4 thick, laser cut, edge drilled. Holds a motor's front in the tube
+;        shin-block   2x  7075, milled. Holds the tube from below over 100 mm with 12x M4 countersunk from inside, shin sheets left and right
+;        shin-sheet   2x -a, 2x -b, 7075 sheet, 4 thick, laser cut. From the knee to the ankle, both ankle motors between them. a holds the upper motor, b the lower one
+;        shin-box     2x  7075, milled, 50.8 x 38.1 x 96, walls 4.8. Closes the sheets below the motors: the foot twists with up to 212 N.m
+; MOTORS knee: 2x RS04 back to back, outputs outward. Ankle: 2x RS06, the upper one's output to the left, the lower one's to the right
+[use shared.robstride [RS06_FRONT_PTS]]
+[let D2R 0.017453292519943295]
+[let Y_H 130.0] [let Z_K 446.7] [let Z_A -386.7]      ; knee in the robot; ankle from the knee
+[let T_O 63.5] [let T_I 60.325]           ; 5 inch tube
+[let X_M -3.0] [let Z_1 -126.7] [let Z_2 -216.7]      ; ankle motors
+[let S_IN 25.4] [let S_T 4.0]             ; sheets: inner side from the middle, thickness
+[let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+[let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let ky [fn [x z r y0 y1] [translate x y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
+[let kh [fn [x z r y0 y1] [translate x y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 24]]]]]
+[let ext-y [fn [pts y0 y1] [extrude 0.0 [- y1 y0] 0.0 [sketch 0.0 y0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]
+[let arc [fn [cu cv r a0 a1 n] [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
+[let at-pts [fn [pts r y0 y1] [fold-u [map [fn [p] [kh [nth p 0] [nth p 1] r y0 y1]] pts]]]]
+
+; ---- round the knee motors
+; tube to block, M4 countersunk from inside: degrees from straight down, distance from the middle
+[let saddle-pts #[#[-40.0 -42.0] #[-13.0 -42.0] #[13.0 -42.0] #[40.0 -42.0] #[-40.0 -14.0] #[40.0 -14.0] #[-40.0 14.0] #[40.0 14.0] #[-40.0 42.0] #[-13.0 42.0] #[13.0 42.0] #[40.0 42.0]]]
+[let saddle-holes [fn [d] [fold-u [map [fn [p] [translate 0.0 [nth p 1] 0.0 [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 -80.0 [cylinder-n [/ d 2.0] 25.0 24]]]]] saddle-pts]]]]
+; COUNTERSINKS NOT DRAWN, tell the shop: 90 degree cones from the tube's inside, 8.4 across at the inner face, no flat bottom
+[let knee-tube0 [pipe [ky 0.0 0.0 T_O -56.2 56.2] [difference [ky 0.0 0.0 T_I -60.0 60.0]]
+  [difference [saddle-holes 4.5]]
+  [difference [translate 20.0 0.0 -70.0 [cylinder-n 8.0 20.0 32]]]]]    ; cables, down through the block
+[let knee-plate0 [pipe [ky 0.0 0.0 [- T_I 0.05] 52.2 56.2]
+  [difference [ky 0.0 0.0 46.0 50.0 60.0]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]]]
+
+; ---- block
+[let bolts #[#[-39.0 -66.0] #[-39.0 -78.0] #[35.0 -66.0] #[35.0 -78.0] #[-16.0 -75.0] #[12.0 -75.0]]]
+; with wings: a 5 mm shell round the tube, beside the sheets
+[let R_W 68.5]
+[let shin-block0 [pipe [union [bx -46.0 [- 0.0 S_IN] -84.0 42.0 S_IN -46.0] [intersection [ky 0.0 0.0 R_W -50.0 50.0] [bx -51.5 -60.0 -90.0 51.5 60.0 -42.0]]]
+  [difference [ky 0.0 0.0 T_O -70.0 70.0]]
+  [difference [ky X_M Z_1 46.0 -70.0 70.0]]
+  [difference [translate 20.0 0.0 -120.0 [cylinder-n 8.0 80.0 32]]]
+  [difference [at-pts bolts 2.1 -30.0 30.0]]
+  [difference [saddle-holes 3.3]]]]
+
+; ---- sheets
+[let foot-end [arc 0.0 Z_A 15.0 200.0 340.0 20]]
+[let front-side #[#[14.0 -362.0] #[17.4 -338.0] #[24.0 -315.0] #[29.0 -290.0] #[33.4 -262.0] #[36.5 -238.0] #[38.5 -217.0] #[40.0 -190.0] #[42.0 -126.0] #[42.0 -48.0] #[-47.4 -46.0]]]
+; the rear edge: 3.2 under the cover down to z0, then in to the box's rear at z1, inner corner round with r.
+; The ankle rods are bent outward and pass outside the sheets beside the motors
+[let X_R -15.1]            ; 1 behind the box beside its top, the sheets carry most there. Flush with it from 25 further down, the lower ankle rod needs the room
+[let rear [fn [z0 z1 r] [let m [/ [- z0 z1] 30.5]] [let zc [+ z1 [* r [- m [sqrt [+ 1.0 [* m m]]]]]]]
+  [flatten #[#[#[-47.4 -140.0] #[-46.7 -175.0] #[-45.6 -205.0] #[-44.6 z0]] [arc [- X_R r] zc r [/ [atan2 1.0 m] D2R] 0.0 12] #[#[X_R -276.7] #[-14.1 -301.7] #[-14.1 -346.0]]]]]]
+[let box-pts #[#[-3.0 -274.0] #[15.0 -274.0] #[-3.0 -314.0] #[15.0 -314.0] #[-4.0 -350.0] #[9.0 -350.0]]]
+; both motors go without their rear bottom screw, the rods pass close by there. The upper one also without the rear top one, its hole weakened the edge that carries most.
+; The lower one also without the front bottom one, its hole would be 0.4 from the sheet's edge
+[let spots-a [flatten #[[slice RS06_FRONT_PTS 0 3] [slice RS06_FRONT_PTS 4 5] [slice RS06_FRONT_PTS 6 8]]]]
+[let spots-b [flatten #[[slice RS06_FRONT_PTS 0 5] [slice RS06_FRONT_PTS 6 7]]]]
+[let sheet [fn [zm rear spots] [pipe [ext-y [flatten #[foot-end front-side rear]] S_IN [+ S_IN S_T]]
+  [difference [ky 0.0 0.0 [+ R_W 0.3] 0.0 60.0]]
+  [difference [ky X_M zm 26.1 20.0 40.0]]
+  [difference [at-pts [map [fn [p] #[[+ X_M [nth p 0]] [+ zm [nth p 1]]]] spots] 1.7 20.0 40.0]]
+  [difference [at-pts bolts 2.7 20.0 40.0]] [difference [at-pts box-pts 2.7 20.0 40.0]]
+  [difference [ky 0.0 Z_A 7.0 20.0 40.0]]]]]
+[let shin-box0 [pipe [bx -14.1 [- 0.0 S_IN] -360.0 24.0 S_IN -264.0]
+  ; hollow, milled from both ends, corners round with 6
+  [difference [union [bx -9.3 -14.6 -400.0 19.2 14.6 -200.0] [bx -3.3 -20.6 -400.0 13.2 20.6 -200.0]]]
+  [difference [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] -400.0 [cylinder-n 6.0 200.0 48]]] #[#[-3.3 -14.6] #[13.2 -14.6] #[-3.3 14.6] #[13.2 14.6]]]]]
+  [difference [at-pts box-pts 2.1 -30.0 30.0]]]]
+
+[let place [fn [o] [translate 0.0 Y_H Z_K o]]] [let other [fn [o] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]
+[let knee-tube [place knee-tube0]]
+[let knee-plate-out [place knee-plate0]] [let knee-plate-in [place [other knee-plate0]]]
+[let shin-block [place shin-block0]] [let shin-box [place shin-box0]]
+[let shin-sheet-a [place [sheet Z_1 [rear -226.7 -248.7 30.0] spots-a]]] [let shin-sheet-b [place [other [sheet Z_2 [rear -240.7 -260.7 20.0] spots-b]]]]
+[material "al" 0.80 0.82 0.85 0.9 0.4]
