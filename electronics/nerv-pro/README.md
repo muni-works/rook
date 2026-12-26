@@ -175,6 +175,8 @@ Stock and prices from JLC's public parts list on 2026-12-26, small quantities.
 | Fuse 0680L2000, head | 1 | **20** | $1.1 |
 | Clamp 5.0SMDJ18A, head | 1 | 2,155 and more, several makers | $0.4 |
 
+**Order files:** `./order.sh BUILD_OUT OUT` after `build.sh`. It writes the Gerbers and both lists for JLC, and turns every part the way JLC counts ([`jlc-order`](../../shared/jlc-order)). It orders nothing.
+
 - **Fuse:** 0998080 in the first version was wrong, that's the larger MEGA size with 51 mm between the holes. JDT's figures (58 V, breaks 2,500 A, 41 x 12 x 8 mm) are from the shop's listing, no sheet found. Same size with a sheet: OptiFuse MIDA-80A, but it only breaks 1,000 A at 58 V. The pack is 50.4 V.
 - **Capacitor:** any 100 V polymer type of 10 mm, up to 13 mm high, at least 27 uF and at most 35 mOhm fits. Panasonic 100SXV27M goes on the same land. **Not AISHI SPZ1KM470G12:** the shop lists it as 100 V, by the maker's table that size is the 80 V type.
 
