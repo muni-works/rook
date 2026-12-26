@@ -1,0 +1,61 @@
+; !! DO NOT MAKE: draft. Real motors and tube to be measured, screws, stops and cables not finished !!
+;
+; shin.loon -- rook full, shin metal with both knee motors, left side. Run with VCAD_LOON_PATH=<repo root>. mm.
+; Measured from the knee, leg's middle: x forward, y left, z up, standing. The parts at the end are in their places above the floor
+;
+; PARTS  knee-tube    2x  the pelvis's 5 x 1/8 inch tube, 112.4 long. Both knee motors slide in, one from each side
+;        knee-plate   4x  6061 sheet, 4 thick, laser cut, edge drilled. Holds a motor's front in the tube
+;        shin-block   2x  6061, milled. Sits under the tube, shin sheets left and right
+;        shin-sheet   4x  6061 sheet, 4 thick, laser cut, all the same. From the knee to the ankle, both ankle motors between two of them
+;        shin-tie     2x  6061 bar, 24 x 24, 50 long
+; MOTORS knee: 2x RS04 back to back, outputs outward. Ankle: 2x RS06, the upper one's output to the left, the lower one's to the right
+[use shared.robstride [RS06_FRONT_PTS]]
+[let D2R 0.017453292519943295]
+[let Y_H 130.0] [let Z_K 446.7] [let Z_A -386.7]      ; knee in the robot; ankle from the knee
+[let T_O 63.5] [let T_I 60.325]           ; 5 inch tube
+[let X_M -3.0] [let Z_1 -126.7] [let Z_2 -216.7]      ; ankle motors
+[let S_IN 25.0] [let S_T 4.0]             ; sheets: inner side from the middle, thickness
+[let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+[let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let ky [fn [x z r y0 y1] [translate x y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
+[let kh [fn [x z r y0 y1] [translate x y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 24]]]]]
+[let ext-y [fn [pts y0 y1] [extrude 0.0 [- y1 y0] 0.0 [sketch 0.0 y0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]
+[let arc [fn [cu cv r a0 a1 n] [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
+[let at-pts [fn [pts r y0 y1] [fold-u [map [fn [p] [kh [nth p 0] [nth p 1] r y0 y1]] pts]]]]
+
+; ---- round the knee motors
+[let knee-tube0 [pipe [ky 0.0 0.0 T_O -56.2 56.2] [difference [ky 0.0 0.0 T_I -60.0 60.0]]
+  [difference [translate 20.0 0.0 -70.0 [cylinder-n 8.0 20.0 32]]]]]    ; cables, down through the block
+[let knee-plate0 [pipe [ky 0.0 0.0 [- T_I 0.05] 52.2 56.2]
+  [difference [ky 0.0 0.0 46.0 50.0 60.0]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]]]
+
+; ---- block
+[let bolts #[#[-37.0 -57.0] #[-37.0 -71.0] #[35.0 -57.0] #[35.0 -71.0] #[-16.0 -71.0] #[12.0 -71.0]]]
+[let shin-block0 [pipe [bx -46.0 [- 0.0 S_IN] -84.0 42.0 S_IN -40.0]
+  [difference [ky 0.0 0.0 T_O -70.0 70.0]]
+  [difference [ky X_M Z_1 46.0 -70.0 70.0]]
+  [difference [translate 20.0 0.0 -120.0 [cylinder-n 8.0 80.0 32]]]
+  [difference [at-pts bolts 2.1 -30.0 30.0]]]]
+
+; ---- sheet: two holes for the motors' centring rings, screws all round, narrow at the ankle
+[let sheet-pts [flatten #[
+  #[#[-48.0 -43.0] #[-48.0 -238.0] #[-42.0 -256.0] #[-15.0 -290.0]]
+  [arc 0.0 Z_A 15.0 180.0 360.0 24]
+  #[#[15.0 -290.0] #[36.0 -256.0] #[42.0 -238.0] #[42.0 -48.0]]]]]
+[let tie-pts #[#[-6.0 -279.7] #[6.0 -279.7]]]
+[let shin-sheet0 [pipe [ext-y sheet-pts S_IN [+ S_IN S_T]]
+  [difference [ky 0.0 0.0 [+ T_O 0.1] 0.0 60.0]]
+  [difference [ky X_M Z_1 26.1 20.0 40.0]] [difference [ky X_M Z_2 26.1 20.0 40.0]]
+  [difference [at-pts [map [fn [p] #[[+ X_M [nth p 0]] [+ Z_1 [nth p 1]]]] RS06_FRONT_PTS] 1.7 20.0 40.0]]
+  [difference [at-pts [map [fn [p] #[[+ X_M [nth p 0]] [+ Z_2 [nth p 1]]]] RS06_FRONT_PTS] 1.7 20.0 40.0]]
+  [difference [at-pts bolts 2.7 20.0 40.0]] [difference [at-pts tie-pts 2.7 20.0 40.0]]
+  [difference [ky 0.0 Z_A 7.0 20.0 40.0]]]]
+[let shin-tie0 [pipe [bx -12.0 [- 0.0 S_IN] -291.7 12.0 S_IN -267.7] [difference [at-pts tie-pts 2.1 -30.0 30.0]]]]
+
+[let place [fn [o] [translate 0.0 Y_H Z_K o]]] [let other [fn [o] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]
+[let knee-tube [place knee-tube0]]
+[let knee-plate-out [place knee-plate0]] [let knee-plate-in [place [other knee-plate0]]]
+[let shin-block [place shin-block0]] [let shin-tie [place shin-tie0]]
+[let shin-sheet-out [place shin-sheet0]] [let shin-sheet-in [place [other shin-sheet0]]]
+[material "al" 0.80 0.82 0.85 0.9 0.4]

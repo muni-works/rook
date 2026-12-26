@@ -1,26 +1,26 @@
 ; !! DO NOT MAKE: draft. Real motors and tubes to be measured, screws, stops and cables not finished !!
 ;
 ; thigh.loon -- rook full, thigh metal, left side. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
+; The knee motors are in the shin (shin.loon). The thigh reaches down to them with two side plates, screwed to the motors' output discs
 ;
-; PARTS  thigh-tube   2x  stock tube 3.5 x 1/8 inch, 6061-T6, 172 long, sawn straight
-;        thigh-head   2x  milled. Hub in the sideways joint's bearing, goes down in front of the sideways motor, plugs into the thigh tube
-;        knee-saddle  2x  6061, turned, its lower end cut round to sit on the knee tube, other end plugs into the thigh tube
-;        knee-tube    2x  the pelvis's 5 x 1/8 inch tube, 112.4 long. Both knee motors slide in, one from each side
-;        knee-plate   4x  6061 sheet, 4 thick, laser cut, edge drilled. Holds a motor's front in the tube
-; MOTORS 2x RS04 back to back, faces at y 77.8 and 182.2
+; PARTS  thigh-tube   2x  stock tube 3.5 x 1/8 inch, 6061-T6, 159.3 long, sawn straight
+;        thigh-head   2x  milled 7075. Hub in the sideways joint's bearing, goes down in front of the sideways motor, plugs into the thigh tube
+;        fork-block   2x  milled 7075, plugs into the thigh tube's lower end, side plates left and right
+;        fork-plate   4x  7075 sheet, 4 thick, laser cut
+;        knee-disc    4x  6061, turned, between a motor's output and the side plate
 [let D2R 0.017453292519943295]
 [let Y_H 130.0] [let Z_S 780.2] [let Z_K 446.7] [let X_F 20.1]
 [let X_T 8.0] [let X_H 5.3] [let X_CUT 12.0]               ; middle of thigh tube, of the head's round outside
-[let Z_LOW 518.0] [let Z_TOP 690.0]        ; thigh tube's ends
+[let Z_LOW 530.7] [let Z_TOP 690.0]        ; thigh tube's ends
 [let R_H 50.8] [let R_T 44.45] [let R_TI 41.275]  ; head, 3.5 inch tube
-[let T_O 63.5] [let T_I 60.325]           ; 5 inch tube
 [let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+[let ext-y [fn [pts y0 y1] [extrude 0.0 [- y1 y0] 0.0 [sketch 0.0 y0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]
+[let arc [fn [cu cv r a0 a1 n] [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
 [let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
 [let cz [fn [r z0 z1] [translate 0.0 0.0 z0 [cylinder-n r [- z1 z0] 128]]]]
 [let spots [fn [n r a0 step d z0 z1] [fold-u [map [fn [k] [translate [* r [cos [* D2R [+ a0 [* k step]]]]] [* r [sin [* D2R [+ a0 [* k step]]]]] z0 [cylinder-n [/ d 2.0] [- z1 z0] 24]]] [range 0 n]]]]]
 [let at-side [fn [o] [translate X_F Y_H Z_S [rotate 0.0 90.0 0.0 o]]]]         ; z -> +x
 [let at-thigh [fn [o] [translate X_T Y_H 0.0 o]]]
-[let knee-y [fn [r y0 y1] [translate 0.0 y0 Z_K [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
 
 ; what the bracket sweeps when the leg swings sideways: r 64.7, up to 0.6 in front of the bearing ring
 [let sweep [union [at-side [cz 64.7 -80.0 11.6]] [bx -80.0 50.0 Z_S 31.7 210.0 900.0]]]
@@ -35,18 +35,30 @@
   [difference [at-thigh [cz 38.0 650.0 707.0]]]
   [difference [intersection [at-thigh [cz 38.0 690.0 748.0]] [bx 37.0 80.0 680.0 60.0 180.0 760.0]]]   ; hollow, milled from below
   [difference [at-side [spots 12 35.5 15.0 30.0 2.5 2.0 11.0]]]]]
-[let knee-saddle [pipe [at-thigh [union [cz 50.0 480.0 Z_LOW] [cz [- R_TI 0.05] 481.0 [+ Z_LOW 30.0]]]]
-  [difference [at-thigh [cz 36.0 470.0 550.0]]]
-  [difference [knee-y T_O 60.0 200.0]]]]
-[let knee-tube [pipe [knee-y T_O 73.8 186.2]
-  [difference [knee-y T_I 70.0 190.0]]
-  [difference [at-thigh [cz 20.0 500.0 520.0]]]
-  ; ends bevelled 2.5 outside, for the knee's cover
-  [difference [translate 0.0 183.7 Z_K [rotate -90.0 0.0 0.0 [difference [cone T_O 60.0 3.5] [cz 80.0 0.0 3.0]]]]]
-  [difference [translate 0.0 76.3 Z_K [rotate 90.0 0.0 0.0 [difference [cone T_O 60.0 3.5] [cz 80.0 0.0 3.0]]]]]]]
-[let knee-plate [pipe [cz [- T_I 0.05] 0.0 4.0]
-  [difference [cz 46.0 -1.0 5.0]]
-  [difference [spots 10 53.0 18.0 36.0 4.5 -1.0 5.0]]]]
-[let knee-plate-out [translate 0.0 182.2 Z_K [rotate -90.0 0.0 0.0 knee-plate]]]
-[let knee-plate-in [translate 0.0 73.8 Z_K [rotate -90.0 0.0 0.0 knee-plate]]]
+
+; ---- knee. Seen from the side, measured from the knee: x forward, up
+[let F_IN 56.7] [let F_T 4.0]              ; side plates: inner side from the leg's middle, thickness
+[let knee-at [fn [o] [translate 0.0 Y_H Z_K o]]]
+[let ky [fn [r y0 y1] [translate 0.0 y0 0.0 [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
+[let out-spots [fn [n r a0 step d] [fold-u [map [fn [k] [let a [* D2R [+ a0 [* k step]]]] [translate [* r [cos a]] 50.0 [* r [sin a]] [rotate -90.0 0.0 0.0 [cylinder-n [/ d 2.0] 15.0 24]]]] [range 0 n]]]]]
+[let fork-pts [flatten #[[arc 0.0 0.0 34.0 180.0 360.0 40] #[#[45.0 70.0] #[45.0 78.0] #[39.0 84.0] #[-10.0 84.0] #[-28.0 56.0]]]]]
+[let bolts #[#[-6.0 74.0] #[12.0 74.0] #[28.0 74.0] #[38.0 74.0]]]
+[let at-bolts [fn [r y0 y1] [fold-u [map [fn [p] [translate [nth p 0] y0 [nth p 1] [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 24]]]] bolts]]]]
+; output: 9x M5 in threes, 3 pins of 6 between them
+[let out-holes [union [fold-u [map [fn [a] [out-spots 3 18.0 [+ a 30.0] 30.0 5.4]] #[0.0 120.0 240.0]]] [out-spots 3 17.93 0.0 120.0 6.05]]]
+[let fork-plate0 [pipe [ext-y fork-pts F_IN [+ F_IN F_T]]
+  [difference out-holes]
+  [difference [ky 8.0 50.0 70.0]]
+  [difference [at-bolts 3.2 50.0 70.0]]]]
+[let knee-disc0 [pipe [ky 24.5 52.7 F_IN] [difference out-holes] [difference [ky 8.0 50.0 70.0]]]]
+; block: stays outside r 73 of the knee and leaves room for the calf, which comes up to 64.4 when the knee is bent 110 degrees
+[let block0 [intersection [bx -40.0 [- 0.0 F_IN] 58.0 52.0 F_IN 84.0] [rotate 0.0 0.0 45.0 [bx -69.3 -69.3 50.0 69.3 69.3 90.0]]]]
+[let fork-block0 [pipe [union block0 [translate X_T 0.0 0.0 [cz [- R_TI 0.05] 70.0 109.0]]]
+  [difference [ky 73.0 -70.0 70.0]]
+  [difference [rotate 0.0 20.0 0.0 [bx -120.0 -70.0 0.0 0.0 70.0 65.4]]]
+  [difference [translate X_T 0.0 0.0 [cz 33.0 40.0 120.0]]]
+  [difference [at-bolts 2.5 36.0 70.0]] [difference [at-bolts 2.5 -70.0 -36.0]]]]
+[let fork-block [knee-at fork-block0]]
+[let fork-plate-out [knee-at fork-plate0]] [let fork-plate-in [knee-at [mirror 0.0 0.0 0.0 0.0 1.0 0.0 fork-plate0]]]
+[let knee-disc-out [knee-at knee-disc0]] [let knee-disc-in [knee-at [mirror 0.0 0.0 0.0 0.0 1.0 0.0 knee-disc0]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4]
