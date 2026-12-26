@@ -23,8 +23,8 @@ pub fn list() -> Vec<M> {
         c("shoulder 1 RS03", [0., SH[1] - face * ct, SH[2] + face * st], [0., ct, -st], 53.6, 2.0 * j1, Y), c("shoulder 2 RS03", SH, x, 53.6, 56.6, Y),
         c("upper arm turn RS06 (moved)", arm(85.), dn, 44., 50.5, G), c("elbow RS06", arm(291.), ou, 44., 50.5, G),
         c("forearm turn RS00", arm(367.), fdn, 28.5, 52., B), c("wrist 1 RS00", arm(426.5), ou, 28.5, 52., B), c("wrist 2 RS00", arm(484.5), fx, 28.5, 52., B),
-        // down to z 113, below that they are in the ankle's sleeve. Lower joints: x -33, 20 and 21 to the side, z 62
-        rod([-22., 38., 320.], [-30.8, 23.6, 113.]), rod([-22., -37.3, 230.], [-29.7, -25.9, 113.]),
+        // down to z 113, below that they are in the ankle's sleeve. Lower joints: x -33, 20 and 21.7 to the side, z 62
+        rod([-22., 38., 320.], [-30.8, 23.6, 113.]), rod([-22., -37.6, 230.], [-29.7, -26.5, 113.]),
         // 3 layers of 32 cells, 21 x 70, with 5 mm case
         M { n: "battery (moved)", c: [-10., 0., 1374.], ax: z, k: K::Box([70., 62., 113.5]), col: D },
     ]

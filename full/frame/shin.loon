@@ -41,13 +41,14 @@
 ; ---- sheets. Behind, below their motor, they leave way for the ankle rods
 [let foot-end [arc 0.0 Z_A 15.0 200.0 340.0 20]]
 [let front-side #[#[14.0 -362.0] #[17.0 -338.0] #[22.0 -315.0] #[24.0 -290.0] #[32.5 -262.0] #[36.5 -238.0] #[38.5 -217.0] #[40.0 -190.0] #[42.0 -126.0] #[42.0 -48.0] #[-46.0 -46.0]]]
-; the rear edge below a motor at height zm, the same on both sheets
-[let rear [fn [zm] [flatten #[[map [fn [p] #[[nth p 0] [+ zm [nth p 1]]]] #[#[-44.5 -19.5] #[-37.0 -22.8] #[-30.0 -21.0] #[-14.1 -25.8] #[-11.2 -29.5]]] #[#[-11.2 -332.0] #[-14.1 -346.0]]]]]]
-[let sheet-pts [fn [zm] [flatten #[foot-end front-side [rear zm]]]]]
+; the rear edge below a motor at height zm, the same on both sheets, then each one's own way for its rod
+[let rear [fn [zm] [map [fn [p] #[[nth p 0] [+ zm [nth p 1]]]] #[#[-44.5 -19.5] #[-37.0 -22.8] #[-30.0 -21.0] #[-14.1 -25.8]]]]]
+[let low-a #[#[-13.6 -200.0] #[-13.6 -262.0] #[-14.1 -346.0]]] [let low-b #[#[-14.1 -272.0] #[-10.5 -281.0] #[-10.5 -334.0] #[-14.1 -346.0]]]
+[let sheet-pts [fn [zm low] [flatten #[foot-end front-side [rear zm] low]]]]
 [let box-pts #[#[-3.0 -274.0] #[15.0 -274.0] #[-3.0 -314.0] #[15.0 -314.0] #[-4.0 -350.0] #[9.0 -350.0]]]
 ; both motors go without their rear bottom screw, the rods pass there
 [let seven [flatten #[[slice RS06_FRONT_PTS 0 5] [slice RS06_FRONT_PTS 6 8]]]]
-[let sheet [fn [zm] [pipe [ext-y [sheet-pts zm] S_IN [+ S_IN S_T]]
+[let sheet [fn [zm low] [pipe [ext-y [sheet-pts zm low] S_IN [+ S_IN S_T]]
   [difference [ky 0.0 0.0 [+ T_O 0.1] 0.0 60.0]]
   [difference [ky X_M zm 26.1 20.0 40.0]]
   [difference [at-pts [map [fn [p] #[[+ X_M [nth p 0]] [+ zm [nth p 1]]]] seven] 1.7 20.0 40.0]]
@@ -61,5 +62,5 @@
 [let knee-tube [place knee-tube0]]
 [let knee-plate-out [place knee-plate0]] [let knee-plate-in [place [other knee-plate0]]]
 [let shin-block [place shin-block0]] [let shin-box [place shin-box0]]
-[let shin-sheet-a [place [sheet Z_1]]] [let shin-sheet-b [place [other [sheet Z_2]]]]
+[let shin-sheet-a [place [sheet Z_1 low-a]]] [let shin-sheet-b [place [other [sheet Z_2 low-b]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4]
