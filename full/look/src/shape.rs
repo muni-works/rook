@@ -90,6 +90,8 @@ pub const BALL: f64 = 71.5;
 fn ball_hip(q: &Q) -> f64 { hyp(q.x, hyp(q.y - HIP[1], q.z - HIP[2])) - BALL }
 fn thigh0(q: &Q) -> f64 { let y = q.y - HIP[1]; smax(leg0(q), if q.z > HIP[2] { ball_hip(q) } else { hyp(q.x, y) - BALL - 0.22 * (HIP[2] - q.z) }, 3.0) }
 fn shin0(q: &Q) -> f64 { smax(loft(SHIN, q.z, q.x, q.y - HIP[1], 4.0), if q.z > KNEE_Z { end(q.x, q.z - KNEE_Z, 68.0) } else { q.x.abs() - 68.0 - 0.3 * (KNEE_Z - q.z) }, 2.0) }
+/// the leg's outside above the shin, no cuts
+pub fn leg_outside(p: V) -> f64 { leg0(&q(p)) }
 /// the knee: two round side pieces belong to the thigh, flush with the leg's sides. The shin turns between them, both motors in it. Radius, inner side, gap, most it bends
 pub const KNEE_R: f64 = 66.8; pub const KNEE_IN: f64 = 56.4; pub const KNEE_GAP: f64 = 1.6; pub const KNEE_MAX: f64 = 110.0;
 fn knee_r(p: V) -> f64 { hyp(p[0], p[2] - KNEE_Z) }
