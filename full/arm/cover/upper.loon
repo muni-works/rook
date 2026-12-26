@@ -1,0 +1,37 @@
+; rook full arm: cover of the upper arm below the ring seam, two printed pieces: outer shell and lid. DRAWING, do not print yet.
+; FRAME   left arm hanging straight, as in lib.loon: x forward, y away from the body, z up, 0 = middle of the shoulder
+; OUTSIDE the agreed shape, cut into rings by full/look/src/bin/arm_rings.rs, see skins.sh. Wall 1.8, the lower edge 3.2
+; LINE    y -26, shell and lid stand 0.2 apart
+; GOES ON the shell from outside, its block slides into the window of the outer elbow plate, then the lid from the body's side
+; HOLDS   one M3x16 screw for plastic, x 8 z -172, from the body's side through the lid into the shell's post. Two tongues keep the line even
+; SITS    0.2 of air on the outer elbow plate: block in the window, shoulders on its face, a rib in front of its slanted edge
+; PRINT   PETG or ASA, standing on the ring end. The post needs support
+[use full.arm.cover.skin.low_out [LOW-OUT]] [use full.arm.cover.skin.low_in [LOW-IN]] [use full.arm.cover.skin.low_lip [LOW-LIP]] [use full.arm.cover.skin.low_t16 [LOW-T16]] [use full.arm.cover.skin.tongues [LOW-F LOW-R]]
+[use full.arm.lib [slab]]
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [- 0.0 [nth r 0]] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let rod [fn [r y0 y1] [translate 8.0 y0 -172.0 [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 64]]]]]
+[let LINE -26.0]
+[let cavity [skin-of [flatten #[#[#[114.8 [nth [nth LOW-IN 0] 1]]] [slice LOW-IN 1 [len LOW-IN]]]]]]
+; open below, elbow plates and wires pass there
+[let open [skin-of [flatten #[[slice LOW-LIP 0 7] #[#[262.0 [nth [nth LOW-LIP 6] 1]]]]]]]
+[let wall [difference open [difference cavity [skin-of LOW-OUT]]]]
+; block in the plate's window, 29.6 wide, a tube. Shoulders on the plate's face
+[let tube [difference [bx -12.4 12.4 10.0 60.0 -187.4 -152.4] [bx -14.8 14.8 19.0 39.0 -189.0 -150.0]]]
+; its lower corners follow the window's
+[let corner [fn [s] [extrude 0.0 40.0 0.0 [sketch 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [if [> s 0.0] #[7.8 -189.5 15.3 -189.5 15.3 -182.0] #[-7.8 -189.5 -15.3 -182.0 -15.3 -189.5]]]]]]]]
+[let shoulder [fn [z] [bx -19.0 19.0 25.7 38.6 [- z 1.2] [+ z 1.2]]]]
+; cut to the wall's inside, so nothing shows
+[let hold [intersection [skin-of LOW-T16] [union [union [difference [union [corner 1.0] [corner -1.0]] tube] [union [shoulder -158.0] [shoulder -178.0]]] [rod 5.5 -28.5 39.0]]]]
+; in front of the outer plate's slanted edge
+[let rib [extrude 0.0 5.4 0.0 [sketch 0.0 19.8 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon #[18.3 -202.0 27.6 -202.0 23.4 -211.0 12.2 -211.0]]]]]]
+; room for the inner elbow plate's front corner, 1.2 of wall stays
+[let nook [bx 22.0 28.35 -26.4 -20.0 -202.0 -186.0]]
+[pub let shell [difference [union nook [rod 1.25 -30.0 -13.0]] [union [union hold rib] [intersection [bx -90.0 90.0 [+ LINE 0.1] 90.0 -300.0 0.0] wall]]]]
+; ---- lid ----
+; the wires to the elbow run along here
+[let wires [bx -27.0 -13.0 -33.9 -10.0 -270.0 -205.0]]
+; straight in the sliding direction, the shell curves in toward its edge
+[let tongue [union [union [slab LOW-F -25.8 -21.0] [slab LOW-R -25.8 -21.0]] [intersection [skin-of LOW-T16] [union [slab LOW-F -29.5 -25.7] [slab LOW-R -29.5 -25.7]]]]]
+[pub let lid [difference [union [union wires nook] [union [rod 1.7 -60.0 -20.0] [rod 3.3 -60.0 -34.5]]] [union tongue [union [rod 6.0 -38.6 -28.7] [intersection [bx -90.0 90.0 -90.0 [- LINE 0.1] -300.0 0.0] wall]]]]]
+[root shell "print"] [root [translate 0.0 -40.0 0.0 lid] "print"]

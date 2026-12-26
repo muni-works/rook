@@ -55,10 +55,10 @@ const FORE: &[S] = &[[230., -49., 49., -34.2, 34.2, 6.2], [291., -49., 49., -34.
 const PELVIS: &[S] = &[[835., -24., 20., -36., 36., 2.], [850., -44., 40., -68., 68., 2.1], [878., -62., 58., -96., 96., 2.7], [928., -70., 69., -118., 118., 5.], [973., -66., 64., -100., 100., 2.6], [993., -63.5, 62., -76., 76., 2.2], [1005., -62.5, 61., -66., 66., 2.05], [1028., -61., 60., -62.3, 62.3, 2.]];
 const WAIST: &[S] = &[[978., -65., 63., -72., 72., 2.2], [1005., -62.5, 61., -65.5, 65.5, 2.05], [1028., -61., 60., -62.3, 62.3, 2.], [1051., -60., 59., -60.5, 60.5, 2.], [1078., -57., 52., -56.5, 56.5, 2.1], [1094., -58.5, 52., -58., 58., 2.2], [1112., -65., 55., -63., 63., 2.3], [1134., -79., 62., -72., 72., 2.6]];
 // one skin from the hip to the knee, middle at y 130. The hip turns above the sideways joint, so both seams are cut out of this
-const LEG: &[S] = &[[404., -46., 66.8, -62.5, 62.5, 5.], [464., -46., 66.5, -62.3, 62.3, 4.], [506., -46., 63., -60., 60., 3.], [561.29, -47.5, 58.5, -56., 56., 2.4], [630.41, -50.5, 57.5, -55.5, 55.5, 2.3], [688., -55., 59.5, -59., 59., 2.4], [738., -60.5, 62.5, -64.3, 61.8, 2.4], [766., -63., 64., -69., 66.8, 2.55], [780., -64.2, 65.5, -70.4, 70., 2.55], [796., -65., 65.8, -70.4, 73.2, 2.4], [822., -65.8, 65.8, -67.8, 73.7, 2.3], [860., -66.4, 66.4, -67., 72., 2.12], [910., -66.4, 66.4, -67., 68.2, 2.12], [930., -65.2, 65., -67., 59., 2.1], [948., -62.5, 62., -68., 42., 2.1], [966., -59.5, 58.5, -70., 14., 2.05], [983., -56., 55., -72., -22., 2.], [995., -52., 51., -76., -52., 2.]];
+const LEG: &[S] = &[[366., -67., 67., -63.4, 63.4, 8.], [447., -67., 67., -63.4, 63.4, 8.], [480., -58.5, 65.5, -63.4, 63.4, 8.], [512., -47.8, 62.6, -63., 63., 6.5], [540., -47.2, 60., -61.6, 61.6, 5.5], [575., -48., 58., -57.4, 57.4, 2.9], [630.41, -50.5, 57.5, -55.5, 55.5, 2.3], [688., -55., 59.5, -59., 59., 2.4], [738., -60.5, 62.5, -64.3, 61.8, 2.4], [766., -63., 64., -69., 66.8, 2.55], [780., -64.2, 65.5, -70.4, 70., 2.55], [796., -65., 65.8, -70.4, 73.2, 2.4], [822., -65.8, 65.8, -67.8, 73.7, 2.3], [860., -66.4, 66.4, -67., 72., 2.12], [910., -66.4, 66.4, -67., 68.2, 2.12], [930., -65.2, 65., -67., 59., 2.1], [948., -62.5, 62., -68., 42., 2.1], [966., -59.5, 58.5, -70., 14., 2.05], [983., -56., 55., -72., -22., 2.], [995., -52., 51., -76., -52., 2.]];
 // along y: hip axis
 const HIPBAR: &[S] = &[[40., -66., 66., -66., 66., 2.], [64., -66., 66., -66., 66., 2.], [90., -61., 61., -64., 57., 2.], [114., -52., 52., -58., 44., 2.]];
-const SHIN: &[S] = &[[88., -55., 39., -40.5, 40.5, 2.7], [113., -55.8, 40., -41., 41., 2.7], [162.33, -56.5, 44., -43.6, 43.6, 2.6], [209., -57.5, 49.5, -46., 46., 2.5], [246., -58.5, 52.5, -48.6, 48.6, 2.4], [289., -59.5, 53., -50., 50., 2.35], [336., -60., 55., -52.5, 52.5, 2.35], [372., -60.5, 59.5, -56.5, 56.5, 2.7], [408., -63.5, 64.5, -61.2, 61.2, 4.4], [447., -66.8, 66.8, -63.6, 63.6, 11.], [490., -66.8, 66.8, -62.5, 62.5, 4.2], [524., -66.8, 66.8, -62., 62., 4.]];
+const SHIN: &[S] = &[[88., -55., 39., -40.5, 40.5, 2.7], [113., -55.8, 40., -41., 41., 2.7], [162.33, -56.5, 44., -43.6, 43.6, 2.6], [209., -57.5, 49.5, -46., 46., 2.5], [246., -58.5, 52.5, -48.6, 48.6, 2.4], [289., -59.5, 53., -50., 50., 2.35], [336., -59.4, 55., -52.5, 52.5, 2.35], [372., -58.8, 59.8, -58.6, 58.6, 3.], [408., -61.5, 65.2, -63., 63., 6.], [447., -66.8, 66.8, -63.6, 63.6, 11.], [490., -66.8, 66.8, -62.5, 62.5, 4.2], [524., -66.8, 66.8, -62., 62., 4.]];
 const SOCK: &[S] = &[[38., -60., 64., -54., 54., 2.4], [60., -56., 64., -50., 50., 2.3], [90., -47., 46., -38., 38., 2.2], [140., -46., 37., -36., 36., 2.3]];
 
 // placeholder hand, palm toward the thigh
@@ -90,6 +90,25 @@ pub const BALL: f64 = 71.5;
 fn ball_hip(q: &Q) -> f64 { hyp(q.x, hyp(q.y - HIP[1], q.z - HIP[2])) - BALL }
 fn thigh0(q: &Q) -> f64 { let y = q.y - HIP[1]; smax(leg0(q), if q.z > HIP[2] { ball_hip(q) } else { hyp(q.x, y) - BALL - 0.22 * (HIP[2] - q.z) }, 3.0) }
 fn shin0(q: &Q) -> f64 { smax(loft(SHIN, q.z, q.x, q.y - HIP[1], 4.0), if q.z > KNEE_Z { end(q.x, q.z - KNEE_Z, 68.0) } else { q.x.abs() - 68.0 - 0.3 * (KNEE_Z - q.z) }, 2.0) }
+/// the leg's outside above the shin, no cuts
+pub fn leg_outside(p: V) -> f64 { leg0(&q(p)) }
+/// the knee: two round side pieces belong to the thigh, flush with the leg's sides. The shin turns between them, both motors in it. Radius, inner side, gap, most it bends
+pub const KNEE_R: f64 = 66.8; pub const KNEE_IN: f64 = 56.4; pub const KNEE_GAP: f64 = 1.6; pub const KNEE_MAX: f64 = 110.0;
+fn knee_r(p: V) -> f64 { hyp(p[0], p[2] - KNEE_Z) }
+/// turned about the knee. Plus: the lower leg goes back
+pub fn knee_turn(p: V, deg: f64) -> V { let (s, c) = deg.to_radians().sin_cos(); let (x, z) = (p[0], p[2] - KNEE_Z); [x * c + z * s, p[1], KNEE_Z - x * s + z * c] }
+fn shin_full(p: V) -> f64 { let q = &q(p); smax(shin0(q), 108.0 + 0.30 * q.x - q.z, 3.0) }
+/// round room for the side pieces
+fn side_room(p: V) -> f64 { (knee_r(p) - KNEE_R - KNEE_GAP).max(KNEE_IN - KNEE_GAP - (p[1] - HIP[1]).abs()) }
+/// the shin's skin less that room. The end of the tube round the motors stands in the seam and closes it
+fn shin1(p: V) -> f64 { let y = (p[1] - HIP[1]).abs(); smax(shin_full(p), -side_room(p), 1.2).min((knee_r(p) - 63.5).max(y - 56.2).max(20.0 - y)) }
+/// how near the shin comes over the whole bend
+fn near_shin(p: V) -> f64 { if p[2] < KNEE_Z - 90.0 { return -1.0; } let mut m = 1e9f64; let mut d = 0.0; while d <= KNEE_MAX { m = m.min(shin_turning(knee_turn(p, -d))); if m < -6.0 { break; } d += 2.0; } m }
+fn shin_turning(p: V) -> f64 { if p[2] > KNEE_Z + 75.0 || p[2] < KNEE_Z - 230.0 { return 20.0; } let y = (p[1] - HIP[1]).abs();
+    if y > KNEE_IN && p[2] > KNEE_Z - 12.0 { return (y - KNEE_IN).max(knee_r(p) - KNEE_R).max(0.0) + (p[2] - KNEE_Z + 12.0).min(3.0); } shin_full(p).max(-side_room(p)) }
+fn thigh1(p: V) -> f64 { let qq = &q(p); if p[2] > 600.0 { return thigh0(qq); } let up = leg0(qq); if up > 6.0 { return up; } let y = (p[1] - HIP[1]).abs();
+    let side = smax(knee_r(p) - KNEE_R, KNEE_IN - y, 1.0); let edge = KNEE_Z + (62.0 - 0.53 * p[0] + 0.004 * y.min(KNEE_IN).powi(2)).min(52.0) - p[2];
+    let above = if edge > 6.0 { edge } else { smax(edge * 0.88, KNEE_GAP - near_shin(p), 3.0) }; smax(up, smin(above, side, 4.0), 2.2) }
 /// all the bodies without their cuts: what the motors have to fit into
 pub fn skin(p: V) -> f64 { let q = &q(p); [torso0(q), upper0(q), fore0(q), hips0(q), waist0(q), thigh0(q), shin0(q)].into_iter().fold(1e9, f64::min) }
 
@@ -108,9 +127,8 @@ pub fn part(i: usize, p: V) -> f64 {
         4 => (smax(smax(waist0(q), 1005.0 + GAP - q.z, E), q.z - 1112.0, E)).min((waist0(q) + 8.0).max((q.z - 1059.0).abs() - 58.0)),
         5 => smax(smax(hips0(q), q.y - groin(q), 1.5), q.z - 1005.0, E),
         6 => smax(smax(smax(hips0(q), groin(q) + FINE - q.y, 1.5), smax(1.7 - ball_hip(q), HIP[2] + 8.5 - q.z, 8.0), 1.5), q.z - 1005.0, E).min(core(hyp(q.x, q.z - PITCH_Z) - 56.0, q.y - 62.0)),
-        // the knee may bend 110 degrees: the thigh's rear edge ends higher than its front edge
-        7 => smax(smax(thigh0(q), 67.2 + GAP - hyp(q.x, q.z - KNEE_Z), E), KNEE_Z + 62.0 - 0.53 * q.x + 0.006 * (q.y - HIP[1]).powi(2) - q.z, 14.0),
-        8 => smax(shin0(q), 108.0 + 0.30 * q.x - q.z, E),
+        7 => thigh1(p),
+        8 => shin1(p),
         9 => loft(SOCK, q.z, q.x, q.y - HIP[1], 3.0),
         _ => hand(q),
     }
@@ -131,3 +149,7 @@ pub fn leg(z: f64) -> (f64, f64) {
     let w = |g: &dyn Fn(f64, f64) -> f64, lo: f64, hi: f64| { let v: Vec<f64> = (0..=n).map(|i| lo + (hi - lo) * i as f64 / n as f64).filter(|&a| (-20..=20).any(|b| g(a, b as f64) < 0.0)).collect(); v.last().unwrap_or(&0.0) - v.first().unwrap_or(&0.0) };
     (w(&|a, b| f(b, a), 50., 210.), w(&|a, b| f(a, HIP[1] + b), -90., 90.))
 }
+/// the left arm alone, hanging: x forward, u out, d down from the shoulder. Upper arm and forearm
+fn raw(x: f64, u: f64, d: f64) -> Q { Q { x, y: 0.0, z: 0.0, s: 0.0, sa: 0.0, d, u, fx: x, fd: d } }
+pub fn upper_at(x: f64, u: f64, d: f64) -> f64 { upper0(&raw(x, u, d)) }
+pub fn fore_at(x: f64, u: f64, d: f64) -> f64 { fore0(&raw(x, u, d)) }

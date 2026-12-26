@@ -12,9 +12,13 @@
 |---|---|---|---|
 | 2026-12-26 | **rook full's shoulder: a round cap that ends flush, with one thin seam.** The arm goes 145 degrees out and 12 inward. Bracket and arm plates are milled for it | Cam | clean look |
 | 2026-12-26 | **rook full's elbow and arm covers: thin ring seams,** an 8 mm slot for the plate on the outside, a 3 mm slot for the wires on the body side. The elbow bends to 120 degrees, with a soft hollow above it | Cam | |
+| 2026-12-26 | **rook full's arm covers open along two thin lines,** one down the front and one down the back, on the side facing the body. Outer shell plus lid | Cam | yes to the picture |
+| 2026-12-26 | **The strip over the top of rook full's elbow is its own small piece,** without screws. It adds two short lines across the joint, between the two slots | Cam | plate and wires keep it from being part of either half |
 | 2026-12-26 | **rook full's wrist: version C.** The palm bends 70 degrees each way, 30 side to side | Cam | |
 | 2026-12-26 | **rook full's hips: about 6 mm wider per side, and the leg goes 38 degrees out.** The opening stays hidden while standing | Cam | yes to the picture. [Shape](full/look/look.jpg) |
 | 2026-12-26 | **rook full's knee: round seams, flush with the leg's sides. Both knee motors sit in the shin, it bends 110 degrees.** The thigh is 3 to 6 mm fuller just above the knee | Cam | yes to the picture. The metal is next |
+| 2026-12-26 | **rook full's shin: two flat 7075 sheets, full width past both ankle motors, a milled block above and a milled box below. No plate in front or behind.** The ankle rods are bent outward to pass outside the sheets | rose, choice left open by the coordinator | the lightest of the versions tried that holds 1.5. [Figures](full/SIZE.md) |
+| 2026-12-26 | **rook full's knee side plates: 3.2 mm, not 4** | rose | the thigh's cover needs the room |
 | 2026-12-26 | **rook full's hip: one ordinary ball bearing at each of the three joints,** 61816-2RS, 80 x 100 x 10 mm, a brand that states at least 13.3 kN static. No crossed rollers, no fork | coordinator, after Cam found crossed rollers too expensive | about $17 to 25 each. [Loads](full/SIZE.md) |
 | 2026-12-26 | **rook full's hip motors drive through five thin spring steel sheets,** 0.2 mm each, the same kit at all three joints | coordinator | the motor turns the leg but doesn't get tipped |
 | 2026-12-26 | **rook full's hip arm is milled from 7075.** The rest of the frame stays sheet where that holds | coordinator | ordinary aluminum is too weak there |
@@ -291,3 +295,4 @@ On paper, nothing drawn for making. Details in `body/chest-plan/NARROW.md` in [#
 | 2026-12-25 | **Mini forearm 35 mm shorter.** From the elbow to the hand's face it is now 144 instead of 179. Upper arm, elbow and hand stay | Cam | "Yes, it's much better", from a picture. With the gripper on, the arms looked too long |
 | 2026-12-26 | **Rook full eyes: a black mount with a dark ring round a small wide camera,** two Waveshare IMX219-120. Not bought yet, see [the head's notes](full/head/README.md) | Cam | "Lgtm", from a picture. The loose plates are gone, the outside stays as it is |
 | 2026-12-26 | **Mini head, layout inside:** battery in two flat halves along the top and down the back, computer tilted across the middle | Cam | "lgtm", from a picture of the open head. The outside stays as it is. Nothing printed or ordered |
+| 2026-12-26 | **Rook full waist lean: 30 degrees forward, 15 back, 20 to each side,** both lean motors 32 mm further forward. The place kept for a fan moves behind them, x -75, z 1218 | coordinator | where the motors were, the rods had too little leverage. Nothing visible changes, deeper bending comes from the hips. See [SIZE.md](full/SIZE.md) |

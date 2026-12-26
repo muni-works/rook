@@ -22,7 +22,7 @@
 ; ---- legs: pitch, turn (moved, above the roll motor), roll, two on the knee, two at the ankle (moved)
 [let hips [two [all #[[ay 0.0 [- PIT_Y [/ L04 2.0]] [+ LEG [up -41.0]] m04] [ax -6.0 HIP_Y [+ LEG [up -130.0]] m04] [az 0.0 HIP_Y 886.1 m04]]]]]
 [let knees [two [all #[[ay 0.0 [+ HIP_Y 26.6] [+ [/ LEG 2.0] [up -316.0]] m04] [ay 0.0 [- HIP_Y 26.6] [+ [/ LEG 2.0] [up -316.0]] m04]]]]]
-[let ankles [two [all #[[ay -3.0 HIP_Y 336.0 [cyl [/ RS06_D 2.0] RS06_LEN]] [ay -3.0 HIP_Y 246.0 [cyl [/ RS06_D 2.0] RS06_LEN]]]]]]
+[let ankles [two [all #[[ay -3.0 HIP_Y 320.0 [cyl [/ RS06_D 2.0] RS06_LEN]] [ay -3.0 HIP_Y 230.0 [cyl [/ RS06_D 2.0] RS06_LEN]]]]]]
 
 ; ---- waist: one turns, two lean the chest through rods, like the ankle
 [let waist-turn [az 0.0 0.0 1021.0 [cyl [/ RS03_D 2.0] RS03_LEN]]]
