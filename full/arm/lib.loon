@@ -17,3 +17,10 @@
 [pub let hx [fn [pts d x0 x1] [u-all [map [fn [p] [translate 0.0 [nth p 0] [nth p 1] [cyx [/ d 2.0] x0 x1]]] pts]]]]
 [pub let hy [fn [pts d y0 y1] [u-all [map [fn [p] [translate [nth p 0] 0.0 [nth p 1] [cyy [/ d 2.0] y0 y1]]] pts]]]]
 [pub let hz [fn [pts d z0 z1] [u-all [map [fn [p] [translate [nth p 0] [nth p 1] 0.0 [cyz [/ d 2.0] z0 z1]]] pts]]]]
+; 90 degree countersinks at pts, along x, y or z: from the hole (d wide) at a, opening to the head (dh wide), then straight on to b. b < a: opens the other way
+[let sink [fn [d dh a b] [let h [/ [- dh d] 2.0]] [if [> b a]
+  [union [translate 0.0 0.0 a [cone [/ d 2.0] [/ dh 2.0] h]] [cyz [/ dh 2.0] [+ a h] b]]
+  [union [translate 0.0 0.0 [- a h] [cone [/ dh 2.0] [/ d 2.0] h]] [cyz [/ dh 2.0] b [- a h]]]]]]
+[pub let kx [fn [pts d dh a b] [u-all [map [fn [p] [translate 0.0 [nth p 0] [nth p 1] [rotate 0.0 90.0 0.0 [sink d dh a b]]]] pts]]]]
+[pub let ky [fn [pts d dh a b] [u-all [map [fn [p] [translate [nth p 0] 0.0 [nth p 1] [rotate -90.0 0.0 0.0 [sink d dh a b]]]] pts]]]]
+[pub let kz [fn [pts d dh a b] [u-all [map [fn [p] [translate [nth p 0] [nth p 1] 0.0 [sink d dh a b]]] pts]]]]
