@@ -21,7 +21,7 @@ The outer shape is in [`look/`](look/): shapes, the check that every motor fits,
 | Shoulder | 1,427 | Thigh, hip to knee | 482 |
 | Hip, forward/back axis | 928 | Shin, knee to ankle | 387 |
 | Hip, turn and sideways axes cross | 780 | Between the legs' middles | 260 |
-| Knee | 447 | Hips, outside | 396 |
+| Knee | 447 | Hips, outside | 408 |
 | Ankle | 60 | Arms hanging, outside | 608 |
 
 ## Hip: the turn motor sits above the sideways motor
@@ -60,17 +60,19 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
-| Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.9 with its rings |
+| Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
-| Hip arm | 2 | 7075, milled | 390 g | 2.3 |
-| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 280 g, 380 with its ring | 2.6 |
+| Hip arm | 2 | 7075, milled | 390 g | 1.8 |
+| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
-Margins are from the exported parts, at the simulation's hardest moments, calculated as if everything that touches were joined solidly.
+Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. Grid 1.5 mm or finer: 2 mm, used before, made them look up to twice as good.
 
 **Open:** the screws between tube, rings and hub, the holder up to the waist motor, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
 
-**Checked again with the loads of both walks below, shoves included.** Thigh head 3.6, hip arm 2.9, bracket 3.3, pelvis tube 2.9, bearings about 2.1 forward/back, 1.8 turn, 2.2 sideways. The turn joint tips more than before, up to 225 N.m instead of 170. All stay over 1.5.
+**The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
+
+**Bearings with those loads:** about 2.1 forward/back, 1.8 turn, 2.2 sideways. The turn joint tips by up to 225 N.m, more than the 170 above. The hip arm's inner corners are its weakest place and get rounder next.
 
 ## Walk and heat
 **Default walk: 0.4 m/s, with a straighter standing knee. 0.55 m/s for short stretches, with the old walk's settings.** Both in [`walk/walk.json`](walk/walk.json), printed by [`walk/table.ts`](walk/table.ts). At 0.4 the body is 2 cm higher than in the old walk, steps are 10 % longer and slower. After a shove both take quick short steps for 1.5 seconds.
@@ -101,7 +103,7 @@ Left thigh, drawn in [`frame/thigh.loon`](frame/thigh.loon). **Draft, not for ma
 
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
-| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.3 |
+| Head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.8 |
 | Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 172 long | 400 g | over 1.9 |
 | Saddle, thigh tube to knee tube | 2 | 6061, turned, one curved cut | 280 g | over 1.9 |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 360 g | over 1.9 |
