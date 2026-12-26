@@ -51,7 +51,7 @@
   [let y0 [if [> sy 0.0] [+ yc [- RS04_HL M_RS04_BOSS_L]] [- yc RS04_HL]]]
   [cyl-y32 HIP_PITCH_X y0 HIP_PITCH_Z M_RS04_BOSS_R M_RS04_BOSS_L]]]
 
-; Hip-yaw RS04 (Ø120 OD, T2-class 120 N·m peak, same SKU as hip roll/pitch + knee; Booster T2 hip yaw
+; Hip-yaw RS04 (Ø120 OD, 120 N·m peak, same SKU as hip roll/pitch + knee; a comparable robot's hip yaw
 ; is a direct cross-roller joint, ±160°, 140 N·m max-joint class). Fits Ø128 upper thigh w/ >= 3.8 mm wall
 ; (shell ay >= 63.8 over the can span). z in [-272.9, -233.9], output boss down to -286.1.
 [let HY_Z_BOT [- LEG_HIP_YAW_Z -1.9]]   ; -286.1 (boss bottom, unchanged: sits on the Ø128 hip-yaw seam)
@@ -61,7 +61,7 @@
 [let leg-m-hipyaw-boss [fn [sy]
   [cyl-z32 0.0 [* sy HIP_PITCH_Y] HY_Z_BOT M_RS04_BOSS_R M_RS04_BOSS_L]]]
 
-; Knee pitch RS04 (Ø120 OD, T2-class 120 N·m peak; fits Ø128 thigh w/ 4 mm wall and knee_cut r=67): output outboard
+; Knee pitch RS04 (Ø120 OD, 120 N·m peak; fits Ø128 thigh w/ 4 mm wall and knee_cut r=67): output outboard
 [let KNEE_HL RS04_HL]                   ; 26.1 (52.2 / 2)
 [let leg-m-knee-can [fn [sy]
   [let yc [* sy HIP_PITCH_Y]]

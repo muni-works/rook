@@ -290,7 +290,7 @@ The limits are 20 mm below the lowest and 15 % above the highest predicted value
 |---|---|---|
 | 1.9 m | **0.8 m** | about 41 kg |
 | 1.9 m | 0.6 m | about 93 kg |
-| 2.08 m | 0.43 m (about the size of the Unitree G1 frame sold by RobotShop) | about 201 kg |
+| 2.08 m | 0.43 m (about the size of a small robot frame sold by RobotShop) | about 201 kg |
 
 - This takes the highest pull and the largest swing together, which is too strict. It holds for the narrowest direction, for a robot in the middle.
 - **So a bought frame of that size isn't enough as it is:** too narrow, and no load rating was given.
@@ -361,4 +361,4 @@ After every fall or drop into the strap: check pins, bow, strap and frame, and l
 - [ANSI/ASSP Z359.14 questions, MSC](https://www.mscdirect.com/betterMRO/safety/faqs-ansiassp-z35914-2021-safety-requirements-self-retracting-devices-personal-fall-arrest): users of 130 to 310 lb
 - [TRUBLUE iQ+](https://headrushtech.com/trublue-iq-plus-auto-belay) and [Perfect Descent](https://perfectdescent.com/?p=2294): smallest user, lowering speed
 - [Crosby catalog, p. 417](https://www.thecrosbygroup.com/wp-content/uploads/catalog/2022/en-US/417.pdf) and [lifting point warnings](https://kitocrosby.com/wp-content/uploads/2025/08/17_Warnings-Applications_403_Lifting-Points.pdf): eye bolt ratings and angles
-- [Unitree G1 frame, RobotShop](https://www.robotshop.com/products/unitree-g1-gantry-support): size
+- Small robot frame, RobotShop: size
