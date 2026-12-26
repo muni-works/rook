@@ -1,0 +1,60 @@
+; rook full arm: cover of the elbow, three printed pieces: outer shell, lid, and the strip over the top of the joint. DRAWING, do not print yet.
+; FRAME   left arm hanging straight, as in lib.loon: x forward, y away from the body, z up, 0 = middle of the shoulder. Elbow axis along y at z -291
+; OUTSIDE the agreed shape, cut into rings by full/look/src/bin/arm_rings.rs, see skins.sh. Wall 1.8
+; LINE    y -29.5 beside the wire slot, easing to -22 below it. Pieces stand 0.2 apart
+; STRIP   between the two slots, from 40 degrees back to 45 front of the top. The elbow plate and the wires keep it from being part of a half. No screw: a tongue at each end sits in a pocket of the shell, a small bump keeps it there
+; TURNS   the elbow motor's body belongs to the UPPER arm and turns inside this cover (radius 44 over its lugs). Nothing here may touch it
+; SITS    on a1 (hub face, hub edge, sides) and clamped round the forearm motor J5
+; GOES ON elbow bent about 34 degrees, upper-arm cover off: strip over the motor, shell from outside, lid from the body's side
+; HOLDS   two M3x16 screws for plastic, x 30 and -30, z -335, from the body's side. Two tongues keep the line even
+; PRINT   PETG or ASA. Shell and lid stand on the lower end, strip on one slot edge
+[use full.arm.cover.skin.elbow_out [ELBOW-OUT]] [use full.arm.cover.skin.elbow_in [ELBOW-IN]] [use full.arm.cover.skin.elbow_t12 [ELBOW-T12]] [use full.arm.cover.skin.elbow_t16 [ELBOW-T16]] [use full.arm.cover.skin.elbow_t22 [ELBOW-T22]] [use full.arm.cover.skin.elbow_t33 [ELBOW-T33]] [use full.arm.cover.skin.elbow_t345 [ELBOW-T345]] [use full.arm.cover.skin.elbow_t465 [ELBOW-T465]] [use full.arm.cover.skin.tongues [ELBOW-F ELBOW-R]]
+[use full.arm.lib [arc slab bar cyx cyy cyz]]
+[let E -291.0]
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [- 0.0 [nth r 0]] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+; the same, running on 1 past the lower end
+[let more [fn [rs] [let b [nth rs [- [len rs] 1]]] [skin-of [flatten #[rs #[#[[+ [nth b 0] 1.0] [nth b 1]]]]]]]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let cyy2 [fn [r y0 y1] [translate 0.0 0.0 E [cyy r y0 y1]]]]
+; sector round the elbow axis. Angles from the top, + = front
+[let fan [fn [a0 a1 y0 y1] [slab [flatten #[#[#[0.0 E]] [arc 0.0 E 75.0 [- 90.0 a1] [- 90.0 a0] 24]]] y0 y1]]]
+; slot with round ends, r deep
+[let peg [fn [a y w] [translate 0.0 y E [rotate 0.0 [- a 90.0] 0.0 [cyx w 41.0 70.0]]]]]
+[let slot [fn [a0 a1 y w] [union [union [peg a0 y w] [peg a1 y w]] [difference [cyy2 41.0 [- y [+ w 1.0]] [+ y [+ w 1.0]]] [fan a0 a1 [- y w] [+ y w]]]]]]
+[let slots [union [slot -93.1 125.1 22.5 4.0] [slot -49.2 96.2 -31.0 1.5]]]
+[let wall [difference slots [difference [more ELBOW-IN] [skin-of ELBOW-OUT]]]]
+; the opening line, g = half the gap: everything on the body's side of it
+[let lineat [fn [z] [let t [/ [- -296.0 z] 60.0]] [+ -29.5 [* 7.5 [* [* t t] [- 3.0 [* 2.0 t]]]]]]]
+[let side [fn [g] [bar [flatten #[#[#[-90.0 -200.0] #[[+ -29.5 g] -200.0]] [map [fn [k] [let z [- -296.0 [* 5.0 k]]] #[[+ [lineat z] g] z]] [range 0 13]] #[#[[+ -22.0 g] -400.0] #[-90.0 -400.0]]]] -90.0 90.0]]]
+; ---- strip ----
+[let ends [fn [a b c d y0 y1] [union [fan a b y0 y1] [fan c d y0 y1]]]]
+[let tong [union [intersection [ends -47.0 -36.5 41.5 50.5 -28.0 16.0] [difference [more ELBOW-T33] [skin-of ELBOW-T22]]]
+  [union [intersection [ends -39.8 -36.5 41.5 44.8 -28.0 16.0] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]
+         [intersection [ends -46.5 -41.0 46.0 50.0 -6.0 -4.0] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]]]]
+[pub let strip [union tong [intersection [fan -39.87 44.87 -29.5 18.5] wall]]]
+; ---- shell ----
+; pocket for the strip's tongues: floor under them where the motor is thinner, closed end, stop, groove for the bump
+[let pocket [union [intersection [ends -49.0 -41.0 46.0 54.0 -28.4 -14.5] [difference [more ELBOW-T465] [skin-of ELBOW-T345]]]
+  [union [intersection [ends -49.0 -47.3 52.3 54.0 -28.4 -14.5] [difference [more ELBOW-T465] [skin-of ELBOW-T16]]]
+         [intersection [ends -49.0 -41.0 46.0 54.0 16.3 18.4] [difference [more ELBOW-T33] [skin-of ELBOW-T16]]]]]]
+[let groove [intersection [ends -48.0 -39.0 44.0 53.0 -6.3 -3.7] [skin-of ELBOW-T12]]]
+[let inside [skin-of ELBOW-T16]]
+[let clamp [fn [y0 y1] [difference [cyz 28.55 -360.0 -350.0] [intersection [bx -60.0 60.0 y0 y1 -356.5 -352.5] inside]]]]
+; the shell passes over the elbow plate (radius 44) while going on: 1.2 of wall at its edge there
+[let ease [intersection [cyy2 44.3 -30.0 -14.0] [skin-of ELBOW-T12]]]
+; on a1: ring on the hub's face, rib over its round end, one rib on each side
+[let seat [intersection inside [union [difference [cyy2 14.0 30.0 40.0] [cyy2 18.5 31.1 40.0]]
+  [union [intersection [fan -75.0 75.0 28.0 40.0] [difference [cyy2 20.2 20.0 45.0] [cyy2 21.8 28.0 40.0]]] [union [bx 22.2 24.0 27.6 40.0 -337.0 -327.0] [bx -24.0 -22.2 27.6 40.0 -337.0 -327.0]]]]]]
+[let rod [fn [x r y0 y1] [translate x 0.0 -335.0 [cyy r y0 y1]]]]
+[let post [fn [s] [intersection inside [union [rod [* s 30.0] 4.2 -32.0 -9.0] [if [> s 0.0] [bx 30.0 50.0 -32.0 -9.0 -337.0 -333.0] [bx -50.0 -30.0 -32.0 -9.0 -337.0 -333.0]]]]]]
+[pub let shell [difference [union [union ease groove] [union [rod 30.0 1.25 -40.0 -10.8] [rod -30.0 1.25 -40.0 -10.8]]]
+  [union [difference [side 0.1] [union [difference [fan -40.13 45.13 -60.0 19.0] wall] [union [clamp 0.2 60.0] [union [post 1.0] [post -1.0]]]]] [union pocket seat]]]]
+; ---- lid ----
+; straight in the sliding direction, the shell curves in toward its edge
+[let tongue [union [union [slab ELBOW-F -21.8 -17.8] [slab ELBOW-R -21.8 -17.8]] [intersection [skin-of ELBOW-T12] [union [slab ELBOW-F -25.5 -21.7] [slab ELBOW-R -25.5 -21.7]]]]]
+[let boss [intersection inside [union [rod 30.0 4.7 -40.0 -15.0] [rod -30.0 4.7 -40.0 -15.0]]]]
+[let holes [union [union [rod 30.0 1.7 -50.0 -10.0] [rod -30.0 1.7 -50.0 -10.0]] [union [rod 30.0 3.3 -50.0 -27.6] [rod -30.0 3.3 -50.0 -27.6]]]]
+; the wires come down here
+[let way [bx -9.0 9.0 -34.2 -20.0 -360.0 -350.0]]
+[pub let lid [difference [union holes way] [union tongue [intersection [side -0.1] [union wall [union [clamp -60.0 0.0] boss]]]]]]
+[root shell "print"] [root [translate 0.0 -40.0 0.0 lid] "print"] [root [translate 0.0 0.0 40.0 strip] "print"]
