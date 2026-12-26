@@ -1,5 +1,5 @@
 ; full head, shell, rear half: ears, air holes underneath, the air duct, two screws to the rear bracket, a lip round the neck. DRAWING, do not make.
-; PRINT: PETG or ASA, 0.4 nozzle. Two bodies in one file: the duct reaches into the shell's wall, the slicer fuses them.
+; PRINT: PETG or ASA, 0.4 nozzle. One body: the duct reaches into the shell's wall and is joined to it.
 [use shape [shell-rear skin-of bx side up lo hi cut union-all behind neck-column neck-oval round PI sq]]
 [use mid [MID]]
 [use duct [duct]]
@@ -21,5 +21,4 @@
   [let r [* 2.0 [- 1.0 [* 0.45 [pow [abs [/ u 33.0]] 9.0]]]]]
   [if [< [abs u] 31.0] #[[extrude [* 28.0 dx] 0.0 [* 28.0 dz] [sketch [- [nth w 0] [* 14.0 dx]] u [- [nth w 1] [* 14.0 dz]] dz 0.0 [- 0.0 dx] 0.0 1.0 0.0 #[[polygon [round r 20]]]]]] #[]]]
   [range -7 7]]]] [range 0 3]]]]
-[root [cut [flatten #[post-holes air-holes]] [union-all #[shell-rear hook-block [post 1.0] [post -1.0] [cut #[[bar 1.0 6.2 -8.0 30.0 40.5 60.0] [bar -1.0 6.2 -8.0 30.0 40.5 60.0] [bx -70.0 22.0 46.0 -20.0 60.0 60.0] [bx -70.0 -60.0 46.0 -20.0 -22.0 60.0]] neck-lip]]]] "print"]
-[root duct "print"]
+[root [union [cut [flatten #[post-holes air-holes]] [union-all #[shell-rear hook-block [post 1.0] [post -1.0] [cut #[[bar 1.0 6.2 -8.0 30.0 40.5 60.0] [bar -1.0 6.2 -8.0 30.0 40.5 60.0] [bx -70.0 22.0 46.0 -20.0 60.0 60.0] [bx -70.0 -60.0 46.0 -20.0 -22.0 60.0]] neck-lip]]]] duct] "print"]

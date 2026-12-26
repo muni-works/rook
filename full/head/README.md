@@ -5,7 +5,7 @@
 | Part | File | Print |
 |---|---|---|
 | Shell, front half | `shell/shell-front.loon` | PETG or ASA, robot's color |
-| Shell, rear half, with the air duct | `shell/shell-rear.loon` | same. Two bodies in one file, the slicer has to fuse them |
+| Shell, rear half, with the air duct | `shell/shell-rear.loon` | same. One body, shell and duct are joined |
 | Eye mount, left and right | `shell/eye-mount-left.loon`, `eye-mount-right.loon` | **black** |
 | Rear bracket, left and right | `shell/bracket-left.loon`, `bracket-right.loon` | same |
 | Neck, one piece | `neck/neck.loon`, written by `neck/neck.mjs` from the mini's cover | robot's color. Replaces the mini's cover, same screws |

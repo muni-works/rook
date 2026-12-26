@@ -33,7 +33,8 @@ By hand from the joint torques of rook full, trunk level, +-30 %. The leg's slow
 - **What the robot can't do:** hold still on one leg with the knee bent more than about 65 degrees, or do a one-legged squat. For longer (20 A) it's 30 to 38 degrees. Both legs together are fine: 12 to 15 A each in a deep squat. Walking and catching a shove are fine, those peaks are shorter than the trip.
 - **The program doesn't catch it yet.** Its limit of 80 A is for all motors together, one leg gets to 59 without reaching it. The breaker would cut the leg after 0.65 s and the robot would fall.
 - **So the program needs a second limit: 40 A per leg, averaged over 0.45 s, and 50 A over 0.3 s.** It has to stop bending or put the other foot down before that. That allows about 58 degrees at 36 V and 68 at 44. Not written yet.
-- **Why not 40 A over 0.3 s:** in rose's simulation 5 of 96 shoves go over that, for up to 0.2 s and up to 45 A, just when the leg needs it. The board takes 50 A for 0.3 s: calculated, the hottest copper warms by at most about 45 degrees, and the leg plug may carry 60 A for a minute. 50 A over 0.3 s alone would leave a gap, because lasting 46 to 50 A trips the hardware after 0.48 to 0.65 s. 40 A over 0.45 s acts before that. Whether a shove ever reaches it isn't simulated yet; the highest 0.65 s average was 30 A.
+- **Why not 40 A over 0.3 s:** in rose's simulation 5 of 96 shoves go over that, for up to 0.2 s and up to 45 A, just when the leg needs it. The board takes 50 A for 0.3 s: calculated, the hottest copper warms by at most about 45 degrees, and the leg plug may carry 60 A for a minute. 50 A over 0.3 s alone would leave a gap, because lasting 46 to 50 A trips the hardware after 0.48 to 0.65 s. 40 A over 0.45 s acts before that.
+- **In rose's simulation neither limit steps in** (96 shoves, 36 V): the highest average of one leg is 37 A over 0.45 s and 43 A over 0.3 s. That's one shove strength, scaled up from the mini, so good to about 30 %. 37 is close to 40: a real shove could still reach the limit.
 
 ## What changes against nerv
 | Block | nerv | nerv pro |
@@ -167,12 +168,14 @@ Stock and prices from JLC's public parts list on 2026-12-26, small quantities.
 | MCP2518FD / TCAN1044AV, CAN | 2 / 2 | 1,747 / 44,225 | $2.6 / 0.6 |
 | XT90PW-M / XT90PW(2+2)-M | 1 / 2 | 6,813 / 3,162 | $0.9 / 2.3 |
 | XT30PW(2+2)-M | 3 | 23,921 | $0.6 |
-| Fuse MIDI 80 A 58 V, JDT 0498080.J | 1 | 985 | |
+| Fuse MIDI 80 A 58 V, JDT 0498080.J. **Bolted on by hand**, with M5 screws and nuts | 1 | 985 | |
 | Metal spacer for M5, 4.5 mm high or a little more, at most 10 mm wide, under the fuse's lugs. **Fitted by hand, not from JLC's list** | 2 | | |
 | Brake fuse 0680L7000 | 2 | **46** | $1.1 |
 | Capacitor APAQ 101AVHA470M1012, 47 uF 100 V | 6 | 180 | $1.2 |
 | Fuse 0680L2000, head | 1 | **20** | $1.1 |
 | Clamp 5.0SMDJ18A, head | 1 | 2,155 and more, several makers | $0.4 |
+
+**Order files:** `./order.sh BUILD_OUT OUT` after `build.sh`. It writes the Gerbers and both lists for JLC, and turns every part the way JLC counts ([`jlc-order`](../../shared/jlc-order)). It orders nothing.
 
 - **Fuse:** 0998080 in the first version was wrong, that's the larger MEGA size with 51 mm between the holes. JDT's figures (58 V, breaks 2,500 A, 41 x 12 x 8 mm) are from the shop's listing, no sheet found. Same size with a sheet: OptiFuse MIDA-80A, but it only breaks 1,000 A at 58 V. The pack is 50.4 V.
 - **Capacitor:** any 100 V polymer type of 10 mm, up to 13 mm high, at least 27 uF and at most 35 mOhm fits. Panasonic 100SXV27M goes on the same land. **Not AISHI SPZ1KM470G12:** the shop lists it as 100 V, by the maker's table that size is the 80 V type.
@@ -199,8 +202,8 @@ Checked with [`voltage-check`](../../shared/voltage-check). 66 parts have a row 
 
 ## Open
 - [ ] What 1 oz inside costs more: only the quote shows it
-- [ ] Pick the two metal spacers under the 80 A fuse. Its body hangs about 4 mm below its two lugs. They carry the full current, so brass or copper
-- [ ] Program: 40 A per leg over 0.45 s and 50 A over 0.3 s, and the board reports both averages. First check the 0.45 s one against rose's shoves
+- [ ] Pick the two metal spacers under the 80 A fuse, and its screws and nuts. Its body hangs about 4 mm below its two lugs. They carry the full current, so brass or copper
+- [ ] Program: 40 A per leg over 0.45 s and 50 A over 0.3 s, and the board reports both averages. Checked against rose's shoves: neither steps in
 - [ ] The battery has to give 80 A for 0.3 s and up to 118 A for some ms. Its own protection isn't chosen
 - [ ] Plus and minus of both XT90 types checked on the real part
 - [ ] **Before a leg cable is made: beep out CAN_H and CAN_L on the real leg plug.** Its two signal contacts sit side by side, the sheet doesn't say which hole belongs to which

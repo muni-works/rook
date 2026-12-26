@@ -6,7 +6,7 @@
 |---|---|
 | `nerv_gerbers.zip` | Gerbers and drill files, from KiCad 10.0.9 |
 | `nerv_bom.csv` | 380 parts, 131 part numbers |
-| `nerv_cpl.csv` | Position, side and turn of every part |
+| `nerv_cpl.csv` | Position, side and turn of every part, **turned the way JLC counts** since 2026-12-26 ([`jlc-order`](../../../shared/jlc-order)). The list before had KiCad's own angles, wrong for JLC |
 | `checked.sha256` | Checksum of the board, project and rules the DRC passed |
 
 Board: 90 x 75 mm, 8 layers, 1.6 mm, **stack `JLC081611-3313`** (JLCPCB's name, distances in `../nerv.stack.json`), **1 oz on all layers**, ENIG, smallest via hole 0.25 mm, vias filled and capped.
