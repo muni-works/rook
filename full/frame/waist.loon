@@ -25,7 +25,7 @@
 [let Z_P 928.3] [let T_O 63.5]            ; pelvis tube, along y
 [let Z_F 1046.8]                          ; turn motor's front face
 [let Z_C 1090.0]                          ; cross
-[let X_L -27.5] [let Z_L 1194.9] [let Y_R 15.2]  ; lean motors' axis; their rear rings, held by plates 4 thick
+[let X_L -27.5] [let Z_L 1194.9] [let Y_R 15.2]  ; lean motors' axis; their rear rings, held by plates 6 thick
 [let H_S 18.0]                            ; underside of the stop, above the cross
 [let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
 [let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
@@ -122,12 +122,13 @@
 [let waist-cross [fold-u #[[bx -9.5 -9.5 [- Z_C 9.5] 9.5 9.5 [+ Z_C 9.5]] [ky 0.0 Z_C 7.5 -18.6 18.6 48] [ky 0.0 Z_C 5.0 -29.0 29.0 48] [kx 0.0 Z_C 7.5 -12.6 12.6 48] [kx 0.0 Z_C 5.0 -23.0 23.0 48]]]]
 
 ; ---- chest side: yoke between two flat plates
-[let yoke-spots #[#[-20.0 1125.0] #[-24.0 1138.0] #[0.0 1138.0] #[20.0 1125.0] #[24.0 1138.0]]]
-[let Y_IN [- Y_R 4.0]]
+[let yoke-spots #[#[-20.0 1129.0] #[-14.0 1140.5] #[0.0 1140.5] #[20.0 1129.0] #[24.0 1140.5]]]
+[let Y_IN [- Y_R 6.0]]                                 ; the plates are 6 thick
 ; the yoke's neck, corners rounded 4
 [let neck [fn [g z0 z1] [fold-u #[[bx [- -19.0 g] [- -9.0 g] z0 [+ 19.0 g] [+ 9.0 g] z1] [bx [- -23.0 g] [- -5.0 g] z0 [+ 23.0 g] [+ 5.0 g] z1] [at-z #[#[-19.0 -5.0] #[19.0 -5.0] #[-19.0 5.0] #[19.0 5.0]] [+ 4.0 g] z0 z1]]]]]
 ;  the block on the stop plate. Corners rounded 4, so the plate bends round no sharp corner
-[let yoke-block [fold-u #[[bx -35.0 [- 4.0 Y_IN] 1118.0 35.0 [- Y_IN 4.0] 1146.0] [bx -31.0 [- 0.0 Y_IN] 1118.0 31.0 Y_IN 1146.0] [at-z [flatten [map [fn [x] #[#[x [- 4.0 Y_IN]] #[x [- Y_IN 4.0]]]] #[-31.0 31.0]]] 4.0 1118.0 1146.0]]]]
+[let slab [fn [w z0 z1] [fold-u #[[bx -35.0 [- 4.0 w] z0 35.0 [- w 4.0] z1] [bx -31.0 [- 0.0 w] z0 31.0 w z1] [at-z [flatten [map [fn [x] #[#[x [- 4.0 w]] #[x [- w 4.0]]]] #[-31.0 31.0]]] 4.0 z0 z1]]]]]
+[let yoke-block [difference [bx -40.0 -20.0 1136.5 -21.0 20.0 1150.0] [union [slab 14.0 1118.0 1122.0] [slab Y_IN 1121.0 1146.0]]]]   ; a wide foot on the stop plate, the lean plates end above it. Cut out behind for the motors' lowest screw heads
 [let chest-yoke [pipe [union [neck 0.0 1079.5 1119.0] yoke-block]
   [difference [bx -13.0 -20.0 1070.0 13.0 20.0 1106.0]]
   [difference [kx 0.0 Z_C 6.0 -40.0 40.0 48]]
