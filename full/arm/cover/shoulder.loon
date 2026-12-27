@@ -32,8 +32,8 @@
 [let web [fn [x0 x1] [bx x0 x1 -57.6 -52.6 -6.0 6.0]]]
 [let rod [fn [r z0 z1] [translate -6.0 -54.0 0.0 [cyz r z0 z1]]]]
 ; the round gap toward the arm, cut once more as a smooth body: between two slices the straight lines stand proud of it
-; beyond y -37 only a feather edge is left of the collar: off
-[let gap [union [bx -39.9 39.9 -37.0 60.0 26.2 70.0] [loft [map [fn [i] [let x [* 1.995 i]] [let r [* 61.35 [pow [- 1.0 [pow [/ [abs x] 50.85] 3.8]] [/ 1.0 3.8]]]]
+; beyond y -38.8 only a feather edge is left of the collar: off
+[let gap [union [bx -39.9 39.9 -38.8 60.0 26.2 70.0] [loft [map [fn [i] [let x [* 1.995 i]] [let r [* 61.35 [pow [- 1.0 [pow [/ [abs x] 50.85] 3.8]] [/ 1.0 3.8]]]]
   [sketch x 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 #[[polygon [flatten [map [fn [k] [let a [* 0.0654498469 k]] #[[* r [cos a]] [* r [sin a]]]] [range 0 96]]]]]]] [range -20 21]]]]]
 ; the arm raised to its end at 145 (the axis is tilted 10), 1.2 to 1.3 bigger: the collar's edge stays clear of it
 [let up [intersection [difference [union [cyx 50.3 39.9 60.0] [cyx 50.3 -60.0 -39.9]] [bx -44.0 44.0 -52.0 -30.0 28.0 72.0]] [rotate 155.0 0.0 0.0 [scale 1.022 1.022 1.022 [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] TOP-OUT]]]]]]
@@ -44,7 +44,7 @@
 [let f-block [bx -10.0 8.6 -57.2 -50.0 41.7 49.5]]
 ; what stays inside the wall
 ; the collar's thin tip is solid
-[let tip [bx 0.1 39.9 -44.0 -30.0 34.0 70.0]]
+[let tip [bx 0.1 46.5 -44.0 -30.0 28.5 70.0]]
 [let f-keep [union [union tip [union edge [cup 42.0 60.0]]] [union [bx 2.5 5.2 -56.5 -46.0 53.9 60.0] [union [bx 0.1 9.0 -57.4 -49.7 26.0 48.0] [web 47.0 64.0]]]]]
 [pub let front [difference [rod 1.25 40.0 49.0] [union [union f-block finger] [difference [difference f-keep [union F-IN between]] [difference clear F-OUT]]]]]
 ; ---- rear ---- drawn as its mirror image, x to the rear, turned over at the end
