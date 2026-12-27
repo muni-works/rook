@@ -242,7 +242,7 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
-| Yoke | 6.75 | running | 5.99 | 5.11 |
+| Yoke | 6.75 | 6.07 | 5.99 | 5.11 |
 | Stop plate, 10 thick | 3.55 | 3.25 | 3.21 | 3.74 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
 
@@ -318,21 +318,20 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 
 | | Waist, 1.5 mm | 1.0 | 0.75 | Arms, 1.5 mm | 1.0 | 0.75 |
 |---|---:|---:|---:|---:|---:|---:|
-| Lean motors' plates | 2.19 | 2.06 | running | 3.83 | 3.38 | 3.15 |
-| Beam between them | 3.89 | 3.51 | running | 3.64 | 3.65 | 2.67 |
-| Front crossbar | 4.39 | 4.26 | running | 4.15 | 3.91 | 3.41 |
-| Rear crossbar | 5.71 | 4.98 | running | 4.35 | 3.75 | 2.70 |
-| Floor | 6.74 | 5.92 | running | 5.71 | 4.90 | 5.13 |
-| Front sheet | 4.32 | 3.72 | running | 3.56 | 3.25 | 3.26 |
-| Back sheet | 3.80 | 3.43 | running | 3.63 | 3.50 | 3.41 |
-| Shoulder plates | 5.85 | 4.88 | running | 4.09 | 3.97 | 3.63 |
-| Shoulder to front | 9.64 | 7.79 | running | 3.59 | 3.94 | 3.79 |
-| Shoulder to back | 5.05 | 4.73 | running | 5.07 | 4.23 | 3.58 |
-| Rails | 7.30 | 5.67 | running | 4.30 | 3.37 | 3.68 |
-| nerv pro's plate | 17.46 | 13.04 | running | 6.12 | 5.05 | 5.22 |
-| Its ties and the riser | 16.06 | 10.61 | running | 5.93 | 4.36 | 4.25 |
+| Lean motors' plates | 2.19 | 2.06 | 2.16 | 3.83 | 3.38 | 3.15 |
+| Beam between them | 3.89 | 3.51 | 2.89 | 3.64 | 3.65 | 2.67 |
+| Front crossbar | 4.39 | 4.26 | 3.93 | 4.15 | 3.91 | 3.41 |
+| Rear crossbar | 5.71 | 4.98 | 3.39 | 4.35 | 3.75 | 2.70 |
+| Floor | 6.74 | 5.92 | 6.30 | 5.71 | 4.90 | 5.13 |
+| Front sheet | 4.32 | 3.72 | 3.62 | 3.56 | 3.25 | 3.26 |
+| Back sheet | 3.80 | 3.43 | 3.32 | 3.63 | 3.50 | 3.41 |
+| Shoulder plates | 5.85 | 4.88 | 4.90 | 4.09 | 3.97 | 3.63 |
+| Shoulder to front | 9.64 | 7.79 | 9.18 | 3.59 | 3.94 | 3.79 |
+| Shoulder to back | 5.05 | 4.73 | 3.65 | 5.07 | 4.23 | 3.58 |
+| Rails | 7.30 | 5.67 | 6.71 | 4.30 | 3.37 | 3.68 |
+| nerv pro's plate | 17.46 | 13.04 | 12.25 | 6.12 | 5.05 | 5.22 |
+| Its ties and the riser | 16.06 | 10.61 | 11.13 | 5.93 | 4.36 | 4.25 |
 
-- "running": that calculation isn't done yet.
 - **Do the screws hold by friction alone?** Friction 0.15, clamped with 5.5 kN per M4 and 9 kN per M5. The least share of the hardest push that friction holds, over all grids and loads:
 
 | Joint | Screws | Friction holds | Pins |
@@ -352,7 +351,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 - In the waist's calculation the arms are held fast, so the joints at the shoulder plates get more there than in the robot. They are judged by the arms' loads, and there the shoulder plates' joints only just hold, 1.02.
 - The numbers here before were from a calculation that also tied the lean motors' plates to the beam at the motors' screws, which isn't so. All of them are new, with the final shape. Only the shoulder plates got 1.3 higher on top after the runs for arms, neck and the two coarser waist grids, that adds metal.
 - The last millimetre beside each screw's pressed circle is left out, there the number belongs to the calculation.
-- The lean motors' housings are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. The real housing isn't known.
+- The lean motors' housings are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. **These stand-ins reach 178 MPa at the waist's hardest load, 1.35 to 2.5 against 6061, depending on the grid.** The real housing isn't known, so whether the motor takes that is open.
 - Falls, hits and the heat aren't in it.
 
 **The neck,** with 63 N level at the head's middle, 60 N up or down and the neck motors' 5.5 N.m:
