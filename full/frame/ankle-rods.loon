@@ -3,13 +3,13 @@
 ; ankle-rods.loon -- rook full, the two rods of an ankle with their cranks and pins, left leg. Run with VCAD_LOON_PATH=<repo root>. mm.
 ; x forward, y left, z up from the floor, leg's middle at y 130. Standing, foot level: both cranks point straight back
 ;
-; PARTS  rod-upper    2x  S700MC sheet, 7 thick, laser cut, one bend of 5.8 degrees. Long edges broken 1.2, both eyes milled to 5 thick, the lower one's faces and bore 1 degree out of the strip's plane. Bored 14 above, 16 below
-;        rod-lower    2x  the same from 6 thick, bend 6.2 degrees, edges broken 1
-;        ankle-crank  4x  7075, milled. On the RS06's output with 6x M4x10 flat head and three 4 mm pins 8 long
+; PARTS  rod-upper    2x  S700MC sheet, 7 thick, laser cut, one bend of 5.8 degrees. Long edges broken 1.2, both eyes milled to 5 thick: upper eye 1.1 deg and lower eye 1.3 deg out of the arm's plane. Bored 14 above, 16 below
+;        rod-lower    2x  the same from 6 thick, bend 6.2 degrees, edges broken 1; upper eye milled 1.9 deg and lower eye 0.12 deg out of the arm's plane
+;        ankle-crank  4x  7075, milled. On the RS06's output with 6x M4x10 flat head and three 4 mm pins 8 long. Outer twist-stop ring (r 6..9) stands 0.335 proud of the GE 6 inner-ring seat (gap 0.165 to rod eye)
 ;        crank-pin    4x  42CrMo4, turned. Pressed in from the motor's side, its head can't come out between crank and motor. Ring 6 x 0.7 outside
 ;        rod-pin      4x  42CrMo4, turned. M8 into the foot's rear block, glued. The one of the upper rod with a washer 8.4 x 13 x 1 under its collar. Ring 6 x 0.7 outside
-; BOUGHT plain ball bearings, maintenance-free, pressed into the rods. Above: 4x GE 6, 6 x 14 x 6, tilts 13, needs 2.5. Below: 4x GE 6 FW, 6 x 16 x 9, outer ring 5, tilts 21, needs 20.7
-; TWIST  the upper joints hardly tilt, so the crank's flat round face, 18 across and 0.5 from the rod's eye, keeps the bend to the outside. No thread, no locknut. The length isn't adjustable: the ankle's zero is set in software
+; BOUGHT plain ball bearings, maintenance-free, pressed into the rods. Above: 4x INA GE6-UK / SKF GE 6 C (6 x 14 x 6, alpha 13 deg, needs 0.6 deg). Below: 4x INA GE6-FW (6 x 16 x 9, outer ring 5, C0r 14.6 kN, official datasheet alpha 21 deg, needs <= 20.89 deg at full twist)
+; TWIST  the upper eyes are milled parallel to the crank at standing (tilt <= 0.59 deg over range), so the crank's stepped twist-stop ring (18 across, r 6..9, 0.165 gap to eye) limits rod twist to <= 1.05 deg and keeps lower GE6-FW tilt <= 20.89 deg (< 21 deg). No thread, no locknut. The length isn't adjustable: the ankle's zero is set in software
 [use shared.robstride [RS06_OUT_PTS RS06_PIN_PTS]]
 [let D2R 0.017453292519943295]
 [let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
@@ -26,9 +26,9 @@
 ; one arm of the rod, its eye at 0, going down for l
 ; ro: the eye's outside, rb: its bore, tip: how far the eye's faces are milled out of the strip's plane, degrees
 [let arm [fn [t w c l ro rb tip] [difference [rotate tip 0.0 0.0 [ky 0.0 rb -9.0 9.0]] [union [rotate tip 0.0 0.0 [union [ky 0.0 ro -2.5 2.5] [bx [- 0.0 [/ w 2.0]] -2.5 -13.0 [/ w 2.0] 2.5 0.0]]] [strip t w c [- 0.0 l] -12.0]]]]]
-[let rod [fn [t w c L zb off tip] [let a1 [/ [atan2 off zb] D2R]] [let l2 [- L zb]] [let a2 [/ [atan2 off l2] D2R]]
-  [union [rotate a1 0.0 0.0 [arm t w c [+ 0.2 [sqrt [+ [* zb zb] [* off off]]]] 9.5 7.0 0.0]]
-         [translate 0.0 0.0 [- 0.0 L] [rotate [- 0.0 a2] 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 0.0 1.0 [arm t w c [+ 0.2 [sqrt [+ [* l2 l2] [* off off]]]] 10.5 8.0 tip]]]]]]]
+[let rod [fn [t w c L zb off up-tip lo-tip] [let a1 [/ [atan2 off zb] D2R]] [let l2 [- L zb]] [let a2 [/ [atan2 off l2] D2R]]
+  [union [rotate a1 0.0 0.0 [arm t w c [+ 0.2 [sqrt [+ [* zb zb] [* off off]]]] 9.5 7.0 up-tip]]
+         [translate 0.0 0.0 [- 0.0 L] [rotate [- 0.0 a2] 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 0.0 1.0 [arm t w c [+ 0.2 [sqrt [+ [* l2 l2] [* off off]]]] 10.5 8.0 lo-tip]]]]]]]
 ; in its place: from ball u, leaning so that its lower end is d further on
 [let put [fn [u d o] [let n [sqrt [+ [* [nth d 0] [nth d 0]] [* [nth d 2] [nth d 2]]]]]
   [translate [nth u 0] [nth u 1] [nth u 2] [rotate 0.0 [/ [atan2 [- 0.0 [nth d 0]] [- 0.0 [nth d 2]]] D2R] 0.0 [rotate [/ [atan2 [nth d 1] n] D2R] 0.0 0.0 o]]]]]
@@ -36,18 +36,20 @@
 [let len3 [fn [d] [sqrt [+ [* [nth d 0] [nth d 0]] [+ [* [nth d 1] [nth d 1]] [* [nth d 2] [nth d 2]]]]]]]
 [let U1 #[-22.0 168.0 320.0]] [let D1 #[-11.0 -18.0 -258.0]]
 [let U2 #[-22.0 92.0 230.0]]  [let D2 #[-11.0 19.0 -168.0]]
-[let TIP 1.0]                            ; the upper rod's lower eye: brings its tilt from 21.4 down to 20.5
-[let rod-upper [put U1 D1 [rod 7.0 8.0 1.2 [len3 D1] 130.0 6.6 TIP]]]
-[let rod-lower [put U2 D2 [flip [rod 6.0 7.0 1.0 [len3 D2] 45.0 3.6 0.0]]]]
+; eyes milled out of arm plane so upper eye sits parallel to crank at standing and lower GE6-FW stays <= 20.90 deg (< 21 deg datasheet alpha) at full twist
+[let rod-upper [put U1 D1 [rod 7.0 8.0 1.2 [len3 D1] 130.0 6.6 1.1 1.3]]]
+[let rod-lower [put U2 D2 [flip [rod 6.0 7.0 1.0 [len3 D2] 45.0 3.6 1.9 0.12]]]]
 
 ; ---- crank, own frame: z out of the motor from the leg's middle, x back to the rod. Motor's disc at 26.9, sheet's outside at 29.4, ball's middle at 38
+; Inner bearing seat stays at BALL - 3.0 (35.0, flat for GE 6 inner ring); outer twist-stop annulus (r 6..9) steps +0.335 to BALL - 2.665 (35.335 -> 0.165 gap to eye)
 [let BALL 38.0]
 [let turn-pts [fn [pts] [map [fn [p] [let c 0.8660254037844386] #[[- [* c [nth p 0]] [* 0.5 [nth p 1]]] [+ [* 0.5 [nth p 0]] [* c [nth p 1]]]]] pts]]]
 [let ankle-crank0 [pipe [fold-u #[
     [cz 0.0 0.0 18.3 26.9 33.0]
-    [intersection [cz 0.0 0.0 25.5 27.4 30.5] [cz 19.0 0.0 9.0 27.4 30.5]]
-    [cz 19.0 0.0 9.0 29.9 [- BALL 3.0]]
-    [bx 0.0 -9.0 29.9 19.0 9.0 33.0]]]
+    [cz 19.0 0.0 9.0 27.4 [- BALL 2.665]]
+    [bx 0.0 -8.99 29.9 19.0 8.99 32.99]]]
+  [difference [difference [cz 0.0 0.0 25.5 26.5 30.0] [cz 0.0 0.0 32.0 26.8 29.9]]]
+  [difference [cz 19.0 0.0 6.0 [- BALL 3.0] 50.0]]
   [difference [cz 19.0 0.0 4.0 20.0 50.0]] [difference [cz 19.0 0.0 5.6 20.0 29.5]]
   [difference [cz 0.0 0.0 4.0 20.0 50.0]]
   [difference [fold-u [map [fn [p] [union [cz [nth p 0] [nth p 1] 2.2 20.0 50.0] [union [translate [nth p 0] [nth p 1] 30.6 [cone 2.2 4.2 2.0]] [cz [nth p 0] [nth p 1] 4.2 32.59 50.0]]]] [turn-pts RS06_OUT_PTS]]]]
