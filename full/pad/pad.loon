@@ -1,28 +1,29 @@
-; !! DO NOT MAKE: draft v2 (integrated perimeter ramp). Nothing measured or ordered !!
+; !! DO NOT MAKE: draft v3 (monolithic flat pad, zero hump, PSU & PCB integrated underneath). Nothing measured or ordered !!
 ;
 ; pad.loon -- rook full v1 wireless floor charging pad (MCAD). Run with VCAD_LOON_PATH=<repo root>. mm.
 ; World frame when rook full stands on the pad: x forward, y left, z up from the FLOOR (z = 0).
 ; Left foot center at y = +130, right foot center at y = -130 (260 mm center-to-center).
 ; Foot coil centers from full/frame/foot.loon: x = 61.25, y = +-130.0.
 ;
-; V2 CHANGE (Cam feedback): Replaced the abrupt 18 mm vertical step-up with an integrated, continuous
-; low-angle perimeter ramp skirt (8.3 deg front / 8.7 deg sides, 115 mm front run, 110 mm side run,
-; tapering to a flush 1.2 mm rubber feather-edge on the floor) so neither people nor rook's toes can
-; catch or trip on the pad edge. Fiducials stay flat on the horizontal upper plateau right ahead of the rims.
+; V3 CHANGE (Cam feedback): Eliminated the rear console hump completely! Both fanless 31 mm slim
+; Mean Well UHP-500-48 PSUs (500 W each = 1000 W total, 1 per channel) and the dual-channel TX PCB
+; are integrated completely UNDERNEATH the flat 38 mm standing deck, surrounded by a continuous 360-deg
+; low-angle perimeter ramp skirt (10.7 deg front / 11.8 deg sides & rear) tapering to a flush 1.2 mm
+; rubber feather-edge on the floor. Zero hump and zero trip hazard from any approach angle.
 ;
 ; PARTS
-;   base-grip      1x  1.5 mm non-slip rubber perimeter/under-pad floor lip (z 0..1.5, flush feather edge)
-;   ramp-skirt     1x  integrated low-angle perimeter ramp skirt (front & sides, 8.3-8.7 deg slope, z 1.2..18.0)
-;   baseplate      1x  6061-T6 aluminum plate, 4 thick (472 x 520, z 1.5..5.5), cold plate for UHP-1000-48 & TX PCB
-;   deck-frame     1x  6061-T6 aluminum structural deck frame (z 5.5..15.5) with two 138 mm coil pockets & cable channels
-;   deck-top       1x  FR4 / G10 / polycarbonate top sheet (z 15.5..18.0, 2.5 thick over coils, matte white topcoat)
-;   guiding-rims   2x  molded 70A EPDM/TPU dark rubber, 5 high (z 18..23), 30 deg sloped inner lead-in (+-12 mm -> +-3 mm)
-;   rear-console   1x  ASA/ABS matte off-white enclosure behind heels (x -250..-110, z 18..54), covers PSU + TX PCB
-;   tx-coil-l/r    2x  126 OD x 54 ID x 2.5 Litz spiral (10T, 500x0.071 mm) over 134 OD x 3.0 TDK PC95 ferrite tile
-;   psu-uhp1000    1x  Mean Well UHP-1000-48 (240 x 115 x 41, fanless conduction-cooled, 48V 21A 1008W)
-;   tx-pcb         1x  pad dual-channel 300W resonant transmitter PCB (140 x 95, electronics/pad/)
-;   fiducials      3x  40 x 40 mm high-contrast AprilTag-style targets flat on upper plateau (x = +248)
-;   status-bar     1x  diffused LED status strip along rear console front edge
+;   base-grip      1x  non-slip dark rubber floor sheet & flush 1.5 mm perimeter feather-edge lip (z 0..1.5)
+;   ramp-skirt     1x  continuous 360-deg low-angle perimeter ramp skirt (10.7 deg front, 11.8 deg sides/rear, z 1.2..38.0)
+;   baseplate      1x  6061-T6 aluminum cold plate (464 x 390 x 3.5, z 1.0..4.5) cooling both UHP-500-48 PSUs & TX PCB
+;   deck-frame     1x  6061-T6 aluminum structural skeleton (z 4.5..35.5) framing 2x PSU bays, center TX PCB bay & 2x TX coil pockets
+;   deck-top       1x  FR4 / G10 / polycarbonate flat top sheet (z 35.5..38.0, 2.5 thick over coils, matte white wear coat)
+;   guiding-rims   2x  molded 70A EPDM/TPU dark rubber, 5 high (z 38..43), 30 deg sloped inner lead-in (+-12 mm -> +-3 mm)
+;   tx-coil-l/r    2x  126 OD x 54 ID x 2.5 Litz spiral (10T, 500x0.071 mm) over 134 OD x 3.0 TDK PC95 ferrite tile (z 30..35.5)
+;   psu-rear/front 2x  Mean Well UHP-500-48 (232 x 81 x 31 mm, fanless conduction-cooled, 48V 500W each = 1000W total, z 4.5..35.5)
+;   tx-pcb         1x  pad dual-channel 300W resonant transmitter PCB (140 x 95, electronics/pad/, centered between coils, z 6.5..24.5)
+;   fiducials      3x  40 x 40 mm high-contrast AprilTag-style targets flat on upper plateau ahead of rims (x = +248, z = 38.0)
+;   status-bar     1x  flush inlaid LED status strip at rear of upper plateau (x = -112, z = 38.0, zero protrusion)
+;   rear-ports     1x  recessed IEC C14 AC inlet & covered XT90 bench-test port tucked into rear ramp underside
 
 [let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
 [let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
@@ -50,12 +51,11 @@
 ; ---- pad key coordinates (mm)
 [let COIL_X 61.25]
 [let FOOT_Y 130.0]
-[let Z_BASE0 1.5]
-[let Z_BASE1 5.5]
-[let Z_FRAME1 15.5]
-[let Z_DECK 18.0]
-[let Z_RIM 23.0]
-[let Z_CONS 54.0]
+[let Z_BASE0 1.0]
+[let Z_BASE1 4.5]
+[let Z_FRAME1 35.5]
+[let Z_DECK 38.0]
+[let Z_RIM 43.0]
 
 ; ---- foot pocket outline (local to foot center y = 0, based on full/frame/foot.loon shoe outer + clearance)
 [let foot-poly [fn [pad-x pad-y]
@@ -77,45 +77,50 @@
 
 [let shift-y [fn [pts dy] [map [fn [p] #[[nth p 0] [+ [nth p 1] dy]]] pts]]]
 
-; ---- 1. Flush non-slip rubber perimeter floor lip & grip sheet (z = 0.0..1.5, feather edge at floor)
-; Overall floor footprint with integrated ramp: x = -250..+392 (642 mm deep), y = -348..+348 (696 mm wide)
-; Rear edge x = -250 stays straight/flush for wall placement; front (+115 mm) and sides (+110 mm) taper smoothly.
-[let lip-bot [rrect -250.0 -348.0 392.0 348.0 64.0]]
-[let lip-top [rrect -250.0 -340.0 384.0 340.0 60.0]]
+; ---- 1. Flush 360-deg non-slip rubber floor grip & perimeter feather-edge lip (z = 0.0..1.5)
+; Overall floor footprint: x = -298..+470 (768 mm deep), y = -412..+412 (824 mm wide), smooth large rounded corners
+[let lip-bot [rrect -298.0 -412.0 470.0 412.0 96.0]]
+[let lip-top [rrect -290.0 -404.0 462.0 404.0 92.0]]
 [pub let base-grip [loft #[[sk-z lip-bot 0.0] [sk-z lip-top 1.5]]]]
 
-; ---- 2. Integrated low-angle perimeter ramp skirt (z = 1.2..18.0, 8.3 deg front / 8.7 deg sides)
-; Smooth 4-station loft from flush 1.2 mm floor edge up to rounded shoulder at z = 18.0 flat standing plateau.
-; Hollowed underneath the central aluminum core (x = -246..+274, y = -236..+236) so the cold plate & deck sit cleanly inside.
-[let ramp-s0 [rrect -250.0 -342.0 386.0 342.0 61.0]]   ; z = 1.2 mm (flush transition onto rubber lip)
-[let ramp-s1 [rrect -250.0 -252.0 292.0 252.0 34.0]]   ; z = 15.5 mm (linear 8.3-8.7 deg slope)
-[let ramp-s2 [rrect -250.0 -243.0 282.0 243.0 30.0]]   ; z = 17.3 mm (soft convex crest)
-[let ramp-s3 [rrect -250.0 -238.0 276.0 238.0 26.0]]   ; z = 18.0 mm (flush with standing plateau)
-[let ramp-solid [loft #[[sk-z ramp-s0 1.2] [sk-z ramp-s1 15.5] [sk-z ramp-s2 17.3] [sk-z ramp-s3 Z_DECK]]]]
-[let core-pocket [ext-z [rrect -246.0 -236.0 274.0 236.0 24.0] 1.0 18.5]]
-[pub let ramp-skirt [pipe ramp-solid [difference core-pocket]]]
+; ---- 2. Continuous 360-deg integrated low-angle perimeter ramp skirt (z = 1.2..38.0, ZERO hump!)
+; Front slope: 36.8 mm rise over 192 mm run = 10.8 deg; sides & rear: 36.8 mm rise over 174 mm run = 11.9 deg.
+; Smooth 5-station loft with generous rounded shoulder at z = 38.0 blending seamlessly into the flat standing plateau.
+[let ramp-s0 [rrect -292.0 -406.0 464.0 406.0 93.0]]   ; z = 1.2 mm (flush transition onto rubber feather-edge)
+[let ramp-s1 [rrect -142.0 -258.0 296.0 258.0 44.0]]   ; z = 33.5 mm (gentle linear ramp slope)
+[let ramp-s2 [rrect -130.0 -246.0 284.0 246.0 36.0]]   ; z = 36.2 mm (soft convex shoulder)
+[let ramp-s3 [rrect -123.0 -239.0 277.0 239.0 30.0]]   ; z = 37.5 mm (crest blend)
+[let ramp-s4 [rrect -120.0 -236.0 274.0 236.0 28.0]]   ; z = 38.0 mm (flush flat standing plateau)
+[let ramp-solid [loft #[[sk-z ramp-s0 1.2] [sk-z ramp-s1 33.5] [sk-z ramp-s2 36.2] [sk-z ramp-s3 37.5] [sk-z ramp-s4 Z_DECK]]]]
+[let core-pocket [ext-z [rrect -118.0 -234.0 272.0 234.0 26.0] 1.0 38.5]]
+; Rear underside AC power cable channel (tucked cleanly under the rear ramp at z=1.5..11 so top ramp skin is 100% unbroken)
+[let rear-inlet-cut [bx -300.0 -36.0 1.0 -115.0 36.0 11.0]]
+[pub let ramp-skirt [pipe ramp-solid [difference core-pocket] [difference rear-inlet-cut]]]
 
-; ---- 3. 6061-T6 aluminum baseplate / heatsink cold plate (z = 1.5..5.5, 472 x 520, exceeds Mean Well 450x450x3 spec)
-[pub let baseplate [ext-z [rrect -246.0 -236.0 274.0 236.0 24.0] Z_BASE0 Z_BASE1]]
+; ---- 3. 6061-T6 aluminum baseplate / heatsink cold plate (z = 1.0..4.5, 468 x 390 inside core)
+[pub let baseplate [ext-z [rrect -118.0 -234.0 272.0 234.0 26.0] Z_BASE0 Z_BASE1]]
 
-; ---- 4. Structural aluminum deck frame (z = 5.5..15.5) with two 138 mm coil pockets & Litz routing channels
-[let deck-outer-bot [rrect -112.0 -236.0 274.0 236.0 24.0]]
-[let deck-outer-top [rrect -112.0 -236.0 274.0 236.0 24.0]]
-[let coil-pocket-l [cz COIL_X FOOT_Y 69.0 6.5 18.0]]
-[let coil-pocket-r [cz COIL_X [- 0.0 FOOT_Y] 69.0 6.5 18.0]]
-[let wire-chan-l [bx -115.0 [+ FOOT_Y -10.0] 7.5 COIL_X [+ FOOT_Y 10.0] 15.6]]
-[let wire-chan-r [bx -115.0 [- [- 0.0 FOOT_Y] 10.0] 7.5 COIL_X [+ [- 0.0 FOOT_Y] 10.0] 15.6]]
-[pub let deck-frame [pipe [loft #[[sk-z deck-outer-bot Z_BASE1] [sk-z deck-outer-top Z_FRAME1]]]
+; ---- 4. Structural aluminum deck frame (z = 4.5..35.5) carrying 70 kg foot loads around PSUs, PCB & coils
+; Pockets carved out cleanly for: 2x TX coils (top, z=29.5..35.5), 2x UHP-500-48 PSUs (rear & front, z=4.5..35.5),
+; and centered TX PCB (between coils, z=6.0..28.0) with short left/right Litz wire channels.
+[let frame-solid [ext-z [rrect -118.0 -234.0 272.0 234.0 26.0] Z_BASE1 Z_FRAME1]]
+[let coil-pocket-l [cz COIL_X FOOT_Y 69.0 29.0 36.0]]
+[let coil-pocket-r [cz COIL_X [- 0.0 FOOT_Y] 69.0 29.0 36.0]]
+[let psu-bay-rear  [bx -101.0 -120.0 4.4 -14.0 120.0 35.6]]
+[let psu-bay-front [bx 137.0  -120.0 4.4 224.0 120.0 35.6]]
+[let pcb-bay       [bx -8.0   -51.0  4.4 136.0  51.0 30.0]]
+[let wire-chan-l   [bx 48.0    48.0 26.0  75.0 130.0 35.6]]
+[let wire-chan-r   [bx 48.0  -130.0 26.0  75.0 -48.0 35.6]]
+[pub let deck-frame [pipe frame-solid
   [difference coil-pocket-l] [difference coil-pocket-r]
-  [difference wire-chan-l] [difference wire-chan-r]]]
+  [difference psu-bay-rear]  [difference psu-bay-front]
+  [difference pcb-bay]
+  [difference wire-chan-l]   [difference wire-chan-r]]]
 
-; ---- 5. Top non-conductive standing plateau (FR4/G10 + matte white wear coat, z = 15.5..18.0, 2.5 thick over coils)
-; Meets ramp-skirt crest cleanly at z = 18.0 with zero step!
-[let deck-top-poly [rrect -112.0 -236.5 274.5 236.5 24.5]]
-[pub let deck-top [ext-z deck-top-poly Z_FRAME1 Z_DECK]]
+; ---- 5. Flat top non-conductive standing plateau (FR4/G10 + matte white wear coat, z = 35.5..38.0, 2.5 thick over coils)
+[pub let deck-top [ext-z [rrect -118.5 -234.5 272.5 234.5 26.5] Z_FRAME1 Z_DECK]]
 
-; ---- 6. 5 mm sloped rubber guiding rims around left & right foot pockets (z = 18.0..23.0)
-; Inner bottom = shoe + 3 mm settle clearance; inner top = shoe + 12 mm funnel capture (30 deg slope over 5 mm).
+; ---- 6. 5 mm sloped rubber guiding rims around left & right foot pockets (z = 38.0..43.0)
 [let make-rim [fn [cy]
   [let outer-bot [shift-y [foot-poly 24.0 24.0] cy]]
   [let outer-top [shift-y [foot-poly 17.0 17.0] cy]]
@@ -126,13 +131,12 @@
 [pub let rim-left [make-rim FOOT_Y]]
 [pub let rim-right [make-rim [- 0.0 FOOT_Y]]]
 
-; ---- 7. Subtle recessed coil target rings printed/inlaid on deck top
+; ---- 7. Subtle recessed coil target rings printed/inlaid on flat deck top
 [let make-ring [fn [cy]
   [pipe [cz COIL_X cy 58.0 [- Z_DECK 0.05] [+ Z_DECK 0.15]] [difference [cz COIL_X cy 55.0 [- Z_DECK 0.2] [+ Z_DECK 0.3]]]]]]
 [pub let coil-rings [union [make-ring FOOT_Y] [make-ring [- 0.0 FOOT_Y]]]]
 
-; ---- 8. High-contrast camera fiducial marks (AprilTag 36h11 style, 40x40 mm, flat on upper plateau at x = +248)
-; Kept horizontal on the z = 18.0 plateau (clear of toes at x = +199 and rubber rims at x = +223) for distortion-free camera pose estimation.
+; ---- 8. High-contrast camera fiducial marks (AprilTag 36h11 style, 40x40 mm, flat on upper plateau at x = +246)
 [let make-fiducial [fn [cx cy pat]
   [let frame [pipe [bx [- cx 20.0] [- cy 20.0] [- Z_DECK 0.05] [+ cx 20.0] [+ cy 20.0] [+ Z_DECK 0.18]]
                    [difference [bx [- cx 15.0] [- cy 15.0] [- Z_DECK 0.2] [+ cx 15.0] [+ cy 15.0] [+ Z_DECK 0.3]]]]]
@@ -142,46 +146,31 @@
     [let y0 [+ [- cy 15.0] [* c 7.5]]]
     [bx x0 y0 [- Z_DECK 0.05] [+ x0 7.5] [+ y0 7.5] [+ Z_DECK 0.18]]] pat]]]
   [union frame cells]]]
-[let fid-l [make-fiducial 248.0 182.0 #[#[0 0] #[0 2] #[0 3] #[1 1] #[1 3] #[2 0] #[2 2] #[3 1] #[3 2]]]]
-[let fid-c [make-fiducial 248.0 0.0   #[#[0 1] #[0 2] #[1 0] #[1 3] #[2 1] #[2 2] #[3 0] #[3 3]]]]
-[let fid-r [make-fiducial 248.0 -182.0 #[#[0 0] #[0 1] #[1 2] #[1 3] #[2 0] #[2 3] #[3 1] #[3 2]]]]
+[let fid-l [make-fiducial 246.0 180.0 #[#[0 0] #[0 2] #[0 3] #[1 1] #[1 3] #[2 0] #[2 2] #[3 1] #[3 2]]]]
+[let fid-c [make-fiducial 246.0 0.0   #[#[0 1] #[0 2] #[1 0] #[1 3] #[2 1] #[2 2] #[3 0] #[3 3]]]]
+[let fid-r [make-fiducial 246.0 -180.0 #[#[0 0] #[0 1] #[1 2] #[1 3] #[2 0] #[2 3] #[3 1] #[3 2]]]]
 [pub let fiducials [union fid-l [union fid-c fid-r]]]
 
-; ---- 9. Rear power & electronics console (behind heels, x = -250..-108, rises smoothly from z = 5.5..54)
-[let cons-bot [rrect -250.0 -238.0 -108.0 238.0 24.0]]
-[let cons-mid [rrect -248.0 -235.0 -110.0 235.0 22.0]]
-[let cons-top [rrect -238.0 -224.0 -120.0 224.0 18.0]]
-[let console-outer [union [loft #[[sk-z cons-bot Z_BASE1] [sk-z cons-mid [- Z_CONS 9.0]]]]
-                          [loft #[[sk-z cons-mid [- Z_CONS 9.0]] [sk-z cons-top Z_CONS]]]]]
-; Keep cavity inside the chamfered top corners of rear-console (still clears UHP-1000-48 & TX PCB)
-[let console-cav [ext-z [rrect -240.0 -224.0 -120.0 224.0 16.0] [+ Z_BASE1 0.5] [- Z_CONS 5.5]]]
-[let iec-cut [bx -255.0 -195.0 14.0 -235.0 -165.0 36.0]]
-[let xt90-cut [bx -255.0 165.0 16.0 -235.0 190.0 34.0]]
-[pub let rear-console [pipe console-outer [difference console-cav] [difference iec-cut] [difference xt90-cut]]]
+; ---- 9. Flush inlaid status LED diffuser bar at rear of upper plateau (ZERO height protrusion!)
+[pub let status-bar [bx -113.0 -55.0 [- Z_DECK 0.1] -108.0 55.0 [+ Z_DECK 0.2]]]
 
-; IEC C14 inlet bezel & XT90 bench port plug bezel
-[pub let rear-ports [union
-  [bx -251.0 -196.0 13.0 -242.0 -164.0 37.0]
-  [bx -251.0 164.0 15.0 -242.0 191.0 35.0]]]
-
-; Status LED diffuser strip on front slope of rear console
-[pub let status-bar [bx -116.0 -58.0 46.5 -109.5 58.0 50.0]]
-
-; ---- 10. Internal electronics & magnetics (inside console and coil pockets)
-; Mean Well UHP-1000-48: 240 x 115 x 41 mm bolted directly to aluminum baseplate (z = 5.5..46.5)
-[pub let psu-uhp1000 [bx -238.0 -220.0 Z_BASE1 -123.0 20.0 [+ Z_BASE1 41.0]]]
-; Pad dual-channel TX PCB: 140 x 95 x 18 mm (mounted on 2 mm thermal pad, z = 7.5..25.5)
-[pub let tx-pcb [bx -228.0 50.0 [+ Z_BASE1 2.0] -133.0 190.0 [+ Z_BASE1 20.0]]]
-; TX ferrite plates (TDK PC95, 134 OD x 3 mm, z = 9.5..12.5)
-[pub let tx-ferrite [union [cz COIL_X FOOT_Y 67.0 9.5 12.5] [cz COIL_X [- 0.0 FOOT_Y] 67.0 9.5 12.5]]]
-; TX Litz coils (126 OD x 54 ID x 2.5 mm, 10T, z = 12.5..15.0)
-[let make-coil [fn [cy] [pipe [cz COIL_X cy 63.0 12.5 15.0] [difference [cz COIL_X cy 27.0 12.0 15.5]]]]]
+; ---- 10. Internal electronics & magnetics (100% hidden underneath the flat 38 mm deck!)
+; 2x Mean Well UHP-500-48 (232 x 81 x 31 mm each, fanless conduction-cooled, bolted directly to 6061-T6 baseplate, z = 4.5..35.5)
+[pub let psu-rear  [bx -98.0  -116.0 Z_BASE1 -17.0 116.0 [+ Z_BASE1 31.0]]]
+[pub let psu-front [bx 140.0  -116.0 Z_BASE1 221.0 116.0 [+ Z_BASE1 31.0]]]
+; Pad dual-channel TX PCB (140 x 95 x 18 mm, centered cleanly between both TX coils, z = 6.5..24.5)
+[pub let tx-pcb    [bx -6.0   -47.5 [+ Z_BASE1 2.0] 134.0 47.5 [+ Z_BASE1 20.0]]]
+; Recessed rear IEC C14 AC inlet & XT90 bench-test block (mounted inside rear underside bay, z = 4.5..19, hidden beneath ramp)
+[pub let rear-ports [bx -138.0 -34.0 4.5 -116.0 34.0 19.0]]
+; TX ferrite plates (TDK PC95, 134 OD x 3 mm, z = 29.5..32.5 -> top of coil at z = 35.0, 0.5 mm air below 2.5 mm top deck)
+[pub let tx-ferrite [union [cz COIL_X FOOT_Y 67.0 29.5 32.5] [cz COIL_X [- 0.0 FOOT_Y] 67.0 29.5 32.5]]]
+; TX Litz coils (126 OD x 54 ID x 2.5 mm, 10T, z = 32.5..35.0 -> exact 10.0-10.5 mm coil-to-coil gap!)
+[let make-coil [fn [cy] [pipe [cz COIL_X cy 63.0 32.5 35.0] [difference [cz COIL_X cy 27.0 32.0 35.5]]]]]
 [pub let tx-coils [union [make-coil FOOT_Y] [make-coil [- 0.0 FOOT_Y]]]]
 
 ; ---- materials
-[material "shell-white" 0.91 0.91 0.90 0.0 0.42]
-[material "deck-light"  0.89 0.89 0.88 0.0 0.48]
-[material "ramp-slate"  0.77 0.78 0.79 0.0 0.56]
+[material "deck-light"  0.91 0.91 0.90 0.0 0.44]
+[material "ramp-slate"  0.79 0.80 0.81 0.0 0.54]
 [material "al-anodized" 0.72 0.74 0.77 0.88 0.35]
 [material "rubber-dark" 0.12 0.12 0.13 0.0 0.82]
 [material "fid-black"   0.04 0.04 0.04 0.0 0.65]
@@ -192,7 +181,7 @@
 [material "psu-silver"  0.76 0.78 0.80 0.85 0.32]
 [material "pcb-green"   0.08 0.36 0.18 0.15 0.45]
 
-; ---- roots (complete assembly)
+; ---- roots (complete assembly — ZERO hump on top!)
 [root base-grip "rubber-dark"]
 [root ramp-skirt "ramp-slate"]
 [root baseplate "al-anodized"]
@@ -202,10 +191,10 @@
 [root rim-right "rubber-dark"]
 [root coil-rings "ring-accent"]
 [root fiducials "fid-black"]
-[root rear-console "shell-white"]
-[root rear-ports "rubber-dark"]
 [root status-bar "led-green"]
-[root psu-uhp1000 "psu-silver"]
+[root rear-ports "rubber-dark"]
+[root psu-rear "psu-silver"]
+[root psu-front "psu-silver"]
 [root tx-pcb "pcb-green"]
 [root tx-ferrite "ferrite"]
 [root tx-coils "copper"]
