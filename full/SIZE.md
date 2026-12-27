@@ -269,7 +269,7 @@ Outside means the cover's outer face, 2.5 of it is the cover.
 ### Waist, the metal
 Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The yoke has a foot 28 wide on the stop plate, above it 18.4 between the two plates of the chest frame.
 
-- **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 0.8 (rod to lean motor), 0.6 at the rod ends' own seats.
+- **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 0.8 (rod to lean motor), 0.6 at the rod ends' own seats. The lean motors' plugs and cables have to stay off the rods' side.
 - **Room to the outside,** cover included: 4.1 at the saddles, 2.2 in front of the motor holder, where the cover is 1.2 thick. The rest has more than 5.
 - **The motor holder is one turned and milled part,** not bent straps: the straps' upper screws, M3, would each have to hold about 3 kN, and the bearing's seat has to run true to the motor.
 - **The saddles' faces are round behind the holder's fingers,** 0.15 of air before the screws pull them together. Flat ones, as drawn before, overlapped the fingers by 2.2 mm.
