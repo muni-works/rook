@@ -76,7 +76,9 @@ The hip arm's inner corner beside the turn motor is round with 3 mm now, before 
 
 **Hips and knees have no end stops of their own.** The motors' software limits hold the range, as at the waist. The knee's metal meets at about 120 degrees, 10 past its range.
 
-**Open:** cables, and the tube's real inside (the motor has 0.3 mm of air).
+**Wires past the forward/back joint, on paper:** out of the pelvis on top, through the seam between the covers. There the ring from 56 to 70 round the axis is free all the way round, measured on the exported parts. Then down to a tie on the hip arm's roof, a little in front of the axis. Over the whole swing the wire needs only 20 to 30 mm of slack, and the room above the arm is empty for it.
+
+**Open:** wires past the turn and sideways joints, and the tube's real inside (the motor has 0.3 mm of air).
 
 ### Heat out of the hip motors
 **Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
