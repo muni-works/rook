@@ -53,7 +53,7 @@ Walking simulation with heavier feet, 8 runs each, scaled to 70 kg. No shoves tr
 All runs stayed up. With 0.5 kg that's about 40 W of 690, or 6 to 7 minutes less out of 2 hours. At 0.55 m/s it's about +4 %.
 
 ## Conditions
-1. Cam's yes to the bay, then the foot drawn with a flat one 112 across and 8 high between heel and toes, the outside as approved.
+1. Cam said yes to the bay on 2026-12-27. The foot is drawn with a flat one 112 across and 8 high between heel and toes, the outside as approved.
 2. A floor plate with two coils and marks or a rim for the feet, within about 10 mm. Not started.
 3. One coil pair measured first: power, heat in the sole, effect of the ankle's metal.
 4. A charging circuit that takes USB-C and both feet. Not chosen yet.

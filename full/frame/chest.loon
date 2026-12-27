@@ -5,18 +5,20 @@
 ; PARTS  lean-plate      2x  left and mirrored, 7075 plate 6, laser cut. Hold the lean motors by their rear rings, yoke below and beam on top between them
 ;        chest-beam      1x  7075 bar. Between the lean plates' top edges, the floor is screwed down on it
 ;        chest-floor     1x  7075 sheet 3, laser cut. The battery stands on it
-;        chest-crossbar  2x  7075 bar 10 x 23. Bolted across the beam's ends, 4x M5 each: they carry the sideways load. Under the floor's front and back edge, front and back sheet are screwed on
+;        chest-crossbar  2x  7075 bar 10 x 23. Bolted across the beam's ends, 4x M4 and 2 pins each: they carry the sideways load. The same in front and behind, turned round. Under the floor's front and back edge, front and back sheet are screwed on
 ;        chest-front     1x  7075 sheet 3, laser cut
 ;        chest-back      1x  7075 sheet 3, laser cut
 ;        chest-rail      2x  6061 bar 10 x 12. Beside the battery's top, from the front to the back sheet. The battery's case is screwed to them from the sides, 2x M4 each
 ;        nerv-plate      1x  6061 sheet 4, laser cut, countersunk. Takes nerv pro's heat and carries the neck
 ;        tie-front       2x  7075 plate, cut as an outline, drilled. From nerv pro's plate down to the front sheet, the same left and right
-;        tie-back        2x  the same to the back sheet, on shoulder-back, two long M4 go through both
+;        tie-back        2x  left and mirrored. The same to the back sheet, on shoulder-back, two long M4 go through both
 ;        neck-riser      1x  6061, turned. On nerv pro's plate, carries the head's lock (arm-chest-lathe, 6x M4 on a 24 circle)
 ;        resistor-plate  2x  6061 sheet 2, laser cut. Outside the brake resistors, on the rail and on two blocks under the floor
 ;        resistor-block  4x  6061 bar 10 x 9
+;        shoulder-plate  2x  left and mirrored, 7075 plate 6, laser cut, countersunk. Carry the shoulder motors
 ;        shoulder-front  2x  7075 plate, cut as an outline, drilled. Shoulder plate to front sheet, the same left and right
 ;        shoulder-back   2x  the same to the back sheet, with a notch for the arm's wires
+; BUY    hardened pins 4 x 14: 4x, 4 x 30: 2x
 ; BETWEEN floor and battery: 1 mm insulation. Lean motors on their plates with heat paste, no pad: heat goes through plates and beam into the front and back sheet
 ; Everything is flat, nothing is bent. The lean motors' plugs point back and down, 36 degrees below level
 [use shared.robstride [RS03_FRONT_PTS RS04_BACK_PTS]]
@@ -38,52 +40,64 @@
 
 [let y-sink [fn [x z rr] [translate x [- [+ Y_R 1.0] 4.0] z [rotate -90.0 0.0 0.0 [cone [- rr 3.0] [+ rr 1.0] 4.0]]]]]   ; 90 degrees, rr at the outer face
 ; ---- lean plates and what is between them
-[let yoke-spots #[#[-20.0 1129.0] #[-14.0 1140.5] #[0.0 1140.5] #[20.0 1129.0] #[24.0 1140.5]]]   ; waist.loon
-[let beam-spots #[#[-70.0 1245.0] #[-58.0 1251.0] #[14.0 1245.0] #[32.0 1245.0] #[50.0 1245.0]]]   ; from the sides, clear of the motors
-[let end-spots #[#[-5.4 1239.0] #[-5.4 1251.0] #[5.4 1239.0] #[5.4 1251.0]]]                       ; M5 through the crossbars into the beam's ends
+[let yoke-spots #[#[-20.0 1129.8] #[-14.0 1141.2] #[0.0 1141.2] #[18.0 1129.8] #[26.0 1141.2]]]   ; waist.loon
+[let beam-spots #[#[-68.4 1244.3] #[-60.9 1250.0] #[14.0 1245.0] #[32.0 1245.0] #[50.0 1245.0]]]   ; from the sides, clear of the motors
+[let beam-pins #[#[-53.0 1251.5] #[23.0 1245.0]]]       ; pins 4 x 30, hardened, through both plates and the beam. Tight in the beam
+[let end-spots #[#[-5.35 1240.0] #[-5.35 1250.0] #[5.35 1240.0] #[5.35 1250.0]]]                   ; M4 through the crossbars into the beam's ends
+[let end-pins #[#[0.0 1237.0] #[0.0 1253.0]]]           ; pins 4 x 14, hardened, tight in the crossbars, 7 in the beam: they take the push, the screws only clamp
 ; inner corner in front rounded 2.5, 1.1 to the fan's place
 [let lean-plate-left [pipe
-  [ext-y #[#[-35.0 1122.3] #[35.0 1122.3] #[39.0 1130.0] #[39.000 1231.100] #[39.048 1231.588] #[39.190 1232.057] #[39.421 1232.489] #[39.732 1232.868] #[40.111 1233.179] #[40.543 1233.410] #[41.012 1233.552] #[41.500 1233.600] #[57.8 1233.6] #[57.8 1256.4] #[-74.8 1256.4] #[-74.8 1232.0] #[-84.0 1230.0] #[-84.0 1175.0]] Y_I Y_R]
+  [ext-y #[#[-35.0 1122.3] #[35.0 1122.3] #[39.0 1130.0] #[39.000 1231.100] #[39.048 1231.588] #[39.190 1232.057] #[39.421 1232.489] #[39.732 1232.868] #[40.111 1233.179] #[40.543 1233.410] #[41.012 1233.552] #[41.500 1233.600] #[57.8 1233.6] #[57.8 1256.4] #[-74.8 1256.4] #[-74.8 1232.0] #[-84.0 1230.0] #[-84.0 1171.0] #[-61.0 1146.0]] Y_I Y_R]
   [holes [ky X_L Z_L 47.5 0.0 20.0 128]]
   [holes [fold-u [map [fn [p] [ky [+ X_L [nth p 0]] [+ Z_L [nth p 1]] 2.25 0.0 20.0 24]] RS04_BACK_PTS]]]
   [holes [translate X_L 0.0 Z_L [rotate 0.0 -216.0 0.0 [bx 40.0 5.0 -8.5 90.0 20.0 8.5]]]]    ; the motor's plug
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.75 0.0 20.0 24]] yoke-spots]]]
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.25 0.0 20.0 24]] beam-spots]]]
+  [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.0 0.0 20.0 48]] beam-pins]]]
   [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 5.3]] yoke-spots]]]            ; M5 and M4 countersunk, flush: the motor lies right on them
   [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 4.3]] beam-spots]]]]]
 [let lean-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-plate-left]]
-[let top-spots #[-46.0 -24.0 2.0 38.0]]                 ; from the floor
+[let top-spots #[-46.0 -24.0 2.0 38.0]]                 ; M5, from the floor
 [let chest-beam [pipe [ext-y #[#[-75.0 1233.5] #[-66.5 1233.5] #[-63.5 1243.6] #[8.0 1243.6] #[11.0 1233.5] #[58.0 1233.5] #[58.0 1256.45] #[-75.0 1256.45]] [- 0.0 Y_I] Y_I]
   [holes [fold-u [map [fn [y] [union [ky X_L 1247.9 4.5 y [+ y 6.0] 48] [bx [- X_L 4.5] y 1240.0 [+ X_L 4.5] [+ y 6.0] 1247.9]]] #[4.9 -10.9]]]]      ; the motors' top screw heads
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 1.65 -20.0 20.0 24]] beam-spots]]]
-  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 -90.0 -61.0 24]] end-spots]]]
-  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 44.0 70.0 24]] end-spots]]]
-  [holes [fold-u [map [fn [x] [hz x 0.0 1.65 1246.0 1270.0]] top-spots]]]]]
+  [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.0 -20.0 20.0 48]] beam-pins]]]
+  [holes [fold-u [map [fn [p] [union [kx [nth p 0] [nth p 1] 2.0 -90.0 -67.5 48] [kx [nth p 0] [nth p 1] 2.0 50.5 70.0 48]]] end-pins]]]
+  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 1.65 -90.0 -65.0 24]] end-spots]]]
+  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 1.65 46.0 70.0 24]] end-spots]]]
+  [holes [fold-u [map [fn [x] [hz x 0.0 2.1 1246.0 1270.0]] top-spots]]]]]
 
 ; ---- floor and its two crossbars
 [let bar-y #[-48.0 -20.0 20.0 48.0]]                    ; from the floor
-[let bar-x #[-54.0 -34.0 -17.0 17.0 34.0 54.0]]         ; from the front or back sheet, z 1243
+[let bar-x #[-49.5 -34.0 -17.0 17.0 34.0 49.5]]         ; from the front or back sheet, z 1243
+[let bar-in 6.05]                                       ; floor's screws, from the sheets
 [let crossbar [fn [x0] [pipe [bx x0 -59.0 1233.5 [+ x0 9.9] 59.0 [- Z_D 0.05]]
-  [holes [fold-u [map [fn [y] [hz [+ x0 4.95] y 1.65 1247.5 1270.0]] bar-y]]]
+  [holes [fold-u [map [fn [y] [hz [if [> x0 0.0] [- X_F bar-in] [+ X_B bar-in]] y 1.65 1247.5 1270.0]] bar-y]]]
   [holes [fold-u [map [fn [y] [kx y 1243.0 1.65 [- x0 5.0] [+ x0 15.0] 24]] bar-x]]]
-  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.75 [- x0 5.0] [+ x0 15.0] 24]] end-spots]]]
-  [holes [fold-u [map [fn [p] [if [> x0 0.0] [translate [+ x0 6.0] [nth p 0] [nth p 1] [rotate 0.0 90.0 0.0 [cone 1.35 6.35 5.0]]] [translate [+ x0 3.9] [nth p 0] [nth p 1] [rotate 0.0 -90.0 0.0 [cone 1.35 6.35 5.0]]]]] end-spots]]]]]]   ; M5 countersunk, flush under the sheet
+  [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.25 [- x0 5.0] [+ x0 15.0] 24]] end-spots]]]
+  [holes [fold-u [map [fn [p] [if [> x0 0.0] [kx [nth p 0] [nth p 1] 2.0 [- x0 5.0] [+ x0 7.0] 48] [kx [nth p 0] [nth p 1] 2.0 [+ x0 2.9] [+ x0 15.0] 48]]] end-pins]]]
+  [holes [fold-u [map [fn [p] [if [> x0 0.0] [translate [+ x0 6.95] [nth p 0] [nth p 1] [rotate 0.0 90.0 0.0 [cone 1.35 6.35 5.0]]] [translate [+ x0 2.95] [nth p 0] [nth p 1] [rotate 0.0 -90.0 0.0 [cone 1.35 6.35 5.0]]]]] end-spots]]]]]]   ; M4 countersunk, flush under the sheet
 [let chest-crossbar-front [crossbar [- X_F 9.95]]] [let chest-crossbar-back [crossbar [+ X_B 0.05]]]
 [let sink [fn [x y] [translate x y [- [+ Z_D 3.0] 2.1] [cone 1.9 5.0 3.1]]]]   ; M4 countersunk from above, 8 across at the face
+[let sink5 [fn [x y] [translate x y [- [+ Z_D 3.0] 2.7] [cone 2.6 5.7 3.1]]]]
 [let tab-x #[-57.0 37.0]]                               ; tabs for the resistor blocks
-[let floor-spots [concat [map [fn [x] #[x 0.0]] top-spots] [concat [map [fn [y] #[[- X_F 5.0] y]] bar-y] [concat [map [fn [y] #[[+ X_B 5.0] y]] bar-y] [flatten [map [fn [x] #[#[x -72.0] #[x 72.0]]] tab-x]]]]]]
-[let chest-floor [pipe [fold-u [concat #[[bx [+ X_B 0.05] -62.0 Z_D [- X_F 0.05] 62.0 [+ Z_D 3.0]]] [map [fn [x] [bx [- x 5.0] -78.0 Z_D [+ x 5.0] 78.0 [+ Z_D 3.0]]] tab-x]]]
+[let Y_T 69.5]
+[let floor-spots [concat [map [fn [y] #[[- X_F bar-in] y]] bar-y] [concat [map [fn [y] #[[+ X_B bar-in] y]] bar-y] [flatten [map [fn [x] #[#[x [- 0.0 Y_T]] #[x Y_T]]] tab-x]]]]]
+[let chest-floor [pipe [fold-u [concat #[[bx [+ X_B 0.05] -62.0 Z_D [- X_F 0.05] 62.0 [+ Z_D 3.0]]] [map [fn [x] [bx [- x 6.0] -78.0 Z_D [+ x 6.0] 78.0 [+ Z_D 3.0]]] tab-x]]]
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 1250.0 1270.0]] floor-spots]]]
+  [holes [fold-u [map [fn [x] [hz x 0.0 2.75 1250.0 1270.0]] top-spots]]]
+  [holes [fold-u [map [fn [x] [sink5 x 0.0]] top-spots]]]
   [holes [fold-u [map [fn [p] [sink [nth p 0] [nth p 1]]] floor-spots]]]]]
 
 ; ---- shoulder: own frame, u forward, v up along the plate, w out along the motor's axis, 0 at the motor's face. Leans 10 degrees
 [let at-shoulder [fn [o] [translate 0.0 131.8 1440.2 [rotate -100.0 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]]]   ; own z = w, own y = v
-[let plate-outline #[#[-62.0 -24.0] #[-66.0 -8.0] #[-65.0 12.0] #[-60.0 25.0] #[-49.0 41.0] #[-36.0 50.5] #[36.0 50.5] #[47.0 41.0] #[58.0 25.0] #[63.0 12.0] #[64.0 -8.0] #[60.0 -32.0] #[51.0 -51.0] #[38.0 -58.0] #[-38.0 -58.0] #[-52.0 -51.0]]]
+[let plate-outline #[#[-62.0 -24.0] #[-66.0 -8.0] #[-65.0 12.0] #[-60.0 25.0] #[-49.0 41.0] #[-36.0 50.5] #[36.0 50.5] #[47.0 41.0] #[58.3 25.0] #[63.3 12.0] #[64.0 -8.0] #[60.3 -32.0] #[51.0 -51.0] #[38.0 -58.0] #[-38.0 -58.0] #[-52.0 -51.0]]]
 [let sh-spots #[#[57.0 -12.0] #[57.0 12.0] #[-56.0 -17.0] #[-56.0 17.0]]]
 [let ext-v [fn [pts v0 v1] [extrude 0.0 [- v1 v0] 0.0 [sketch 0.0 v0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]   ; outline in u, w
 [let y-of [fn [v w] [+ 131.8 [+ [* w 0.98481] [* v 0.17365]]]]] [let z-of [fn [v w] [+ 1440.2 [- [* v 0.98481] [* w 0.17365]]]]]
 [let sheet-front-spots [flatten [map [fn [v] [map [fn [w] #[[y-of v w] [z-of v w]]] #[-26.0 -42.0]]] #[-12.0 12.0]]]]
-[let sheet-back-spots [flatten [map [fn [v] [map [fn [w] #[[y-of v w] [z-of v w]]] #[-53.0 -62.0]]] #[-16.0 16.0]]]]
+[let tie-back-spots [map [fn [v] #[[y-of v -61.5] [z-of v -61.5]]] #[-16.0 16.0]]]                ; long ones, through shoulder-back into tie-back
+[let sheet-back-spots [concat [map [fn [v] #[[y-of v -52.0] [z-of v -52.0]]] #[-8.0 8.0]] tie-back-spots]]
 [let shoulder-front-own [pipe [ext-v #[#[52.0 -0.05] #[61.0 -0.05] #[67.95 -9.0] #[67.95 -48.0] #[61.5 -48.0] #[61.5 -16.0] #[52.0 -9.0]] -18.0 18.0]
   [holes [fold-u [map [fn [v] [hz 57.0 v 1.65 -20.0 5.0]] #[-12.0 12.0]]]]]]
 [let shoulder-back-own [pipe [ext-v #[#[-52.0 -0.05] #[-62.5 -0.05] #[-84.95 -42.0] #[-84.95 -66.0] #[-78.5 -66.0] #[-78.5 -40.0] #[-60.0 -10.0] #[-52.0 -10.0]] -22.0 22.0]
@@ -91,7 +105,6 @@
   [holes [fold-u [map [fn [v] [hz -56.0 v 1.65 -20.0 5.0]] #[-17.0 17.0]]]]]]
 [let taps [fn [pts x0 x1] [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 1.65 x0 x1 24]] pts]]]]
 [let shoulder-front [pipe [at-shoulder shoulder-front-own] [holes [taps sheet-front-spots 58.0 75.0]]]]
-[let tie-back-spots [map [fn [v] #[[y-of v -62.0] [z-of v -62.0]]] #[-16.0 16.0]]]
 [let shoulder-back [pipe [at-shoulder shoulder-back-own] [holes [taps sheet-back-spots -90.0 -72.0]]
   [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.25 -90.0 -72.0 24]] tie-back-spots]]]]]
 [let shoulder-plate-own [pipe [ext-z plate-outline 0.0 6.0]
@@ -101,7 +114,7 @@
   [holes [fold-u #[[bx -60.0 -10.0 -5.0 -54.0 10.0 20.0] [bx -62.0 -8.0 -5.0 -52.0 8.0 20.0] [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.0 -5.0 20.0]] #[#[-60.0 -8.0] #[-60.0 8.0] #[-54.0 -8.0] #[-54.0 8.0]]]]]]]   ; the arm's wires, toward the back. Round its edges 1 on both faces
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 -5.0 20.0]] sh-spots]]]
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 3.65 [cone 2.0 5.0 3.0]]] sh-spots]]]]]
-[let shoulder-plate-left [at-shoulder shoulder-plate-own]]
+[let shoulder-plate-left [at-shoulder shoulder-plate-own]] [let shoulder-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 shoulder-plate-left]]
 
 ; ---- front and back sheet, inside the approved outside
 [let lr [fn [half] [concat half [reverse [map [fn [p] #[[- 0.0 [nth p 0]] [nth p 1]]] half]]]]]
@@ -124,7 +137,7 @@
   [holes [fold-u [map [fn [x] [ky x 1399.0 1.65 60.0 80.0 24]] rail-res]]]
   [holes [fold-u [map [fn [x] [ky x 1399.0 2.25 60.0 80.0 24]] rail-pack]]]]]
 [let resistor-block-at [fn [x] [pipe [bx [- x 4.95] 65.0 1247.5 [+ x 4.95] 79.45 [- Z_D 0.05]]
-  [holes [hz x 72.0 1.65 1240.0 1270.0]] [holes [ky x 1252.0 1.65 74.0 85.0 24]]]]]
+  [holes [hz x Y_T 1.65 1240.0 1270.0]] [holes [ky x 1252.0 1.65 74.0 85.0 24]]]]]
 [let resistor-block-front [resistor-block-at 37.0]] [let resistor-block-back [resistor-block-at -57.0]]
 [let resistor-plate-left [pipe [bx -62.0 79.5 1247.5 42.0 81.5 1404.0]
   [holes [bx -52.0 70.0 1262.0 32.0 90.0 1308.0]] [holes [bx -52.0 70.0 1328.0 32.0 90.0 1384.0]]     ; windows, a rim of 10 stays round each resistor
@@ -136,9 +149,10 @@
   [holes [taps tie-front-spots 58.0 75.0]] [holes [hz 28.0 68.5 1.65 1505.0 1530.0]]]]
 [let tie-back [pipe [ext-y #[#[-78.45 1424.0] #[-78.45 1474.0] #[-39.0 1520.95] #[-24.0 1520.95] #[-24.0 1512.0] #[-35.0 1512.0] #[-72.0 1468.0] #[-72.0 1424.0]] 64.0 78.0]
   [holes [taps tie-back-spots -90.0 -68.0]] [holes [hz -30.0 71.0 1.65 1505.0 1530.0]]]]
+[let tie-back-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 tie-back]]
 [let plate-spots #[#[28.0 68.5] #[28.0 -68.5] #[-30.0 71.0] #[-30.0 -71.0]]]
 [let riser-spots [map [fn [k] [let a [* D2R [+ 30.0 [* 60.0 k]]] #[[* 27.0 [cos a]] [* 27.0 [sin a]]]]] [range 0 6]]]
-[let nerv-plate [pipe [ext-z #[#[-54.0 -46.0] #[-54.0 46.0] #[-42.0 70.0] #[-36.0 77.0] #[-22.0 77.0] #[20.0 73.0] #[36.0 71.0] #[43.0 56.0] #[43.0 9.0] #[37.0 9.0] #[37.0 -9.0] #[43.0 -9.0] #[43.0 -56.0] #[36.0 -71.0] #[20.0 -73.0] #[-22.0 -77.0] #[-36.0 -77.0] #[-42.0 -70.0]] 1521.0 1525.0]   ; notch in front: the head's cable
+[let nerv-plate [pipe [ext-z #[#[-54.0 -46.0] #[-54.0 46.0] #[-42.0 70.0] #[-36.0 77.4] #[-22.0 77.4] #[31.0 75.9] #[36.5 72.5] #[43.0 56.0] #[43.0 9.0] #[37.0 9.0] #[37.0 -9.0] #[43.0 -9.0] #[43.0 -56.0] #[36.5 -72.5] #[31.0 -75.9] #[-22.0 -77.4] #[-36.0 -77.4] #[-42.0 -70.0]] 1521.0 1525.0]   ; notch in front: the head's cable
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 1515.0 1530.0]] [concat plate-spots riser-spots]]]]
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 1522.65 [cone 2.0 5.0 3.0]]] plate-spots]]]
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 1520.35 [cone 5.0 2.0 3.0]]] riser-spots]]]]]   ; from below, flush over the board
