@@ -49,7 +49,7 @@ Pieces per robot. Materials, sizes and screws with their lengths stand at the to
 |---|---|---:|---|
 | Ball bearing 61816-2RS, 80 x 100 x 10, at least 13.3 kN static | hips 6, waist turn 1 | 7 | [£118 without tax](https://uk.rs-online.com/web/p/ball-bearings/2076988), search result. Its static load isn't checked |
 | Plain ball bearing GE 6, 6 x 14 x 6, maintenance-free | ankle rods, above | 4 | open |
-| Plain ball bearing GE 6 FW, 6 x 16 x 9, must tilt 21 degrees | ankle rods, below | 4 | open |
+| Plain ball bearing GE 6 FW, 6 x 16 x 9. **Check the data sheet before ordering:** ball 13, tilt 21, and 22 when a rod is fully twisted | ankle rods, below | 4 | open |
 | Flanged sleeve 14/16, 17 long | ankle cross | 4 | open |
 | Flanged sleeve 12/14, 15 and 12 long | ankle blocks | 2 + 2 | open |
 | Sleeve 10 x 12 x 10 | waist cross | 4 | open |
