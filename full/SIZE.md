@@ -145,7 +145,7 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
 - **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side. At 30 toes up with 10 sideways the rods don't reach.
 - Over the whole bend of 0 to 110 the metal keeps at least 2 mm to the other half's cover. Between the side plates and the knee tube are 0.5 mm.
-- Kept free in the thigh tube: a round place of 82 x 40, z 600 to 640, for a fan.
+- **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. An ordinary fan of this size [gives up to 41 m³/h or 62 Pa at 2.8 W and 12 V](https://uk.rs-online.com/web/p/axial-fans/6246599), about 11 m³/h at 30 Pa are needed. **Open:** the fan's type and its 12 V. Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
 
 **The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
 

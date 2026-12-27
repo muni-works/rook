@@ -8,6 +8,8 @@
 ;        fork-block   2x  milled 7075, plugs into the thigh tube's lower end, side plates left and right
 ;        fork-plate   4x  7075 sheet, 1/8 inch, laser cut
 ;        knee-disc    4x  6061, turned, between a motor's output and the side plate
+;        fan-holder   2x  TPU, printed. Pressed into the thigh tube, no hole in the tube. Holds a 60 x 60 x 25 fan with four fan screws, cables pass in the slots left and right
+;        fan-foam     2x  soft foam 20 thick, cut flat, slit once. Glued round the thigh tube, closes the gap to the cover so the air can't run in a circle
 [let D2R 0.017453292519943295]
 [let Y_H 130.0] [let Z_S 780.2] [let Z_K 446.7] [let X_F 20.1]
 [let X_T 8.0] [let X_H 5.3] [let X_CUT 12.0]               ; middle of thigh tube, of the head's round outside
@@ -69,4 +71,18 @@
 [let fork-block [pipe [knee-at fork-block0] [difference [plug-holes 4.2 539.7]]]]
 [let fork-plate-out [knee-at fork-plate0]] [let fork-plate-in [knee-at [mirror 0.0 0.0 0.0 0.0 1.0 0.0 fork-plate0]]]
 [let knee-disc-out [knee-at knee-disc0]] [let knee-disc-in [knee-at [mirror 0.0 0.0 0.0 0.0 1.0 0.0 knee-disc0]]]
+; ---- fan in the thigh tube, blows down to the knee. The fan stands on the holder's floor, 607 to 632
+[let Z_FAN 607.0]
+[let fan-room [fold-u #[[bx -30.2 -25.2 Z_FAN 30.2 25.2 650.0] [bx -25.2 -30.2 Z_FAN 25.2 30.2 650.0]
+  [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] Z_FAN [cylinder-n 5.0 43.0 48]]] #[#[-25.2 -25.2] #[25.2 -25.2] #[-25.2 25.2] #[25.2 25.2]]]]]]]
+[let fan-holder [at-thigh [pipe [cz [+ R_TI 0.1] 602.0 632.0]
+  [difference fan-room]
+  [difference [cz 28.5 590.0 610.0]]
+  [difference [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 590.0 [cylinder-n 2.0 20.0 24]]] #[#[-25.0 -25.0] #[25.0 -25.0] #[-25.0 25.0] #[25.0 25.0]]]]]
+  [difference [union [bx -17.0 32.2 590.0 17.0 50.0 650.0] [bx -17.0 -50.0 590.0 17.0 -32.2 650.0]]]]]]
+; the cover's inside round the tube at 620, 1 mm bigger all round: distance from the tube's middle every 15 degrees, front first
+[let FOAM #[48.0 48.9 50.8 52.6 53.7 53.9 54.0 55.4 57.5 58.8 58.5 57.3 56.4 57.3 58.5 58.8 57.5 55.4 54.0 53.9 53.7 52.6 50.8 48.9]]
+[let fan-foam [at-thigh [pipe [extrude 0.0 0.0 20.0 [sketch 0.0 0.0 610.0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten [map [fn [k] [let a [* D2R [* 15.0 k]]] #[[* [nth FOAM k] [cos a]] [* [nth FOAM k] [sin a]]]] [range 0 24]]]]]]]
+  [difference [cz [- R_T 0.25] 600.0 640.0]]
+  [difference [bx -70.0 -0.5 600.0 -40.0 0.5 640.0]]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4]
