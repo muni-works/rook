@@ -73,7 +73,7 @@
   [difference [holes front-spots 2.5 -50.0 -26.5]]]]
 ; ---- rear block. Its top stops at 26 toes down
 [let PIN-X -33.0] [let PIN-Z 2.0]
-[let rod-pin-hole [translate PIN-X 19.0 PIN-Z [rotate -98.0 0.0 0.0 [translate 0.0 0.0 -20.0 [union [cylinder-n 3.4 30.0 48] [translate 0.0 0.0 9.9 [cylinder-n 7.2 12.0 64]]]]]]]
+[let rod-pin-hole [translate PIN-X 19.0 PIN-Z [rotate -98.0 0.0 0.0 [translate 0.0 0.0 -20.0 [union [cylinder-n 3.4 30.0 48] [translate 0.0 0.0 9.9 [cylinder-n 8.6 20.0 64]]]]]]]
 [let rear-block0 [pipe [fold-u #[
     [bx -66.0 -30.0 Z_PLATE -16.0 30.0 -30.0]
     [ext-y #[#[-60.0 -32.0] #[-17.0 -32.0] #[-17.0 0.5] #[-41.0 0.5] #[-41.0 -8.0]] -10.0 10.0]

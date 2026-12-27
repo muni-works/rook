@@ -247,11 +247,12 @@ Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for maki
 | Lower rod, 169 long | the same, 6 | 57 g | 30 / 9 |
 | Crank, 2 | 7075, milled | 16 g | 70 / 18 |
 | Crank pin, 2, and rod pin, 2 | 42CrMo4, turned | 11 g | 25 / 5 |
-| Plain ball bearing GE 6, 4 | bought | 4 g | |
+| Plain ball bearing, 2 GE 6 above, 2 GE 6 FW below | bought | 4, 8 g | |
 
 - **Flat strips instead of round rods with screwed ends.** No thread, no locknut, nothing that can come loose. The upper joints tilt by only 0.4 degrees over the whole range, so the crank's flat face beside the eye keeps the rod from twisting, 3 degrees at most.
 - **Least air over the ankle's whole range,** rods twisted by up to 5 degrees: 0.73 upper rod to shin sheet, 0.93 lower one, 2.4 to the approved outside, 3.4 to the sheets' screw heads.
 - **Strength by hand** at the motor's full 36 N.m, 1.9 kN, bent shape and buckling included: 2.0 upper, 2.4 lower. The round one had 1.6.
+- **The lower joints need a wide bearing.** They tilt up to 20.7 degrees at 20 sideways, an ordinary GE 6 jams at 13. [GE 6 FW](https://medias.schaeffler.es/en/p/347144), 6 x 16 x 9, is listed with 21 and 14.6 kN. For that the upper rod's lower eye is milled 1 degree out of plane, before it needed 21.4. It's close: a rod twisted by its full 3 degrees would need up to 22. Metal meets metal only at about 24, by hand.
 - **The length can't be adjusted.** The ankle's zero is set in software.
 - The foot's rear block now has M8 threads for the rod pins, before M5 which was too weak for a pin standing out 9 mm.
 
@@ -287,7 +288,7 @@ Straight lines in between. The software has to limit both together. At 30 up the
 - **Both walks fit into that.** The simulated ankle could go 45 up, and the crouched walks used up to 45 even without shoves. With the ankle stopped at 25 up and 10 sideways both walks stay up as often as before: 34 and 41 of 48 hard shoves, before 34 and 37. They lean on the stop often, so the walking program has to keep the ankle off it.
 
 - **Least air over that range:** 0.16 between rear block and shin box at 25 down, 0.31 between front block and shin box at 30 up, 0.35 between front block and shin sheets at 20 sideways. Rods to the sheets 0.9, with the bend kept to the outside. Metal to the foot's outside at least 3.9.
-- **Rods' lower joints** swivel up to 20.5 degrees with their pins tipped 8 down. The mini's cones allow 24.
+- **Rods' lower joints** tilt up to 20.7 degrees with their pins tipped 8 down, see [ankle rods](#ankle-rods-and-cranks).
 - **Coil's place:** 112 across, 9 high, for a coil of 8, open to the sole. The sole there is a skin 3 thick, 3 above the floor. The two wires go up through a hole of 9 in the plate, over the front block and up the shin's front, with a loop at the ankle.
 - **Sole:** ribs across under heel and toes. Six M4 from below, comes off for a new one.
 
