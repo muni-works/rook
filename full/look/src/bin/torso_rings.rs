@@ -8,7 +8,7 @@ fn sm(a: f64, b: f64, k: f64) -> f64 { let h = (k - (a - b).abs()).max(0.0) / k;
 fn f(w: &str, p: [f64; 3], i: f64) -> f64 { let p = if w == "pelvis" { [p[0], p[2], p[1]] } else { p }; let e = |v: f64| if i > 0.0 { -30.0 } else { v }; let q = [p[0], p[1].abs(), p[2]]; match w {
     "chest" => sm(sm(shape::torso_at(q), e(sm(1115.0 - p[2], p[2] - 1565.0, 1.0)), 3.0), q[1] - 162.0, 0.5),
     "collar" => shape::torso_at(q), "waist" => sm(shape::waist_at(q), e(sm(1008.0 - p[2], p[2] - 1064.0, 1.0)), 3.0),
-    "pelvis" => sm(shape::hips_at(q), e(p[2] - 1005.0), 3.0).max(822.0 - p[2]).max(p[2] - 1012.0),
+    "pelvis" => shape::hips_at(q).max(822.0 - p[2]).max(p[2] - 1012.0),
     "hip" => sm(shape::hips_at(p), e(p[2] - 1005.0), 3.0).max(57.0 - p[1]), _ => panic!("piece?") } }
 fn dist(w: &str, p: [f64; 3], i: f64) -> f64 { let v = f(w, p, i); if v.abs() > 9.0 { return v; } let e = 0.05; let mut g = 0.0; for k in 0..3 { let (mut a, mut b) = (p, p); a[k] += e; b[k] -= e; g += ((f(w, a, i) - f(w, b, i)) / (2.0 * e)).powi(2); } v / g.sqrt().max(0.3) }
 fn main() {

@@ -294,7 +294,7 @@ Every motor and the battery keep at least 5 mm to the outside, the lower ankle m
 - **The battery is a new block,** 140 x 124 x 227 mm, 3 layers of 32 cells, between the shoulder motors. The old block ran into them, that was a mistake in the first layout.
 - Hand and forearm clear the hips by 26 mm when the arm swings.
 - **Waist lean** works like the mini's ankle: a cross joint in the waist, its middle at z 1090, two RS04 low in the chest, two rods. It needs no extra height, but takes the lowest 12 cm of the chest. It weighs about 3.7 kg, the two motors included (metal guessed).
-- The waist cover has to give way when the chest leans. Not drawn.
+- The waist cover is a stretch fabric sleeve that gives way when the chest leans, see [covers](#covers-of-chest-waist-pelvis-and-hips).
 
 ### Chest and waist, everything at once
 Boxes and cylinders in the approved outside, standing. Not real parts: screws, rod ends and cables' plugs are not in it, except the legs' plugs on nerv pro. Air in mm.
@@ -468,6 +468,30 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 | Turning, Hz | 130 | 128 | 129 |
 
 Goal 15 Hz. With 2 kg moving at the head's middle, more than the 1.5 kg assumed for the head. The neck's own softness isn't in it, only the chest up to the lock. The push moves the head's middle 1.8 mm forward or 0.8 sideways.
+
+## Covers of chest, waist, pelvis and hips
+![Closed from front and behind, and the pieces apart](look/torso-covers.jpg)
+
+Printed, PETG or ASA in the robot's color, 1.8 mm wall. Files in [`body/cover/`](body/cover/), the outside comes straight from the approved shape. **Not measured yet, nothing may be printed.** Snap forces, the fabric and its folds are guesses until a real part exists. The picture is from before the pelvis' top edge was cut straight.
+
+| Piece | cm³ | Held by | Least air to metal, mm |
+|---|---:|---|---:|
+| Chest front, rear | 263, 279 | four snap tongues per side, two M3x12 under the neck's edge | 1.6 |
+| Cap of the charging plug | 1 | snaps in, fingernail notch | 0.2 to the shell |
+| Waist: ring below, collar above in two halves | 26, 15, 18 | cable tie on the waist cage, collar round the chest's yoke with two M3x10 | 0.2 ring, 0.3 collar |
+| Pelvis front, rear | 63, 63 | ribs on the tube, two hooks each, two M3x10 from below | 0.3 at ribs and hooks |
+| Hip, each side: cap, inner piece, carrier | 123, 26, 32 | carrier with four M4x16 on the turn motor's rear, the rest snaps on | 1.0, ledges 0.4 |
+
+Together about 1.4 kg in PETG.
+
+- **Order:** pelvis with the legs off, then waist ring, sleeve and collar, hips, chest last. The seams at waist and hips stay open, the thigh fans draw their air there.
+- **Waist sleeve:** stretch fabric in the robot's color, needs to stretch by at least 100 % along its length. A cord in each hem, below in the ring, above in the collar. 95 to 103 mm long standing, 65 to 145 with full lean and turn. At the very end of lean and turn together it touches the lean rods lightly.
+- **Charging plug:** XT60E-F between the shoulders at z 1537, behind a flush 26 x 16 cap, on a bent 2 mm holder on nerv pro's plate. Lower down, nerv pro's battery plug is in the way. Measure a real plug before the holder is made, its hole distance of 25 comes from one shop.
+- **Neck lock:** a 3.4 mm pinhole on the back, 3 below the neck's seam, pressed with a 2.5 mm hex key. For that lock, turn motor and stop screw sit turned round by 180 degrees, and the cable coil's moving end is tied on the other side of the neck.
+- **Hip:** the turn motor's cable has to leave forward or backward.
+- **Open:** the lean motors' plugs have only about 14 mm to the chest's cover, the cable's bend there isn't checked.
+
+**Fan in each thigh:** Orion OD6025-48HBIP68, 60 x 60 x 25, 28 to 60 V, 5.3 W, 42 m³/h free, IP68. Two of them, $26 each ([RS](https://us.rs-online.com/product/orion-fans/od6025-48hbip68/71732509/), 2026-12-27). It runs straight from nerv pro's switched 48 V output, so there's no 12 V supply.
 
 ## Weight, kg
 | | | Range | From |
