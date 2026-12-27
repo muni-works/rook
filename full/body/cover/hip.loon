@@ -8,7 +8,7 @@
 ; GOES ON carrier, cap from outside, inner piece from between the legs. Off again: pull the inner piece, then the cap, by hand
 ; FREE    the turn motor's cable leaves its rear ring forward or backward (y 130), not outward
 ; PRINT   PETG or ASA. Cap and inner piece in the robot's color
-[use full.body.cover.skin.hip_out [HIP-OUT]] [use full.body.cover.skin.hip_in [HIP-IN]] [use full.body.cover.skin.hip_t13 [HIP-T13]] [use full.body.cover.skin.hip_t16 [HIP-T16]] [use full.body.cover.skin.hip_t20 [HIP-T20]] [use full.body.cover.skin.hip_t34 [HIP-T34]] [use full.body.cover.skin.ball [BALL]] [use full.body.cover.skin.groin [GROIN-O GROIN-I]]
+[use full.body.cover.skin.hip_out [HIP-OUT]] [use full.body.cover.skin.hip_in [HIP-IN]] [use full.body.cover.skin.hip_t13 [HIP-T13]] [use full.body.cover.skin.hip_t16 [HIP-T16]] [use full.body.cover.skin.hip_t20 [HIP-T20]] [use full.body.cover.skin.hip_t34 [HIP-T34]] [use full.body.cover.skin.ball [BALL]] [use full.body.cover.skin.blunt [BLUNT]] [use full.body.cover.skin.groin [GROIN-O GROIN-I]]
 [use full.body.cover.lib [body-z open-z bx all round-y]] [use full.arm.lib [cyx cyy cyz slab bar]]
 [let out [body-z HIP-OUT]] [let in [body-z HIP-IN]] [let t13 [body-z HIP-T13]] [let t16 [body-z HIP-T16]] [let t20 [body-z HIP-T20]] [let t34 [body-z HIP-T34]]
 ; ---- the seam to the pelvis, 2.2 further out than the pelvis' edge ----
@@ -16,13 +16,15 @@
 [let pelvis [translate 0.0 2.2 0.0 [difference hollow [round-y GROIN-O]]]]
 ; ---- the lower edge over the thigh: a body turned round the upright axis through the hip ----
 [let below [translate 0.0 130.0 0.0 [union [cyz 94.0 700.0 788.8] [loft [map [fn [k] [let i [* 2 [- 60 k]]] [let p #[[nth BALL i] [nth BALL [+ i 1]]]] [sketch 0.0 0.0 [nth p 1] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten [map [fn [j] [let a [* 0.0654498469 j]] #[[* [+ [nth p 0] 0.01] [cos a]] [* [+ [nth p 0] 0.01] [sin a]]]] [range 0 96]]]]]]] [range 9 61]]]]]]
-[let trim [fn [s] [difference below [difference pelvis s]]]]
+; the edge ends 0.8 thick instead of running out to a knife edge
+[let blunt [body-z BLUNT]]
+[let trim [fn [s] [intersection [bx -200.0 200.0 -20.0 260.0 700.0 1004.5] [difference blunt [difference below [difference pelvis s]]]]]]
 [let wall [difference in out]]
 ; ---- the line: seen from the front, y and z. Everything inside belongs to the inner piece ----
 [let bow [fn [g] [bar [flatten #[#[#[40.0 700.0] #[[+ 126.0 g] 700.0]] [map [fn [k] [let a [* 0.0785398163 k]] #[[+ 60.0 [* [+ 66.0 g] [pow [cos a] 0.87]]] [+ 856.0 [* [+ 40.0 g] [pow [sin a] 0.87]]]]] [range 0 20]] #[#[60.0 [+ 896.0 g]] #[40.0 [+ 896.0 g]]]]] -90.0 90.0]]]
 [let sides0 [fn [s] [union s [mirror 0.0 0.0 0.0 1.0 0.0 0.0 s]]]]
 ; ---- tongues: front and rear, z 862 to 872, before the turn motor ----
-[let tongue [union [intersection [bx -90.0 90.0 119.0 133.0 862.0 872.0] [difference t34 t20]] [union [intersection [bx -90.0 90.0 119.0 123.4 862.0 872.0] [difference t34 t16]] [intersection [bx -90.0 90.0 129.4 130.6 862.0 872.0] [difference t34 t16]]]]]
+[let tongue [union [intersection [bx -90.0 90.0 119.0 133.0 862.0 872.0] [difference t34 t20]] [union [intersection [bx -90.0 90.0 119.0 121.6 862.0 872.0] [difference t34 t16]] [intersection [bx -90.0 90.0 129.4 130.6 862.0 872.0] [difference t34 t16]]]]]
 [let groove [intersection [bx -90.0 90.0 128.9 131.1 861.5 872.5] t13]]
 ; under the hip arm's disk, z 849. They stand on the inner side where the pelvis' edge has ended
 [let ledge [intersection t16 [sides0 [union [bx 14.0 22.0 55.0 67.4 830.0 848.6] [bx 14.0 22.0 55.0 71.5 845.4 848.6]]]]]

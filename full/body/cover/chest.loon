@@ -39,7 +39,7 @@
 [pub let front [difference [at-n [cyz 1.7 1550.0 1564.0]] [all #[[intersection [bx 0.1 120.0 -170.0 170.0 1100.0 1580.0] wall] tongues ear pads-f]]]]
 [pub let rear [difference [all #[key plug-cut grooves [at-n [cyz 1.25 1543.5 1560.0]]]] [all #[[intersection [bx -130.0 -0.1 -170.0 170.0 1100.0 1580.0] wall] post pads-b frame [intersection [bx -130.0 -0.1 -80.0 80.0 1540.0 1565.0] guide]]]]]
 ; ---- cap, flush. A skirt goes through the frame, two ridges hold it, a notch below for a fingernail ----
-[pub let cap [difference [at-plug [translate -8.6 0.0 0.0 [cyz 3.0 -1.2 4.0]]]
+[pub let cap [difference [at-plug [translate -8.6 0.0 0.0 [cyz 3.0 -0.9 4.0]]]
   [all #[[intersection [hole 7.6 12.6 3.6 -8.0 8.0] [difference in out]]
     [difference [hole 5.4 10.4 1.6 -9.0 4.0] [intersection [hole 6.6 11.6 2.6 -4.8 4.0] t16]]
     [difference [hole 5.4 10.4 1.6 -9.0 4.0] [hole 7.3 3.5 0.3 -4.6 -3.8]]]]]]
