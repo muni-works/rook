@@ -19,12 +19,13 @@
 [let ky [fn [z r y0 y1] [translate 0.0 y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 96]]]]]
 
 ; ---- rod, own frame: upper ball at 0, lower one at z -L, y to the outside. t thick, w wide, c off the edges, off: how far the bend stands out, at zb
+; the strip sits in the middle of the eyes, so a rod turned round fits the other leg
 [let strip [fn [t w c z0 z1] [let h [/ t 2.0]] [let k [/ w 2.0]]
-  [translate -0.5 0.0 z1 [extrude 0.0 0.0 [- z0 z1] [sketch 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0
+  [translate 0.0 0.0 z1 [extrude 0.0 0.0 [- z0 z1] [sketch 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0
     #[[polygon #[[- 0.0 k] [- c h] [- c k] [- 0.0 h] [- k c] [- 0.0 h] k [- c h] k [- h c] [- k c] h [- c k] h [- 0.0 k] [- h c]]]]]]]]]
 ; one arm of the rod, its eye at 0, going down for l
 ; ro: the eye's outside, rb: its bore, tip: how far the eye's faces are milled out of the strip's plane, degrees
-[let arm [fn [t w c l ro rb tip] [difference [rotate tip 0.0 0.0 [ky 0.0 rb -9.0 9.0]] [union [rotate tip 0.0 0.0 [union [ky 0.0 ro -2.5 2.5] [bx [- -0.5 [/ w 2.0]] -2.5 -13.0 [- [/ w 2.0] 0.5] 2.5 0.0]]] [strip t w c [- 0.0 l] -12.0]]]]]
+[let arm [fn [t w c l ro rb tip] [difference [rotate tip 0.0 0.0 [ky 0.0 rb -9.0 9.0]] [union [rotate tip 0.0 0.0 [union [ky 0.0 ro -2.5 2.5] [bx [- 0.0 [/ w 2.0]] -2.5 -13.0 [/ w 2.0] 2.5 0.0]]] [strip t w c [- 0.0 l] -12.0]]]]]
 [let rod [fn [t w c L zb off tip] [let a1 [/ [atan2 off zb] D2R]] [let l2 [- L zb]] [let a2 [/ [atan2 off l2] D2R]]
   [union [rotate a1 0.0 0.0 [arm t w c [+ 0.2 [sqrt [+ [* zb zb] [* off off]]]] 9.5 7.0 0.0]]
          [translate 0.0 0.0 [- 0.0 L] [rotate [- 0.0 a2] 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 0.0 1.0 [arm t w c [+ 0.2 [sqrt [+ [* l2 l2] [* off off]]]] 10.5 8.0 tip]]]]]]]
