@@ -162,3 +162,6 @@ pub fn fore_at(x: f64, u: f64, d: f64) -> f64 { fore0(&raw(x, u, d)) }
 /// along and across the first shoulder axis, 0 = middle of the shoulder
 pub fn shoulder_axis(p: V) -> (f64, f64) { let q = q(p); (q.s, q.sa) }
 pub fn torso_at(p: V) -> f64 { torso0(&q(p)) }
+pub fn hips_at(p: V) -> f64 { hips0(&q(p)) }
+pub fn waist_at(p: V) -> f64 { waist0(&q(p)) }
+pub fn groin_at(p: V) -> f64 { groin(&q(p)) }

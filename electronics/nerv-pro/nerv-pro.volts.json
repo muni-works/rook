@@ -323,6 +323,46 @@
     "worst": "8.0SMDJ54CA at its full pulse current (92 A), highest tolerance, 87 V (Littelfuse); ngspice 2026-12-23, warm clamps"
    }
   },
+  "FAN_48": {
+   "high": 57,
+   "fault": 91,
+   "why": "the motor bus behind R110. C80 keeps short spikes under 60 V, that is not counted here",
+   "short": {
+    "seconds": 0.0001,
+    "lasting": 57,
+    "worst": "8.0SMDJ54CA at its full pulse current (92 A), highest tolerance, 87 V (Littelfuse); ngspice 2026-12-23, warm clamps"
+   }
+  },
+  "FAN_F": {
+   "high": 57,
+   "fault": 91,
+   "why": "the motor bus behind F6",
+   "short": {
+    "seconds": 0.0001,
+    "lasting": 57,
+    "worst": "8.0SMDJ54CA at its full pulse current (92 A), highest tolerance, 87 V (Littelfuse); ngspice 2026-12-23, warm clamps"
+   }
+  },
+  "FAN_G": {
+   "high": 3.4,
+   "fault": 57,
+   "why": "behind 10k; Q46 dead: the fans' 48 V"
+  },
+  "FAN_N": {
+   "high": 57,
+   "fault": 91,
+   "why": "the motor bus behind R110. C80 keeps short spikes under 60 V, that is not counted here",
+   "short": {
+    "seconds": 0.0001,
+    "lasting": 57,
+    "worst": "8.0SMDJ54CA at its full pulse current (92 A), highest tolerance, 87 V (Littelfuse); ngspice 2026-12-23, warm clamps"
+   }
+  },
+  "FAN_ON": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic; behind 10k: a dead Q46 pushes 6 mA at most into U43, less than +3V3 uses"
+  },
   "FL_CS": {
    "high": 3.4,
    "fault": 5.1,

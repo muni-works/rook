@@ -55,7 +55,7 @@
     "why": "same as U31"
   },
   "U43": {
-    "ends": "without a net: 3 (CLKO/SOF), 8 (~{INT1}/GPIO1), 9 (~{INT0}/GPIO0/XSTBY)",
+    "ends": "without a net: 3 (CLKO/SOF), 8 (~{INT1}/GPIO1)",
     "by": "nerv",
     "why": "same as U18"
   },
@@ -78,5 +78,10 @@
     "ends": "without a net: 8 (PC14), 9 (PC15), 52 (PB13), 56 (PD9), 58 (PD11), 61 (PD14), 63 (PC6), 64 (PC7), 67 (PA8), 68 (PA9), 78 (PC10), 79 (PC11), 84 (PD3), 89 (PB3(JTDO), 90 (PB4(NJTRST)), 93 (PB7), 97 (PE0), 98 (PE1)",
     "by": "nerv pro",
     "why": "spare pins"
+  },
+  "J8": {
+    "ends": "without a net: MP",
+    "by": "nerv pro",
+    "why": "the two metal feet of the plug, soldered for strength only, on nothing"
   }
 }

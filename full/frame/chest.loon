@@ -13,6 +13,7 @@
 ;        tie-front       2x  7075 plate, cut as an outline, drilled. From nerv pro's plate down to the front sheet, the same left and right
 ;        tie-back        2x  left and mirrored. The same to the back sheet, on shoulder-back, two long M4 go through both
 ;        neck-riser      1x  6061, turned. On nerv pro's plate, carries the head's lock (arm-chest-lathe, 6x M4 on a 24 circle)
+;        plug-holder     1x  5052-H32 sheet 2, laser cut, one bend, inside radius 2. On nerv pro's plate, two M3x5 from above. Carries the charging plug, XT60E-F, two M3 from behind the cap
 ;        resistor-plate  2x  6061 sheet 2, laser cut. Outside the brake resistors, on the rail and on two blocks under the floor
 ;        resistor-block  4x  6061 bar 10 x 9
 ;        shoulder-plate  2x  left and mirrored, 7075 plate 6, laser cut, countersunk. Carry the shoulder motors
@@ -23,7 +24,7 @@
 ;        pins 4 x 30: tight in the beam, 4 H7 right through, slide in both lean plates, 4 F7. Pressed in last, 0.2 below the plates' faces, with retaining compound in the beam. 18 mm of press fit hold them, a punch from the other side takes them out
 ;        beam and crossbars, beam and lean plates: ream the pins' holes in one clamping each, 0.02 to each other
 ; BETWEEN floor and battery: 1 mm insulation. Lean motors on their plates with heat paste, no pad: heat goes through plates and beam into the front and back sheet
-; Everything is flat, nothing is bent. The lean motors' plugs point back and down, 36 degrees below level
+; Everything is flat, only the plug holder is bent. The lean motors' plugs point back and down, 36 degrees below level
 [use shared.robstride [RS03_FRONT_PTS RS04_BACK_PTS]]
 [let D2R 0.017453292519943295]
 [let X_L -27.5] [let Z_L 1194.9]                        ; lean motors' axis
@@ -157,8 +158,16 @@
 [let riser-spots [map [fn [k] [let a [* D2R [+ 30.0 [* 60.0 k]]] #[[* 27.0 [cos a]] [* 27.0 [sin a]]]]] [range 0 6]]]
 [let nerv-plate [pipe [ext-z #[#[-54.0 -46.0] #[-54.0 46.0] #[-42.0 70.0] #[-36.0 77.4] #[-22.0 77.4] #[31.0 75.9] #[36.5 72.5] #[43.0 56.0] #[43.0 9.0] #[37.0 9.0] #[37.0 -9.0] #[43.0 -9.0] #[43.0 -56.0] #[36.5 -72.5] #[31.0 -75.9] #[-22.0 -77.4] #[-36.0 -77.4] #[-42.0 -70.0]] 1521.0 1525.0]   ; notch in front: the head's cable
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 1515.0 1530.0]] [concat plate-spots riser-spots]]]]
+  [holes [union [hz -48.5 13.0 1.25 1515.0 1530.0] [hz -48.5 -13.0 1.25 1515.0 1530.0]]]   ; M3 for the plug holder
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 1522.65 [cone 2.0 5.0 3.0]]] plate-spots]]]
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 1520.35 [cone 5.0 2.0 3.0]]] riser-spots]]]]]   ; from below, flush over the board
+; ---- charging plug, behind the chest cover's opening, above nerv pro's plate: under it the battery's plug and cable need the place. Local: x up along the skin, y left, z out, 0 on the skin (full/body/cover/chest.loon)
+; The plug's flange stands 7 to 10 under the skin, the holder's two arms behind it. The screws' distance, 25, is one shop's number: measure a real plug first. Drill the arms after bending
+[let at-plug [fn [s] [translate -70.1 0.0 1537.0 [rotate 0.0 -69.25 0.0 s]]]]
+[let plug-holder [pipe [extrude 0.0 34.0 0.0 [sketch 0.0 -17.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[line -43.000000 1525.000000 -58.160000 1525.000000] [arc -58.160000 1525.000000 -61.900541 1530.417164 -58.160000 1529.000000 false] [line -61.900541 1530.417164 -57.560029 1541.873307] [line -57.560029 1541.873307 -55.689758 1541.164724] [line -55.689758 1541.164724 -60.030270 1529.708582] [arc -60.030270 1529.708582 -58.160000 1527.000000 -58.160000 1529.000000 true] [line -58.160000 1527.000000 -43.000000 1527.000000] [line -43.000000 1527.000000 -43.000000 1525.000000]]]]
+  [holes [union [bx -70.0 -8.8 1520.0 -51.0 8.8 1528.0] [at-plug [bx -20.0 -8.8 -20.0 5.4 8.8 0.0]]]]
+  [holes [at-plug [union [hz 0.0 12.5 1.25 -20.0 0.0] [hz 0.0 -12.5 1.25 -20.0 0.0]]]]
+  [holes [union [hz -48.5 13.0 1.7 1520.0 1530.0] [hz -48.5 -13.0 1.7 1520.0 1530.0]]]]]
 [let neck-riser [pipe [translate 0.0 0.0 1525.05 [cylinder-n 31.0 31.45 128]]
   [holes [translate 0.0 0.0 1520.0 [cylinder-n 22.0 28.5 96]]]
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 1.65 1520.0 1536.0]] riser-spots]]]
