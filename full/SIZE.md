@@ -63,14 +63,26 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
 | Hip arm | 2 | 7075, milled | 390 g | 1.6, [all grids](#margins-on-every-grid) |
-| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
+| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 1.5, [all grids](#margins-on-every-grid) |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
 Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. The hip arm on four grids down to 0.8 mm, the others on 1.5 or finer: 2 mm, used before, made them look up to twice as good.
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
-**Open:** the screws between tube, rings and hub, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+**Screws** are listed at the top of each drawing in [`frame/`](frame/), with lengths and how deep they sit. The bearing's inner ring is glued onto its hub, that keeps the hub from sliding out.
+
+**A mistake found while listing them:** the drive sheets had their nine inner holes evenly spaced, the RS04 has them in threes. Corrected. A spacer below and a washer above the sheets were missing too.
+
+**Hips and knees have no end stops of their own.** The motors' software limits hold the range, as at the waist. The knee's metal meets at about 120 degrees, 10 past its range.
+
+**Wires past the forward/back joint, on paper:** out of the pelvis on top, through the seam between the covers. There the ring from 56 to 70 round the axis is free all the way round, measured on the exported parts. Then down to a tie on the hip arm's roof, a little in front of the axis. Over the whole swing the wire needs only 20 to 30 mm of slack, and the room above the arm is empty for it.
+
+**Turn joint, on paper:** down the outer rear of the turn motor, 64 to 68 from its axis, then to the middle of the sideways motor's back. For 45 degrees each way, an assumption, the wire needs about 25 mm of slack. Behind the sideways motor there's plenty of room.
+
+**Sideways joint, on paper:** the tie on the motor's back sits right on the joint's axis. So the wires only bend there and need no slack. From there straight down into the thigh tube and through the slots beside the fan.
+
+**Open:** the tube's real inside (the motor has 0.3 mm of air).
 
 ### Heat out of the hip motors
 **Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
@@ -113,6 +125,15 @@ Goal: 30 minutes of slow walking, 45 on the pad with nearly straight knees, agai
 
 **Cam picked 3 on 2026-12-27.**
 
+**Where the gel goes,** soft, between metal and cover. It sticks to the metal, the cover comes off without the motors:
+
+| Place | Size, mm | Gap |
+|---|---|---|
+| Pelvis tube, front and rear, between the cover's ribs | 56 x 33 each | 3.4 to 5.3 front, 4.5 to 6.6 rear |
+| Knee tube, over the top from front to rear | 90 wide, 160 along the curve | 2.0 to 2.8 |
+
+The sides stay free for the air. None on the thigh tube: the fan's air cools it.
+
 **The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
 
 **Bearings with those loads:** about 2.1 forward/back, 1.8 turn, 2.2 sideways. The turn joint tips by up to 225 N.m, more than the 170 above. The hip arm's inner corners are its weakest place and get rounder next.
@@ -149,10 +170,10 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 | Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.2 |
 | Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.3 |
 | Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.8 |
-| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 2.1 |
+| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 1.9 |
 | Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
-| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.1 |
+| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.0 |
 | Shin block, knee tube to shin sheets | 2 | 7075, milled | 380 g | 2.1 |
 | Shin sheets, knee to ankle | 2 of each | 7075 sheet, 4 mm, laser cut | 210 g | 1.5 |
 | Box between the sheets, low | 2 | 7075, milled, 96 long | 210 g | 1.5 |
@@ -160,15 +181,18 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
 
 ### Margins on every grid
+Thigh and knee parts with all their screw holes and the wires' notch. The knee's set screws themselves are by hand only.
+
 | Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
 | Hip arm | 2.10 | 2.24 | **1.59** | 1.94 |
-| Thigh head | 3.24 | 3.03 | 3.18 | **2.17** |
-| Thigh tube | 2.67 | **2.26** | 2.49 | 2.39 |
-| Fork block | 1.97 | 2.02 | 1.93 | **1.82** |
-| Side plates | 2.33 | **2.06** | 2.10 | 2.29 |
-| Knee tube | 2.18 | 1.93 | **1.71** | 1.77 |
-| Knee plates | 7.93 | **3.08** | 4.49 | 4.94 |
+| Hip bracket with its ring | 2.09 | 2.11 | 2.12 | **1.50** |
+| Thigh head | 3.25 | 3.04 | 3.17 | **2.17** |
+| Thigh tube | 2.68 | **2.25** | 2.48 | 2.39 |
+| Fork block | 1.94 | 2.01 | 1.93 | **1.78** |
+| Side plates | 2.36 | **1.94** | 1.95 | 2.17 |
+| Knee tube | 2.16 | 1.90 | **1.70** | 1.76 |
+| Knee plates | 7.77 | **3.00** | 4.44 | 4.89 |
 | Shin block | 3.19 | 3.01 | 2.33 | **2.11** |
 | Shin sheets and box: ankle to the lower motor | 1.85 | 1.91 | 1.86 | **1.76** |
 | beside the box's top | 1.84 | **1.54** | 1.59 | 1.60 |
@@ -181,16 +205,56 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **Countersinks are drawn as true 90 degree cones:** the knee tube's twelve M4 from the inside, 8.4 across at the inner face, the thigh tube's eight M5 from the outside.
 
 - **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
-- **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
+- **For that the ankle rods are bent outward** and pass outside the sheets, see [ankle rods](#ankle-rods-and-cranks).
 - **The side plates are 3.2 mm, not 4.** With 4 the thigh's cover would have 0.6 mm left at one spot.
 - **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
 - **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side, less when both come together: see [the foot](#foot-and-ankle-metal).
 - Over the whole bend of 0 to 110 the metal keeps at least 2 mm to the other half's cover. Between the side plates and the knee tube are 0.5 mm.
-- **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. An ordinary fan of this size [gives up to 41 m³/h or 62 Pa at 2.8 W and 12 V](https://uk.rs-online.com/web/p/axial-fans/6246599), about 11 m³/h at 30 Pa are needed. **Open:** the fan's type and its 12 V. Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
+- **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. About 11 m³/h at 30 Pa are needed. The fan is picked, see [covers](#covers-of-chest-waist-pelvis-and-hips). Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
 
 **The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
 
-**Open:** the head's screws into the tube, end stops, cables, the rods' ends.
+- **Knee motors in their tube:** ten headless M2.5 screws per end, through the tube into the knee plate's edge. They carry the turning force, about 200 N each. There's no room for heads: 2 mm to the tube's end, 0.5 to the side plate. Pushes sideways hardly load them, because the fork clamps both motors from outside.
+- **Side plates:** all heads sunk flush, the outside is only 3.5 mm away. So each uses 6 of the motor's 9 screws, the heads of all nine would touch. By friction they hold about 180 N.m, the motor gives 120.
+
+### Wires through the knee
+**On paper, nothing bent by hand yet.** Both knee motors sit in the shin, so their wires cross the knee too.
+
+- **A hairpin loop on each side,** in the empty ring between side plate and outer disc, r 35 to 63 from the axis. One end is held on the thigh in front of the side plate, the other moves with the shin. Bending by 110 degrees moves the loop's turn by about 70.
+- **Down into the shin** through a notch in the knee tube's end, 10 wide, low in front. There the wires go side by side, one deep: past the tube they have only 3 of room, |y| 50 to 53 from the leg's middle.
+- **Per side:** plus and minus for the motors, plus and minus for the charging coil, AWG 20 each, two deep in two rows. The CAN pair lies in a third row on one side. Per leg that is 1.0 mm² for each pole.
+- **Bends:** 13.0 and 11.5 radius, 10.0 in the third row. The ring is about 3.7 deep at its tightest, with the disc's thinner wall. The wires need 3.0.
+- **The wire must be a robot wire with strands of 0.05.** 1.5 thick at most, made for a moving bend of 6 times its thickness. Ordinary AWG 20 has strands up to 0.2, they would stretch by about 0.9 % at every step and likely break early.
+- **Warmth and voltage** are fine: about 6 degrees and 0.07 V while walking slowly, 0.6 V at 40 A.
+
+**Open:** how many steps the wire lasts, its data sheet, and that nobody notices when one of two parallel wires breaks.
+
+### Wires at waist and ankle
+**On paper, calculated, not drawn and not tried.**
+
+- **Down the chest:** in front of the lean motors there's a free shaft on each side, 20 to 25 deep and 45 wide, from under the battery to the waist.
+- **Waist:** tied on the front crossbar above and beside the turn motor below. Turn and lean together change the way by up to 57 mm. The wires take that up as an S, half of it in the shaft, half round the waist between z 1066 and 1125, in front of the rods. They pass inside the sleeve and must not get between a rod and its crank.
+- **Ankle:** only the two coil wires cross it, in front. They change by about 32 mm over the foot's whole range and take that up sideways. In front of the shin's metal there's 20 of depth and about 70 of width inside the sleeve.
+
+**Open:** try both loops with real wire. How the wires stay clear of the lean rods isn't checked in motion.
+
+### Ankle rods and cranks
+Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for making.**
+
+| Part, per leg | From | Weight | Price each for 2 / 100, my guess |
+|---|---|---:|---:|
+| Upper rod, 259 long | S700MC sheet, 7, laser cut, one bend | 110 g | 35 / 10 |
+| Lower rod, 169 long | the same, 6 | 57 g | 30 / 9 |
+| Crank, 2 | 7075, milled | 16 g | 70 / 18 |
+| Crank pin, 2, and rod pin, 2 | 42CrMo4, turned | 11 g | 25 / 5 |
+| Plain ball bearing, 2 GE 6 above, 2 GE 6 FW below | bought | 4, 8 g | |
+
+- **Flat strips instead of round rods with screwed ends.** No thread, no locknut, nothing that can come loose. The upper joints tilt by only 0.4 degrees over the whole range, so the crank's flat face beside the eye keeps the rod from twisting, 3 degrees at most.
+- **Least air over the ankle's whole range,** rods twisted by up to 5 degrees: 0.73 upper rod to shin sheet, 0.93 lower one, 2.4 to the approved outside, 3.4 to the sheets' screw heads.
+- **Strength by hand** at the motor's full 36 N.m, 1.9 kN, bent shape and buckling included: 2.0 upper, 2.4 lower. The round one had 1.6.
+- **The lower joints need a wide bearing.** They tilt up to 20.7 degrees at 20 sideways, an ordinary GE 6 jams at 13. [GE 6 FW](https://medias.schaeffler.es/en/p/347144), 6 x 16 x 9, is listed with 21 and 14.6 kN. For that the upper rod's lower eye is milled 1 degree out of plane, before it needed 21.4. It's close: a rod twisted by its full 3 degrees would need up to 22. Measured over the whole range, no metal meets then, 0.34 is the least air. **Before ordering, check ball size and tilt in the maker's data sheet,** the 21 comes from sellers.
+- **The length can't be adjusted.** The ankle's zero is set in software.
+- The foot's rear block now has M8 threads for the rod pins, before M5 which was too weak for a pin standing out 9 mm.
 
 ## Foot and ankle metal
 ![Foot without its cover, from above and from below. Orange: the coil's place](look/foot.jpg)
@@ -224,7 +288,7 @@ Straight lines in between. The software has to limit both together. At 30 up the
 - **Both walks fit into that.** The simulated ankle could go 45 up, and the crouched walks used up to 45 even without shoves. With the ankle stopped at 25 up and 10 sideways both walks stay up as often as before: 34 and 41 of 48 hard shoves, before 34 and 37. They lean on the stop often, so the walking program has to keep the ankle off it.
 
 - **Least air over that range:** 0.16 between rear block and shin box at 25 down, 0.31 between front block and shin box at 30 up, 0.35 between front block and shin sheets at 20 sideways. Rods to the sheets 0.9, with the bend kept to the outside. Metal to the foot's outside at least 3.9.
-- **Rods' lower joints** swivel up to 20.5 degrees with their pins tipped 8 down. The mini's cones allow 24.
+- **Rods' lower joints** tilt up to 20.7 degrees with their pins tipped 8 down, see [ankle rods](#ankle-rods-and-cranks).
 - **Coil's place:** 112 across, 9 high, for a coil of 8, open to the sole. The sole there is a skin 3 thick, 3 above the floor. The two wires go up through a hole of 9 in the plate, over the front block and up the shin's front, with a loop at the ankle.
 - **Sole:** ribs across under heel and toes. Six M4 from below, comes off for a new one.
 
@@ -232,17 +296,19 @@ Straight lines in between. The software has to limit both together. At 30 up the
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Foot plate | 3.05 | 1.84 | 2.42 | 2.11 |
-| Heel pad | 2.88 | 3.17 | 2.70 | 4.85 |
+| Foot plate | 3.05 | 1.84 | 2.42 | 2.10 |
+| Heel pad | 2.86 | 3.17 | 2.69 | 4.83 |
 | Toe pad | 3.68 | 2.59 | 4.99 | 4.88 |
-| Front block | 3.04 | 2.38 | 2.55 | 1.99 |
-| Rear block | 3.14 | 2.61 | 2.44 | 2.02 |
+| Front block | 3.02 | 2.38 | 2.53 | 1.99 |
+| Rear block | 3.16 | 2.62 | 2.45 | 2.03 |
 
 - The last 1 mm beside the screws' pressed circles is left out, as in the other parts. In the foot plate it reaches 1640 MPa on the finest grid, 480 on the one before. That is where the calculation ties the parts together, so it says little about the real plate.
 - With a plate of 6 the hole for the wires fell to 1.46 on the finest grid. So the plate is 7 and the pads 9 instead of 10.
 - By hand: cross's stubs 2.2, pin 2.6, against 650 MPa.
 
-**Open:** rods and their ends, screws' lengths, the sole's grip and wear, the cover's fixing.
+- **Two M3 holes for the shoe** at x 20, 43.5 to each side, countersunk from below.
+
+**Open:** the sole's grip and wear.
 
 ## Knee: two RS04 on one axis
 **Decided: (b).** 
@@ -488,7 +554,7 @@ Together about 1.4 kg in PETG.
 - **Waist sleeve:** stretch fabric in the robot's color, needs to stretch by at least 100 % along its length. A cord in each hem, below in the ring, above in the collar. 95 to 103 mm long standing, 65 to 145 with full lean and turn. At the very end of lean and turn together it touches the lean rods lightly.
 - **Charging plug:** XT60E-F between the shoulders at z 1537, behind a flush 26 x 16 cap, on a bent 2 mm holder on nerv pro's plate. Lower down, nerv pro's battery plug is in the way. Measure a real plug before the holder is made, its hole distance of 25 comes from one shop.
 - **Neck lock:** a 3.4 mm pinhole on the back, 3 below the neck's seam, pressed with a 2.5 mm hex key. For that lock, turn motor and stop screw sit turned round by 180 degrees, and the cable coil's moving end is tied on the other side of the neck.
-- **Hip:** the turn motor's cable has to leave forward or backward. The lower edge over the thigh ends 0.8 thick, before it ran out to a knife edge. In a picture the seam looks the same.
+- **Hip:** the turn motor's cable has to leave forward or backward. The lower edge over the thigh ends 0.7 to 0.8 thick, 0.4 at the thinnest spot, before it ran out to a knife edge. In a picture the seam looks the same.
 - **Waist ring:** 1.7 thick in front and behind, 1.0 at the sides, where the legs' wires pass inside.
 - **Open:** the lean motors' plugs have only about 14 mm to the chest's cover, the cable's bend there isn't checked.
 

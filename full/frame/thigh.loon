@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Real motors and tubes to be measured, screws, stops and cables not finished !!
+; !! DO NOT MAKE: draft. Real motors and tubes to be measured, cables not finished !!
 ;
 ; thigh.loon -- rook full, thigh metal, left side. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ; The knee motors are in the shin (shin.loon). The thigh reaches down to them with two side plates, screwed to the motors' output discs
@@ -8,6 +8,7 @@
 ;        fork-block   2x  milled 7075, plugs into the thigh tube's lower end, side plates left and right
 ;        fork-plate   4x  7075 sheet, 1/8 inch, laser cut
 ;        knee-disc    4x  6061, turned, between a motor's output and the side plate
+;        SCREWS, class 12.9, thread glue: tube to head and to block 8x M5x8 countersunk each. Side plate to block 5x M4x12 countersunk. Side plate and disc to the motor 6x M5x12 countersunk, 4.8 of 6.5 in the motor. The middle one of each three stays empty, the heads would touch
 ;        fan-holder   2x  TPU, printed. Pressed into the thigh tube, no hole in the tube. Holds a 60 x 60 x 25 fan with four fan screws, cables pass in the slots left and right
 ;        fan-foam     2x  soft foam 20 thick, cut flat, slit once. Glued round the thigh tube, closes the gap to the cover so the air can't run in a circle
 [let D2R 0.017453292519943295]
@@ -28,8 +29,10 @@
 ; its inner corner is a round of 3, drawn as three small steps, to be milled round. The bracket is turned down there
 ; 8x M5 countersunk hold its lower end on the fork block's plug. True 90 degree cones on the outside, 10.4 across; the tube is round, so a head's sides stand up to 0.3 proud.
 [let plug-holes [fn [d z] [at-thigh [fold-u [map [fn [k] [translate 0.0 0.0 z [rotate 0.0 0.0 [* 45.0 [+ 0.5 k]] [rotate 0.0 90.0 0.0 [translate 0.0 0.0 30.0 [cylinder-n [/ d 2.0] 20.0 24]]]]]] [range 0 8]]]]]]
-[let plug-cone [fn [o k] [difference [at-thigh [translate 0.0 0.0 539.7 [rotate 0.0 0.0 [* 45.0 [+ 0.5 k]] [rotate 0.0 90.0 0.0 [translate 0.0 0.0 [- R_T 2.42] [cone 2.78 5.5 2.72]]]]]] o]]]
-[let thigh-tube [fold [pipe [at-thigh [cz R_T Z_LOW Z_TOP]] [difference [at-thigh [cz R_TI 460.0 830.0]]] [difference [plug-holes 5.5 539.7]]] plug-cone [range 0 8]]]
+[let plug-cone [fn [z] [fn [o k] [difference [at-thigh [translate 0.0 0.0 z [rotate 0.0 0.0 [* 45.0 [+ 0.5 k]] [rotate 0.0 90.0 0.0 [translate 0.0 0.0 [- R_T 2.42] [cone 2.78 5.5 2.72]]]]]] o]]]]
+; the head's plug the same way, 15 below the tube's top
+[let Z_PLUG 675.0]
+[let thigh-tube [fold [fold [pipe [at-thigh [cz R_T Z_LOW Z_TOP]] [difference [at-thigh [cz R_TI 460.0 830.0]]] [difference [plug-holes 5.5 539.7]] [difference [plug-holes 5.5 Z_PLUG]]] [plug-cone 539.7] [range 0 8]] [plug-cone Z_PLUG] [range 0 8]]]
 [let thigh-head [pipe [union [intersection [translate X_H Y_H 0.0 [cz R_H [+ Z_TOP 8.0] 824.0]] [bx X_CUT 60.0 600.0 80.0 200.0 900.0]] [at-thigh [union [cz R_T Z_TOP 712.0] [cz [- R_TI 0.05] 660.0 [+ Z_TOP 1.0]]]]]
   [difference [at-side [cz 64.7 -80.0 8.6]]]
   [difference [at-side [cz 64.3 0.0 10.1]]]
@@ -41,7 +44,8 @@
   [union [at-side [union [cz 40.0 3.0 14.0] [cz 43.0 10.2 13.1]]]]
   [difference [at-side [cz 31.0 -1.0 13.0]]]
   [difference [at-side [cz 24.5 11.0 60.0]]]        ; reaching the 9x M5
-  [difference [at-thigh [cz 38.0 650.0 707.0]]]
+  [difference [at-thigh [cz 36.0 650.0 692.0]]] [difference [at-thigh [cz 38.0 690.0 707.0]]]
+  [difference [plug-holes 4.2 Z_PLUG]]
   [difference [intersection [at-thigh [cz 38.0 690.0 748.0]] [bx 37.0 80.0 680.0 60.0 180.0 760.0]]]   ; hollow, milled from below
   [difference [at-side [spots 12 35.5 15.0 30.0 2.5 2.0 11.0]]]]]
 
@@ -50,13 +54,19 @@
 [let knee-at [fn [o] [translate 0.0 Y_H Z_K o]]]
 [let ky [fn [r y0 y1] [translate 0.0 y0 0.0 [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
 [let out-spots [fn [n r a0 step d] [fold-u [map [fn [k] [let a [* D2R [+ a0 [* k step]]]] [translate [* r [cos a]] 50.0 [* r [sin a]] [rotate -90.0 0.0 0.0 [cylinder-n [/ d 2.0] 15.0 24]]]] [range 0 n]]]]]
-[let fork-pts [flatten #[[arc 0.0 0.0 34.0 180.0 360.0 40] #[#[42.5 34.0] #[42.5 50.0] #[40.0 61.0] #[40.0 72.0] #[32.0 F_TOP] #[-10.0 F_TOP] #[-17.5 71.0] #[-29.0 53.0] #[-34.0 34.0]]]]]
+[let F_TOP_P 82.5]                       ; the plate stands 2.5 higher than the block, for the countersinks. Top edge flat at z 529.2 above the floor: the thigh cover's ring sits on it, don't move it without the cover
+[let fork-pts [flatten #[[arc 0.0 0.0 34.0 180.0 360.0 40] #[#[42.5 34.0] #[42.5 50.0] #[40.0 61.0] #[40.0 72.0] #[32.0 F_TOP_P] #[-10.0 F_TOP_P] #[-17.5 71.0] #[-29.0 53.0] #[-34.0 34.0]]]]]
 [let bolts #[#[-7.0 75.6] #[5.0 75.8] #[17.0 75.0] #[27.0 71.8] #[34.0 66.5]]]   ; M4
 [let at-bolts [fn [r y0 y1] [fold-u [map [fn [p] [translate [nth p 0] y0 [nth p 1] [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 24]]]] bolts]]]]
-; output: 9x M5 in threes, 3 pins of 6 between them
-[let out-holes [union [fold-u [map [fn [a] [out-spots 3 18.0 [+ a 30.0] 30.0 5.4]] #[0.0 120.0 240.0]]] [out-spots 3 17.93 0.0 120.0 6.05]]]
+; output: 9x M5 in threes, 3 pins of 6 between them. Used: the outer two of each three. The pins end in the disc
+[let six [fold-u [map [fn [a] [out-spots 2 18.0 [+ a 30.0] 60.0 5.4]] #[0.0 120.0 240.0]]]]
+[let out-holes [union six [out-spots 3 17.93 0.0 120.0 6.05]]]
+; true 90 degree cones from the outside, r at the face
+[let sunk [fn [x z r d] [translate x [- [+ F_IN F_T] [- r d]] z [rotate -90.0 0.0 0.0 [cone d [+ r 0.02] [+ [- r d] 0.02]]]]]]
 [let fork-plate0 [pipe [ext-y fork-pts F_IN [+ F_IN F_T]]
-  [difference out-holes]
+  [difference six]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 30.0 [* 60.0 k]]]] [sunk [* 18.0 [cos a]] [* 18.0 [sin a]] 5.2 2.7]] [range 0 6]]]]
+  [difference [fold-u [map [fn [p] [sunk [nth p 0] [nth p 1] 4.2 2.25]] bolts]]]
   [difference [ky 8.0 50.0 70.0]]
   [difference [at-bolts 2.25 50.0 70.0]]]]
 [let knee-disc0 [pipe [ky 24.5 52.7 F_IN] [difference out-holes] [difference [ky 8.0 50.0 70.0]]]]

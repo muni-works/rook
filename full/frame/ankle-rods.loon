@@ -1,0 +1,69 @@
+; !! DO NOT MAKE: draft. Nothing measured on real parts !!
+;
+; ankle-rods.loon -- rook full, the two rods of an ankle with their cranks and pins, left leg. Run with VCAD_LOON_PATH=<repo root>. mm.
+; x forward, y left, z up from the floor, leg's middle at y 130. Standing, foot level: both cranks point straight back
+;
+; PARTS  rod-upper    2x  S700MC sheet, 7 thick, laser cut, one bend of 5.8 degrees. Long edges broken 1.2, both eyes milled to 5 thick, the lower one's faces and bore 1 degree out of the strip's plane. Bored 14 above, 16 below
+;        rod-lower    2x  the same from 6 thick, bend 6.2 degrees, edges broken 1
+;        ankle-crank  4x  7075, milled. On the RS06's output with 6x M4x10 flat head and three 4 mm pins 8 long
+;        crank-pin    4x  42CrMo4, turned. Pressed in from the motor's side, its head can't come out between crank and motor. Ring 6 x 0.7 outside
+;        rod-pin      4x  42CrMo4, turned. M8 into the foot's rear block, glued. The one of the upper rod with a washer 8.4 x 13 x 1 under its collar. Ring 6 x 0.7 outside
+; BOUGHT plain ball bearings, maintenance-free, pressed into the rods. Above: 4x GE 6, 6 x 14 x 6, tilts 13, needs 2.5. Below: 4x GE 6 FW, 6 x 16 x 9, outer ring 5, tilts 21, needs 20.7
+; TWIST  the upper joints hardly tilt, so the crank's flat round face, 18 across and 0.5 from the rod's eye, keeps the bend to the outside. No thread, no locknut. The length isn't adjustable: the ankle's zero is set in software
+[use shared.robstride [RS06_OUT_PTS RS06_PIN_PTS]]
+[let D2R 0.017453292519943295]
+[let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+[let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let cz [fn [x y r z0 z1] [translate x y z0 [cylinder-n r [- z1 z0] 96]]]]
+; a cylinder along y
+[let ky [fn [z r y0 y1] [translate 0.0 y0 z [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 96]]]]]
+
+; ---- rod, own frame: upper ball at 0, lower one at z -L, y to the outside. t thick, w wide, c off the edges, off: how far the bend stands out, at zb
+[let strip [fn [t w c z0 z1] [let h [/ t 2.0]] [let k [/ w 2.0]]
+  [translate -0.5 0.0 z1 [extrude 0.0 0.0 [- z0 z1] [sketch 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0
+    #[[polygon #[[- 0.0 k] [- c h] [- c k] [- 0.0 h] [- k c] [- 0.0 h] k [- c h] k [- h c] [- k c] h [- c k] h [- 0.0 k] [- h c]]]]]]]]]
+; one arm of the rod, its eye at 0, going down for l
+; ro: the eye's outside, rb: its bore, tip: how far the eye's faces are milled out of the strip's plane, degrees
+[let arm [fn [t w c l ro rb tip] [difference [rotate tip 0.0 0.0 [ky 0.0 rb -9.0 9.0]] [union [rotate tip 0.0 0.0 [union [ky 0.0 ro -2.5 2.5] [bx [- -0.5 [/ w 2.0]] -2.5 -13.0 [- [/ w 2.0] 0.5] 2.5 0.0]]] [strip t w c [- 0.0 l] -12.0]]]]]
+[let rod [fn [t w c L zb off tip] [let a1 [/ [atan2 off zb] D2R]] [let l2 [- L zb]] [let a2 [/ [atan2 off l2] D2R]]
+  [union [rotate a1 0.0 0.0 [arm t w c [+ 0.2 [sqrt [+ [* zb zb] [* off off]]]] 9.5 7.0 0.0]]
+         [translate 0.0 0.0 [- 0.0 L] [rotate [- 0.0 a2] 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 0.0 1.0 [arm t w c [+ 0.2 [sqrt [+ [* l2 l2] [* off off]]]] 10.5 8.0 tip]]]]]]]
+; in its place: from ball u, leaning so that its lower end is d further on
+[let put [fn [u d o] [let n [sqrt [+ [* [nth d 0] [nth d 0]] [* [nth d 2] [nth d 2]]]]]
+  [translate [nth u 0] [nth u 1] [nth u 2] [rotate 0.0 [/ [atan2 [- 0.0 [nth d 0]] [- 0.0 [nth d 2]]] D2R] 0.0 [rotate [/ [atan2 [nth d 1] n] D2R] 0.0 0.0 o]]]]]
+[let flip [fn [o] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]
+[let len3 [fn [d] [sqrt [+ [* [nth d 0] [nth d 0]] [+ [* [nth d 1] [nth d 1]] [* [nth d 2] [nth d 2]]]]]]]
+[let U1 #[-22.0 168.0 320.0]] [let D1 #[-11.0 -18.0 -258.0]]
+[let U2 #[-22.0 92.0 230.0]]  [let D2 #[-11.0 19.0 -168.0]]
+[let TIP 1.0]                            ; the upper rod's lower eye: brings its tilt from 21.4 down to 20.5
+[let rod-upper [put U1 D1 [rod 7.0 8.0 1.2 [len3 D1] 130.0 6.6 TIP]]]
+[let rod-lower [put U2 D2 [flip [rod 6.0 7.0 1.0 [len3 D2] 45.0 3.6 0.0]]]]
+
+; ---- crank, own frame: z out of the motor from the leg's middle, x back to the rod. Motor's disc at 26.9, sheet's outside at 29.4, ball's middle at 38
+[let BALL 38.0]
+[let turn-pts [fn [pts] [map [fn [p] [let c 0.8660254037844386] #[[- [* c [nth p 0]] [* 0.5 [nth p 1]]] [+ [* 0.5 [nth p 0]] [* c [nth p 1]]]]] pts]]]
+[let ankle-crank0 [pipe [fold-u #[
+    [cz 0.0 0.0 18.3 26.9 33.0]
+    [intersection [cz 0.0 0.0 25.5 27.4 30.5] [cz 19.0 0.0 9.0 27.4 30.5]]
+    [cz 19.0 0.0 9.0 29.9 [- BALL 3.0]]
+    [bx 0.0 -9.0 29.9 19.0 9.0 33.0]]]
+  [difference [cz 19.0 0.0 4.0 20.0 50.0]] [difference [cz 19.0 0.0 5.6 20.0 29.5]]
+  [difference [cz 0.0 0.0 4.0 20.0 50.0]]
+  [difference [fold-u [map [fn [p] [union [cz [nth p 0] [nth p 1] 2.2 20.0 50.0] [union [translate [nth p 0] [nth p 1] 30.6 [cone 2.2 4.2 2.0]] [cz [nth p 0] [nth p 1] 4.2 32.59 50.0]]]] [turn-pts RS06_OUT_PTS]]]]
+  [difference [fold-u [map [fn [p] [cz [nth p 0] [nth p 1] 2.0 20.0 31.0]] [turn-pts RS06_PIN_PTS]]]]]]
+; ---- pins, own frame: ball's middle at 0, z to the outside
+[let nose [difference [difference [cz 0.0 0.0 2.65 3.0 3.7] [cz 0.0 0.0 8.0 3.0 3.7]] [cz 0.0 0.0 3.0 -5.0 4.6]]]
+[let crank-pin0 [fold-u #[nose [cz 0.0 0.0 4.0 -9.5 -3.05] [cz 0.0 0.0 5.5 -10.8 -8.6]]]]
+; the wide bearing's inner ring is 9: it sits between the neck at -4.5 and the ring's groove at 4.5
+[let nose-low [difference [difference [cz 0.0 0.0 2.65 4.5 5.2] [cz 0.0 0.0 8.0 4.5 5.2]] [cz 0.0 0.0 3.0 -5.5 6.1]]]
+[let rod-pin0 [difference [translate 0.0 0.0 2.1 [hex-prism 3.0 5.0]] [fold-u #[nose-low [cz 0.0 0.0 3.9 -5.5 -4.5] [translate 0.0 0.0 -5.7 [cone 6.5 3.9 0.5]] [cz 0.0 0.0 6.5 -10.1 -5.68] [cz 0.0 0.0 4.0 -18.6 -10.0]]]]]
+
+[let out-l [fn [z o] [translate -3.0 130.0 z [rotate -90.0 0.0 0.0 [mirror 0.0 0.0 0.0 1.0 0.0 0.0 o]]]]]
+[let out-r [fn [z o] [translate 0.0 260.0 0.0 [flip [out-l z o]]]]]
+[let ankle-crank [out-l 320.0 ankle-crank0]] [let ankle-crank-2 [out-r 230.0 ankle-crank0]]
+[let on-crank [translate 19.0 0.0 BALL crank-pin0]]
+[let crank-pin [out-l 320.0 on-crank]] [let crank-pin-2 [out-r 230.0 on-crank]]
+[let rod-pin-at [fn [y] [translate -33.0 y 62.0 [rotate -98.0 0.0 0.0 rod-pin0]]]]
+[let rod-pin [translate 0.0 130.0 0.0 [rod-pin-at 20.0]]] [let rod-pin-2 [translate 0.0 130.0 0.0 [flip [rod-pin-at 19.0]]]]
+[material "al" 0.80 0.82 0.85 0.9 0.4] [material "steel" 0.6 0.6 0.62 0.9 0.3]
+[root rod-upper "steel"] [root rod-lower "steel"] [root ankle-crank "al"] [root ankle-crank-2 "al"] [root crank-pin "steel"] [root crank-pin-2 "steel"] [root rod-pin "steel"] [root rod-pin-2 "steel"]
