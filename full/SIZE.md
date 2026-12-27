@@ -100,7 +100,7 @@ Goal: 30 minutes of slow walking, 45 on the pad with nearly straight knees, agai
 - **The fan does the work, the gel gives 3 degrees more.** The knee is the hottest then, not the hip.
 - **How sure:** if the air takes heat only 60 % as well, 3 stays under 75 (69 and 74). **If the motors need 15 % more torque than simulated, 3 reaches 80 at 25 degrees and 85 at 30.** The simulation is good for +-30 %. So the real walk's heat has to be measured before anyone counts on all day.
 
-**Where the air would go, nothing drawn into the parts:**
+**Where the air goes:**
 
 ![Blue: air in. Red: air out. Right: left leg cut in the middle, the fan's place yellow](look/vents.jpg)
 
@@ -111,7 +111,7 @@ Goal: 30 minutes of slow walking, 45 on the pad with nearly straight knees, agai
 
 **Rain:** the seams aren't tight today either, but a fan pulls drops and dust in at waist and hips, right above the motors. So in rain the fan stays off, and rook has the 22 minutes of version 2. A fine mesh behind the seams helps against splashes and dust, not against rain, and costs air. **Blowing the other way** would keep the hips dry and draw in dirt from the floor instead.
 
-**My pick: 3.** It's Cam's decision.
+**Cam picked 3 on 2026-12-27.**
 
 **The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
 
