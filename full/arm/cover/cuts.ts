@@ -1,9 +1,10 @@
 // writes skin/wrist_cuts.loon: the outlines that cut the wrist's skin at the two joints. Run by skins.sh.
 // Each joint: OWN = the side with the motor, body and one full round knuckle flowing into each other. OTH = the other side, body with one round cheek.
-// Each has eight sets: seven for the soft edge, one 1.8 deep for the inside. A set = two bodies that overlap, one with the round part and one beside it, each as rings #[place along the joint's axis, points]
+// REAR-OWN, REAR-OTH: at the second joint the other side has a second cheek at the rear, a flat plate 1.0 behind the end of the knuckle and 0.5 from a3, the wires lie inside. One body each, edges soft toward the skin
+// Each has nine sets: seven for the soft edge, one 1.8 deep for the inside, one 1.25 deep for the rooms cut into the wall. A set = two bodies that overlap, one with the round part and one beside it, each as rings #[place along the joint's axis, points]
 import { writeFileSync } from "node:fs"
 const W6 = -426.5, W7 = -488.5, R = 33, GAP = 0.9, CHEEK = 25.6
-const LEVELS = [0, 0.2, 0.38, 0.6, 0.88, 1.2, 2.1, 1.8]
+const LEVELS = [0, 0.2, 0.38, 0.6, 0.88, 1.2, 2.1, 1.8, 1.25]
 const RAD = Math.PI / 180
 type F = (side: number, e: number, ax: number) => number
 const smax = (a: number, b: number, k: number) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + h * h * k * 0.25 }
@@ -42,14 +43,15 @@ function thin(rs: [number, number][][], tol: number, i0 = 0, i1 = rs[0].length -
 }
 const n2 = (v: number) => { const s = v.toFixed(2).replace("-0.00", "0.00"); return s }
 // w = height of the axis, up = 1 when the part lies above the joint. A ring = [place, depth of the cut there, where the shape is read]
-function sets(name: string, f: F, w: number, up: number, kind: "own" | "oth"): string {
+function sets(name: string, f: F, w: number, up: number, kind: "own" | "oth", rear?: [number, number, number][]): string {
   const body = (round: boolean, rings: [number, number, number][]) => {
-    const hs = rings.map(([, q, ax]) => outline(f, ax, q, round)), n = Math.min(...hs.map(h => h.length)); if (hs.some(h => h.length !== n)) throw new Error(`${name}: rings differ`)
+    const hs = rings.map(([, q, ax]) => outline(f, ax, q, round)), n = Math.max(...hs.map(h => h.length)); for (const h of hs) { const k = n - h.length, e = h.pop()!, b = h[h.length - 1]; for (let i = 1; i <= k + 1; i++) h.push([b[0] + (e[0] - b[0]) * i / (k + 1), b[1] + (e[1] - b[1]) * i / (k + 1)]) }
     const keep = thin(hs, 0.02)
     return `#[${rings.map(([at], i) => { const h = keep.map(k => hs[i][k])
       const full = [...h, [BOX, TOP], [-BOX, TOP], ...h.slice(h[0][0] < 1e-6 ? 1 : 0).reverse().map(([s, e]) => [-s, e])]
       return `#[${n2(at)} #[${full.map(([s, e]) => `${n2(s)} ${n2(w + up * e)}`).join(" ")}]]` }).join("\n")}]`
   }
+  if (rear) return `[pub let ${name} ${body(kind === "oth", rear)}]\n`
   return `[pub let ${name} #[\n${LEVELS.map(q => {
     if (kind === "own") { const c = CHEEK - GAP - q, k = q === 1.8 ? 0 : 1
       return `#[${body(true, [[-60, q, 0], ...[2.4, 1.6, 1, 0.5, 0.2, 0.01].map(d => [c - d * k - (1 - k) * d / 100, q, c - d * k - (1 - k) * d / 100] as [number, number, number])])}\n${body(false, [[c - 1, q + 0.1, 50], [c - 0.05, q + 0.1, 50], ...[0.01, 0.6, 1.5, 3, 5].map(d => [c + d, q, c + d] as [number, number, number]), [60, q, 50]])}]` }
@@ -57,5 +59,8 @@ function sets(name: string, f: F, w: number, up: number, kind: "own" | "oth"): s
     return `#[${body(false, [[-60, q, 0], ...[5, 3, 1.5, 0.6, 0.01].map(d => [c - d, q, c - d] as [number, number, number])  , [c + 0.05, q + 0.1, 0], [c + 1, q + 0.1, 0]])}\n${body(true, [...[0.01, 0.2, 0.5, 1, 2].map(d => [c + d, q, c + d] as [number, number, number]), [60, q, 50]])}]`
   }).join("\n")}]]\n`
 }
-writeFileSync(new URL("skin/wrist_cuts.loon", import.meta.url), "; the wrist's cuts at both joints, written by full/arm/cover/cuts.ts. Eight sets each, a set = two bodies as rings #[place #[points]]\n" +
-  sets("OWN6", own(18), W6, 1, "own") + sets("OTH6", oth(18), W6, -1, "oth") + sets("OWN7", own(38), W7, 1, "own") + sets("OTH7", oth(38), W7, -1, "oth"))
+// from the skin inward: how deep the edge is taken back at x
+const soft = (x: number): [number, number, number][] => [[-60, 2.4, 50], [-36.2, 2.4, 50], [-35.7, 1.5, 50], [-35.2, 0.85, 50], [-34.7, 0.4, 50], [-34.2, 0.1, 50], [-33.9, 0, 50], [x, 0, 50]]
+writeFileSync(new URL("skin/wrist_cuts.loon", import.meta.url), "; the wrist's cuts at both joints, written by full/arm/cover/cuts.ts. Nine sets each, a set = two bodies as rings #[place #[points]]\n" +
+  sets("OWN6", own(18), W6, 1, "own") + sets("OTH6", oth(18), W6, -1, "oth") + sets("OWN7", own(38), W7, 1, "own") + sets("OTH7", oth(38), W7, -1, "oth") +
+  sets("REAR-OWN", own(38), W7, 1, "own", soft(-32.5)) + sets("REAR-OTH", oth(38), W7, -1, "oth", soft(-33.5)))
