@@ -9,14 +9,14 @@
 - Mechanical floor pad enclosure: [`full/pad/`](../../full/pad/).
 
 ## Bought 48 V mains supply
-No AC offline converter is designed here. The pad uses an off-the-shelf fanless conduction-cooled enclosed 48 V PSU bolted directly to the pad's 4 mm 6061-T6 aluminum baseplate (`486 × 526 mm`, exceeding Mean Well's `450 × 450 × 3 mm` cold-plate requirement):
+No AC offline converter is designed here. To eliminate any raised rear PSU hump and keep the entire floor pad completely flat (38 mm total height with a 360° integrated ramp), the pad uses **two 31 mm ultra-slim fanless Mean Well UHP-500-48** PSUs (one per foot channel, 1000 W total) bolted directly underneath the standing deck onto the aluminum cold plate:
 
 | Model | Output | 115 VAC derating | Efficiency | Size (mm) | Cooling | Approx. price | Datasheet |
 |---|---|---|---:|---|---|---:|---|
-| **Mean Well UHP-1000-48** (selected) | 48 VDC, 21 A, 1008 W | 90% (**900 W**) | 96.0% (230V) / ~95% (115V) | 240 × 115 × 41 | Fanless conduction | ~$266 (DigiKey `1866-5589-ND`) | [UHP-1000-spec.pdf](https://www.meanwell.com/Upload/PDF/UHP-1000/UHP-1000-spec.pdf) |
-| Mean Well UHP-750-48 (230V / bench alt) | 48 VDC, 15.7 A, 754 W | 90% (~679 W) | 95.0% | 237 × 100 × 41 | Fanless conduction | ~$193 (DigiKey `UHP-750-48-ND`) | [UHP-750-spec.pdf](https://www.meanwell.com/Upload/PDF/UHP-750/UHP-750-spec.pdf) |
+| **2 × Mean Well UHP-500-48** (selected, 1/foot) | 48 VDC, 10.4 A × 2 = **20.8 A, 1008 W** | 90% (**900 W** / 450 W ea) | 95.0% | **232 × 81 × 31** (each) | Fanless conduction | **~$210 pair** (~$105 ea, DigiKey `1866-5081-ND` / `7705051`) | [UHP-500-spec.pdf](https://www.meanwell.com/Upload/PDF/UHP-500/UHP-500-spec.pdf) |
+| Mean Well UHP-1000-48 (single-brick / bench alt) | 48 VDC, 21 A, 1008 W | 90% (900 W) | 96.0% | 240 × 115 × 41 | Fanless conduction | ~$266 (DigiKey `1866-5589-ND`) | [UHP-1000-spec.pdf](https://www.meanwell.com/Upload/PDF/UHP-1000/UHP-1000-spec.pdf) |
 
-At 600 W delivered to the robot (300 W per foot), calculated 48 V bus draw is **~642 W (13.4 A)** — **64% of UHP-1000-48's rating** (71% of its 115 VAC derated rating), completely silent and dust-free with no floor-level cooling fan.
+At 600 W delivered to the robot (300 W per foot), calculated 48 V bus draw is **~642 W (~321 W / 6.7 A per foot)** — **64% of the UHP-500-48 pair's rating** (71% of their 115 VAC derated rating), completely silent and dust-free with no floor-level cooling fan.
 
 ## Transmitter architecture (two independent 300 W channels)
 Channels **A (left foot)** and **B (right foot)** share only the 48 V input connector (`J1`, Amass XT90PW-M) and controller/aux rail (`U1` LM5164DDA → +12 V, `U2` AMS1117-3.3 → +3.3 V, `U3` STM32G030K8Tx). Each channel has its own fuse (`F1`/`F2`), DC input shunt (`RS1`/`RS3`), 48 V polymer bulk bank, full-bridge inverter, tank current sense, resonant capacitor bank, coil terminal, and coil NTC header — so **a single coil pair can be bench-tested on a table first** from a 48 V lab supply.
