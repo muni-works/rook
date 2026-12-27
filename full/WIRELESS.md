@@ -31,7 +31,7 @@ Both feet evenly loaded, weight 50 mm in front of the ankles, that's about the m
 
 - **7 degrees, not 0:** the simulation's knee ends at 2, and a little bend leaves room for balancing. With the weight right over the ankles, the bent knees would take 122 W instead of 90.
 - Standing still, one of a motor's three windings can get up to twice its share of the heat. At 7 degrees that doesn't matter.
-- **The hips decide the next walk.** After 30 minutes of walking they are at about 77 degrees, after 45 minutes on the pad still at about 63. The next walk then takes only about 6 minutes to 75 again, after 2 hours of standing 11. Same estimate as for the hips' heat path. **For 30 minutes of walking in every round, more heat has to get out of the hips.**
+- **The hips decide the next walk.** After 30 minutes of walking they are at about 77 degrees, after 45 minutes on the pad still at about 63. The next walk then takes only about 6 minutes to 75 again, after 2 hours of standing 11. Same estimate as for the hips' heat path. **For 30 minutes of walking in every round it takes a fan,** see "Can rook walk and charge all day?" in [SIZE.md](SIZE.md).
 - 600 W is still a guess, 300 W per foot. Near a full battery the current drops, so it takes longer there.
 
 **How the feet have to stand:** both flat, side by side, 260 between their middles, as they hang. Each coil within about 10 mm of the pad's, to be measured. Turning a foot doesn't matter for a round coil. **My pick for guiding:** marks on the pad that the cameras find, and a low sloped rim round each foot's place, 5 high, so that the foot slides the last 10 to 20 mm in as it's set down. Rubber, touches only the sole. How exactly rook steps isn't known yet, so the slope's width is a guess.
