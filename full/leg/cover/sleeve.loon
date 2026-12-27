@@ -1,0 +1,13 @@
+; rook full leg: the soft sleeve round the ankle, one plain piece. DRAWING, do not print yet. Fits left; the right one is its mirror image
+; FRAME   measured from the ankle's crossing point like foot.loon: x forward, y left, z up
+; SHAPE   from the approved picture, cut into rings by full/look/src/bin/foot_rings.rs, see skins.sh. Its corners follow the shoe's collar, so no hole stays open there. Wall 1.1 to 1.5
+; HOLDS   at the shin only: a bead all round, 0.6 high, in the groove inside the shin cover's lower edge. Shell and lid close round it
+; LOOSE   in the shoe, 1.6 of air all round, about 5.5 cm2: the leg's warm air leaves there and at the knee. The foot moves, the sleeve stays with the shin
+; GOES ON like a sock over the finished ankle, before the shin's lid and the shoe
+; PRINT   soft filament (TPU), standing on the wide end
+[use full.leg.cover.skin.foot_sleeve [SLEEVE-OUT SLEEVE-IN]] [use full.arm.lib [slab]]
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+; above: 10 over the shin's edge. Below: free of the foot's metal up to 15 degrees each way, beyond that it bends
+[let ends [slab #[#[-90.0 -10.0] #[20.0 -10.0] #[50.0 -7.0] #[90.0 -7.0] #[90.0 85.0] #[-90.0 31.0]] -90.0 90.0]]
+[pub let sleeve [intersection ends [difference [skin-of SLEEVE-IN] [skin-of SLEEVE-OUT]]]]
+[root sleeve "print"]

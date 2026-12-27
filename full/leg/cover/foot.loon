@@ -1,0 +1,29 @@
+; rook full leg: the shoe, two printed pieces, front and rear. DRAWING, do not print yet. Fits left; the right one is its mirror image
+; FRAME   measured from the ankle's crossing point like full/frame/foot.loon: x forward, y left, z up. The floor is z -60, the foot plate -45 to -38
+; OUTSIDE the mini's shoe, 1.66362 times as large, middle at y 1.425: cut into rings by full/look/src/bin/foot_rings.rs, see skins.sh. Wall 2.4. The lower edge ends 1.8 above the floor
+; GOES ON rear piece from behind with its front end 6 degrees up, heel lips under the pad, then swung down. Front piece from above, held 10 ahead of its place, then pushed back. Then the screws, last the sole
+; HOLDS   one M3x16 screw for plastic per side, x 20 y 43.5, from below through plate and the rear piece's tab into the front piece. Head sunk in the plate, the sole covers it. Two lips under the heel pad, two under the toe pad, in pockets of the sole
+; COLLAR  the soft sleeve (sleeve.loon) hangs loose in it
+; PRINT   PETG or ASA, standing on the lower edge
+[use full.leg.cover.skin.foot_out [FOOT-OUT]] [use full.leg.cover.skin.foot_in [FOOT-IN]] [use full.leg.cover.skin.foot_open [FOOT-OPEN]]
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+[let OUT [skin-of FOOT-OUT]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let cz [fn [x y r z0 z1] [translate x y z0 [cylinder-n r [- z1 z0] 48]]]]
+[let both [fn [o] [union o [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]]
+[let ground [bx -200.0 250.0 -100.0 100.0 -80.0 -58.2]]
+[let wall [difference [skin-of FOOT-OPEN] [difference [skin-of FOOT-IN] OUT]]]
+; a hair inside the outside, so nothing shows
+[let in-skin [translate 0.0 0.014 -0.11 [scale 0.996 0.99 0.99 OUT]]]
+; the toe's lips sit where the foot gets narrow: 10 ahead of their place they are clear of the pad and pass from above
+[let ext-z [fn [pts z0 z1] [extrude 0.0 0.0 [- z1 z0] [sketch 0.0 0.0 z0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten pts]]]]]]]
+[let toe-lip [ext-z #[#[160.0 36.5] #[165.5 32.0] #[171.5 24.0] #[173.0 19.5] #[173.0 70.0] #[160.0 70.0]] -55.9 -54.2]]
+[let lips [intersection in-skin [both [union [bx -90.0 -63.5 9.0 24.0 -55.9 -54.2] toe-lip]]]]
+; ---- seam at x 15, 0.2 apart. The rear piece's tabs lie on the plate, past the seam they stay inside the front piece's wall (y 54.3). The front piece's blocks lie on the tabs, 0.4 in front of the front block
+[let tabs [intersection in-skin [both [union [bx 2.0 14.9 46.5 70.0 -37.8 -35.2] [union [bx 14.8 16.6 46.5 53.9 -37.8 -35.2] [bx 16.4 26.0 37.0 53.9 -37.81 -35.21]]]]]]
+[let blocks [intersection in-skin [both [bx 16.4 25.6 37.4 70.0 -35.0 -24.0]]]]
+[let holes [fn [r z0 z1] [both [cz 20.0 43.5 r z0 z1]]]]
+[let rear-half [bx -100.0 14.9 -100.0 100.0 -80.0 60.0]] [let front-half [bx 15.1 250.0 -100.0 100.0 -80.0 60.0]]
+[pub let shoe-rear [difference [union ground [holes 1.7 -40.0 -30.0]] [union tabs [intersection rear-half [union lips wall]]]]]
+[pub let shoe-front [difference [union ground [holes 1.25 -40.0 -26.0]] [union blocks [intersection front-half [union lips wall]]]]]
+[root shoe-front "print"] [root [translate -20.0 0.0 0.0 shoe-rear] "print"]

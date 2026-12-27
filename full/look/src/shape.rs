@@ -80,7 +80,7 @@ fn fore0(q: &Q) -> f64 { smax(loft(FORE, q.fd, q.fx, q.u, 5.0), end(q.fx, 291.0 
 fn hand(q: &Q) -> f64 { let (a, b, c) = (q.fx - 36.0, q.u + 6.0, q.fd - 575.0); let t = ((a * 16.0 + c * 62.0) / 4100.0).clamp(0.0, 1.0); smin(loft(HAND, q.fd, q.fx, q.u, 10.0), (hyp(a - 16.0 * t, c - 62.0 * t).powi(2) + b * b).sqrt() - 11.0, 14.0) }
 fn pelvis0(q: &Q) -> f64 { loft(PELVIS, q.z, q.x, q.y, 10.0) }
 fn waist0(q: &Q) -> f64 { loft(WAIST, q.z, q.x, q.y, 2.0) }
-fn leg0(q: &Q) -> f64 { loft(LEG, q.z, q.x, q.y - HIP[1], 3.0) }
+pub fn leg0(q: &Q) -> f64 { loft(LEG, q.z, q.x, q.y - HIP[1], 3.0) }
 /// waist, pelvis and hips as one body, before the seams
 fn hips0(q: &Q) -> f64 { smin(smin(pelvis0(q), loft(HIPBAR, q.y, q.x, q.z - PITCH_Z, 24.0), 24.0), leg0(q), 28.0) }
 /// seam between pelvis and hip: the leg swings around the hip axis, so its distance from the middle may only depend on the radius. It follows the groin
@@ -88,7 +88,10 @@ fn groin(q: &Q) -> f64 { let r = hyp(q.x, q.z - PITCH_Z); let t = ((r - 66.0) / 
 /// seam between hip and thigh: a ball where the turn and sideways axes cross, so one gap serves both
 pub const BALL: f64 = 71.5;
 fn ball_hip(q: &Q) -> f64 { hyp(q.x, hyp(q.y - HIP[1], q.z - HIP[2])) - BALL }
-fn thigh0(q: &Q) -> f64 { let y = q.y - HIP[1]; smax(leg0(q), if q.z > HIP[2] { ball_hip(q) } else { hyp(q.x, y) - BALL - 0.22 * (HIP[2] - q.z) }, 3.0) }
+pub fn thigh0(q: &Q) -> f64 { let y = q.y - HIP[1]; smax(leg0(q), if q.z > HIP[2] { ball_hip(q) } else { hyp(q.x, y) - BALL - 0.22 * (HIP[2] - q.z) }, 3.0) }
+/// the shin without its round top and lower edge, for the covers' rings
+#[allow(dead_code)] pub fn sock(p: V) -> f64 { loft(SOCK, p[2], p[0], p[1] - HIP[1], 3.0) }
+#[allow(dead_code)] pub fn shin_side(p: V) -> f64 { loft(SHIN, p[2], p[0], p[1] - HIP[1], 4.0) }
 fn shin0(q: &Q) -> f64 { smax(loft(SHIN, q.z, q.x, q.y - HIP[1], 4.0), if q.z > KNEE_Z { end(q.x, q.z - KNEE_Z, 68.0) } else { q.x.abs() - 68.0 - 0.3 * (KNEE_Z - q.z) }, 2.0) }
 /// the leg's outside above the shin, no cuts
 pub fn leg_outside(p: V) -> f64 { leg0(&q(p)) }
@@ -97,13 +100,13 @@ pub const KNEE_R: f64 = 66.8; pub const KNEE_IN: f64 = 56.4; pub const KNEE_GAP:
 fn knee_r(p: V) -> f64 { hyp(p[0], p[2] - KNEE_Z) }
 /// turned about the knee. Plus: the lower leg goes back
 pub fn knee_turn(p: V, deg: f64) -> V { let (s, c) = deg.to_radians().sin_cos(); let (x, z) = (p[0], p[2] - KNEE_Z); [x * c + z * s, p[1], KNEE_Z - x * s + z * c] }
-fn shin_full(p: V) -> f64 { let q = &q(p); smax(shin0(q), 108.0 + 0.30 * q.x - q.z, 3.0) }
+pub fn shin_full(p: V) -> f64 { let q = &q(p); smax(shin0(q), 108.0 + 0.30 * q.x - q.z, 3.0) }
 /// round room for the side pieces
 fn side_room(p: V) -> f64 { (knee_r(p) - KNEE_R - KNEE_GAP).max(KNEE_IN - KNEE_GAP - (p[1] - HIP[1]).abs()) }
 /// the shin's skin less that room. The end of the tube round the motors stands in the seam and closes it
 fn shin1(p: V) -> f64 { let y = (p[1] - HIP[1]).abs(); smax(shin_full(p), -side_room(p), 1.2).min((knee_r(p) - 63.5).max(y - 56.2).max(20.0 - y)) }
 /// how near the shin comes over the whole bend
-fn near_shin(p: V) -> f64 { if p[2] < KNEE_Z - 90.0 { return -1.0; } let mut m = 1e9f64; let mut d = 0.0; while d <= KNEE_MAX { m = m.min(shin_turning(knee_turn(p, -d))); if m < -6.0 { break; } d += 2.0; } m }
+pub fn near_shin(p: V) -> f64 { if p[2] < KNEE_Z - 90.0 { return -1.0; } let mut m = 1e9f64; let mut d = 0.0; while d <= KNEE_MAX { m = m.min(shin_turning(knee_turn(p, -d))); if m < -6.0 { break; } d += 2.0; } m }
 fn shin_turning(p: V) -> f64 { if p[2] > KNEE_Z + 75.0 || p[2] < KNEE_Z - 230.0 { return 20.0; } let y = (p[1] - HIP[1]).abs();
     if y > KNEE_IN && p[2] > KNEE_Z - 12.0 { return (y - KNEE_IN).max(knee_r(p) - KNEE_R).max(0.0) + (p[2] - KNEE_Z + 12.0).min(3.0); } shin_full(p).max(-side_room(p)) }
 fn thigh1(p: V) -> f64 { let qq = &q(p); if p[2] > 600.0 { return thigh0(qq); } let up = leg0(qq); if up > 6.0 { return up; } let y = (p[1] - HIP[1]).abs();
@@ -139,7 +142,7 @@ pub fn bounds(i: usize) -> (V, V) {
         0 => ([-125., -2., 1100.], [110., 180., 1572.]), 1 => ([-75., 110., 1345.], [75., 235., 1520.]),
         2 => ([-65., 140., 1115.], [65., 290., 1500.]), 3 => ([-65., 160., 850.], [120., 310., 1210.]),
         4 => ([-75., -2., 998.], [75., 85., 1125.]), 5 => ([-80., -2., 812.], [80., 90., 1013.]),
-        6 => ([-75., 15., 783.], [75., 210., 1013.]), 7 => ([-80., 50., 400.], [85., 210., 860.]),
+        6 => ([-75., 15., 783.], [75., 210., 1013.]), 7 => ([-80., 50., 372.], [85., 210., 860.]),
         8 => ([-80., 55., 95.], [80., 205., 525.]), 9 => ([-65., 70., 35.], [70., 190., 145.]), _ => ([20., 190., 675.], [190., 330., 930.]),
     }
 }
