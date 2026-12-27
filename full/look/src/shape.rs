@@ -153,8 +153,9 @@ pub fn leg(z: f64) -> (f64, f64) {
 fn raw(x: f64, u: f64, d: f64) -> Q { Q { x, y: 0.0, z: 0.0, s: 0.0, sa: 0.0, d, u, fx: x, fd: d } }
 pub fn upper_at(x: f64, u: f64, d: f64) -> f64 { upper0(&raw(x, u, d)) }
 pub fn fore_at(x: f64, u: f64, d: f64) -> f64 { fore0(&raw(x, u, d)) }
-/// the forearm with the calmer wrist: below d 415 stretched, so the hand sits 8.5 further out
-#[allow(dead_code)] pub fn wrist_at(x: f64, u: f64, d: f64) -> f64 { fore_at(x, u, if d > 415.0 { 415.0 + (d - 415.0) * 115.0 / 123.5 } else { d }) }
+/// the forearm with the calmer wrist: below d 415 stretched, so the hand sits 8.5 further out. The rear stays full down to the hand's end: room for the round cheek and the wires behind it
+#[allow(dead_code)] pub fn wrist_at(x: f64, u: f64, d: f64) -> f64 { let s = |a: f64, b: f64, v: f64| { let t = ((v - a) / (b - a)).clamp(0.0, 1.0); t * t * (3.0 - 2.0 * t) };
+    let d = if d > 480.0 { d - s(8.0, 28.0, -x) * 24.0 * s(480.0, 516.0, d) * (1.0 - s(518.0, 541.0, d)) } else { d }; fore_at(x, u, if d > 415.0 { 415.0 + (d - 415.0) * 115.0 / 123.5 } else { d }) }
 /// along and across the first shoulder axis, 0 = middle of the shoulder
 pub fn shoulder_axis(p: V) -> (f64, f64) { let q = q(p); (q.s, q.sa) }
 pub fn torso_at(p: V) -> f64 { torso0(&q(p)) }
