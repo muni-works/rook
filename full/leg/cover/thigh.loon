@@ -4,12 +4,12 @@
 ; LINE    front y -34, rear y -21, shell and lid stand 0.2 apart
 ; DISCS   the round sides of the knee belong to the thigh: one on the shell, one on the lid. Hollow, open toward the knee motors
 ; TOP     open where the hip's bracket passes when the leg swings, 38 out and 25 in. The hip's cover hides it
-; SITS    two rings round the thigh tube: the lower one on the fork block, the upper one under the head. A pad on each side plate keeps it from turning
+; SITS    two rings round the thigh tube: the lower one on the upper edges of the side plates, the upper one under the head. A pad on each side plate keeps it from turning
 ; FREE    z 605 to 635 all round the tube: the fan's foam ring touches the wall there
 ; GOES ON knee's side plates on, hip's cover off: shell from outside, a little toward the front, then the lid from the other leg's side, 5 too high, then down: two hooks at z 541 to 554 go behind small bars on the shell
 ; HOLDS   one M3x16 screw for plastic from the lid's side, x -49 z 802, hidden under the hip's cover. Three tongues in front, one behind keep the line even. A bigger post lower down would hit the tube when the shell goes on
 ; PRINT   PETG or ASA, standing on the top edge
-[use full.leg.cover.skin.thigh_out [THIGH-OUT]] [use full.leg.cover.skin.thigh_020 [THIGH-020]] [use full.leg.cover.skin.thigh_038 [THIGH-038]] [use full.leg.cover.skin.thigh_060 [THIGH-060]] [use full.leg.cover.skin.thigh_088 [THIGH-088]] [use full.leg.cover.skin.thigh_120 [THIGH-120]] [use full.leg.cover.skin.thigh_210 [THIGH-210]]
+[use full.leg.cover.skin.thigh_125 [THIGH-125]] [use full.leg.cover.skin.thigh_out [THIGH-OUT]] [use full.leg.cover.skin.thigh_020 [THIGH-020]] [use full.leg.cover.skin.thigh_038 [THIGH-038]] [use full.leg.cover.skin.thigh_060 [THIGH-060]] [use full.leg.cover.skin.thigh_088 [THIGH-088]] [use full.leg.cover.skin.thigh_120 [THIGH-120]] [use full.leg.cover.skin.thigh_210 [THIGH-210]]
 [use full.leg.cover.skin.thigh_in [THIGH-IN]] [use full.leg.cover.skin.thigh_t16 [THIGH-T16]] [use full.leg.cover.skin.tongues [THIGH-F1 THIGH-F2 THIGH-F3 THIGH-R]]
 [use full.leg.cover.skin.cuts [BODY0 BODY1 BODY2 BODY3 BODY4 BODY5 BODY6 BODY7 DISC0 DISC1 DISC2 DISC3 DISC4 DISC5 DISC6 DISC7]]
 [use full.arm.lib [slab bar cyy cyz]]
@@ -25,6 +25,8 @@
 [let keep [fn [b d] [let o [across d]] [union [across b] [union o [flip o]]]]]
 [let soft [fold-u [map [fn [i] [intersection [skin-of [nth SKINS i]] [keep [nth BODIES i] [nth DISCS i]]]] #[6 5 4 3 2 1 0]]]]
 ; the turning knee tube comes closest at its rim: the discs' inner edge stands 0.7 back from it
+; the wires' loop lies between side plate and disc: there the disc's wall is 1.25
+[let loop-room [intersection [skin-of THIGH-125] [difference [ky 35.0 -90.0 90.0] [intersection [ky 64.97 -70.0 70.0] [bx -70.0 70.0 -70.0 70.0 375.0 492.0]]]]]
 [let hollow [union [ky 64.97 -56.9 56.9] [intersection [skin-of THIGH-IN] [union [keep BODY7 DISC7] [union [union [bx -90.0 90.0 -56.5 56.5 360.0 860.0] [bx -37.0 44.0 -70.0 70.0 440.0 540.0]] [union [ky 64.97 -59.0 59.0] [ky 67.3 -57.2 57.2]]]]]]]
 ; the hip's bracket, its hub r 43 with 1.2 of air
 [let hub [fn [a] [translate 0.0 0.0 S [rotate a 0.0 0.0 [translate 0.0 0.0 30.0 [cylinder-n 44.2 70.0 96]]]]]]
@@ -38,7 +40,7 @@
 [let tube [fn [z0 z1] [translate X-T 0.0 0.0 [difference [cyz 44.65 [- z0 1.0] [+ z1 1.0]] [cyz 80.0 z0 z1]]]]]
 ; the shell's half of a ring opens the way the shell slides on, 15 degrees off
 [let half [fn [y0 y1] [translate X-T 0.0 0.0 [rotate 0.0 0.0 -15.0 [bx -90.0 90.0 y0 y1 500.0 720.0]]]]]
-[let belts [union [tube 526.9 530.0] [tube 693.5 697.5]]]
+[let belts [union [tube 529.4 532.5] [tube 693.5 697.5]]]
 [let pad [bx 6.0 26.0 60.1 64.0 504.0 520.0]]
 [let post [fn [r y0 y1] [translate -49.0 0.0 802.0 [cyy r y0 y1]]]]
 [let fin [fn [y0 y1] [bx -75.0 -49.0 y0 y1 801.0 803.0]]]
@@ -46,9 +48,9 @@
 [let bars [union [bx 52.6 70.0 -33.9 -31.9 541.0 545.0] [bx -70.0 -42.6 -20.9 -18.9 541.0 545.0]]]
 [let hook [fn [y0 x0 x1] [bar [flatten #[#[#[[- y0 0.2] 546.2] #[[+ y0 2.4] 546.2] #[[+ y0 2.4] 541.2] #[[+ y0 4.6] 541.2] #[[+ y0 4.6] 554.0] #[[- y0 0.2] 554.0]]]] x0 x1]]]
 [let hooks [union [union [hook -34.0 52.0 55.2] [hook -21.0 -44.9 -42.2]] [intersection T16 [union [bx 51.9 70.0 -38.0 -34.1 546.3 553.9] [bx -70.0 -42.1 -25.0 -21.1 546.3 553.9]]]]]
-[pub let shell [difference [post 1.25 -40.0 -9.4] [union [intersection [outer 0.1] wall] [intersection T16 [union [intersection [half 14.0 90.0] belts] [union [union pad bars] [union [post 4.2 -20.9 -8.0] [fin -20.9 -8.0]]]]]]]]
+[pub let shell [difference [union loop-room [post 1.25 -40.0 -9.4]] [union [intersection [outer 0.1] wall] [intersection T16 [union [intersection [half 14.0 90.0] belts] [union [union pad bars] [union [post 4.2 -20.9 -8.0] [fin -20.9 -8.0]]]]]]]]
 ; ---- lid
 [let tongue [union [fold-u [map [fn [t] [union [slab t -34.3 -29.0] [intersection T16 [translate -0.03 0.0 0.13 [slab t -38.0 -34.2]]]]] #[THIGH-F1 THIGH-F2 THIGH-F3]]]
   [union [slab THIGH-R -21.3 -16.0] [intersection T16 [translate 0.03 0.0 0.13 [slab THIGH-R -26.0 -21.2]]]]]]
-[pub let lid [difference [union [post 1.7 -80.0 -20.0] [post 3.3 -80.0 -26.0]] [union [union tongue hooks] [union [intersection [inner 0.1] wall] [intersection T16 [union [intersection [inner 0.1] [intersection [half -90.0 -26.0] [tube 526.9 530.0]]] [union [flip pad] [union [post 4.6 -60.0 -21.1] [fin -40.0 -21.1]]]]]]]]]
+[pub let lid [difference [union loop-room [union [post 1.7 -80.0 -20.0] [post 3.3 -80.0 -26.0]]] [union [union tongue hooks] [union [intersection [inner 0.1] wall] [intersection T16 [union [intersection [inner 0.1] [intersection [half -90.0 -26.0] [tube 529.4 532.5]]] [union [flip pad] [union [post 4.6 -60.0 -21.1] [fin -40.0 -21.1]]]]]]]]]
 [root shell "print"] [root [translate 0.0 -40.0 0.0 lid] "print"]
