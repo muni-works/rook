@@ -1519,7 +1519,7 @@ function verifyLoonSpotCounts(): string[] {
     ["full/frame/shin.loon", /saddle-pts #\[/, "shin.loon 12× M4 knee-tube saddle pattern"],
     ["full/frame/foot.loon", /front-spots #\[/, "foot.loon 8× M6 front-block pattern"],
     ["full/frame/ankle-rods.loon", /GE ?6[- ]FW/, "ankle-rods.loon GE6-FW lower bearing callout"],
-    ["full/frame/ankle-rods.loon", /\[- BALL 2\.68\]/, "ankle-rods.loon +0.32 mm twist-stop ring (0.18 mm gap -> <= 20.90 deg tilt)"],
+    ["full/frame/ankle-rods.loon", /\[- BALL 2\.665\]/, "ankle-rods.loon +0.335 mm twist-stop ring (0.165 mm gap -> <= 20.89 deg tilt)"],
     ["electronics/nerv-pro/nerv-pro.loon", /2 x TE HCF80 4\.7 ohm in parallel/, "nerv-pro.loon 2× TE HCF80 4.7 Ω brake resistor callout"],
   ];
   for (const [rel, rx, label] of mustMatch) {
