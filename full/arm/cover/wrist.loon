@@ -30,8 +30,18 @@
 [let shellside [bx -60.0 60.0 -21.9 60.0 -600.0 -300.0]] [let lidside [bx -60.0 60.0 -60.0 -22.1 -600.0 -300.0]]
 [let rod [fn [x z r y0 y1] [translate x 0.0 z [cyy r y0 y1]]]]
 
+; ---- what closes the two open bands ----
+; a sector seen along a joint's axis, a0 to a1 in degrees: 0 = toward the front (first joint) or outside (second), 90 = up
+[let sec6 [fn [a0 a1] [slab [flatten #[#[#[0.0 W6]] [arc 0.0 W6 60.0 a0 a1 24]]] -60.0 60.0]]] [let sec7 [fn [a0 a1] [bar [flatten #[#[#[0.0 W7]] [arc 0.0 W7 60.0 a0 a1 24]]] -60.0 60.0]]]
+; short collars from a round cheek inward, as thick as the sleeve they meet: nobody looks into the slots of plates and wires
+[let coll6 [fn [y0 y1 a0 a1] [intersection OUT [intersection [sec6 a0 a1] [difference [c6 27.4 -60.0 60.0] [c6 29.2 y0 y1]]]]]]
+[let coll7 [fn [x0 x1 a0 a1] [intersection OUT [intersection [sec7 a0 a1] [difference [c7 27.4 -60.0 60.0] [c7 29.2 x0 x1]]]]]]
+; the lips turn inward to 0.9 from the sleeve, 1.5 thick, instead of ending as a thin wall
+[let lip6 [fn [s t] [intersection OUT [difference [c6 30.1 -60.0 60.0] [difference [slab [vee [+ W6 [* s t]] T16 s] -60.0 60.0] [slab [vee W6 T16 s] -60.0 60.0]]]]]]
+[let lip7 [fn [s t] [intersection OUT [difference [c7 30.1 -60.0 60.0] [difference [bar [vee [+ W7 [* s t]] T36 s] -60.0 60.0] [bar [vee W7 T36 s] -60.0 60.0]]]]]]
+
 ; ---- forearm ----
-[let fore [intersection up6 wall]]
+[let fore [intersection up6 [union wall [intersection [bx -60.0 60.0 -31.2 31.2 -440.0 -426.0] [lip6 1.0 1.6]]]]]
 ; ribs on J6's sleeve, beside it, above the lip
 [let rib6 [fn [y0 y1] [intersection T16S [difference [c6 29.35 -60.0 60.0] [intersection [slab [vee [- W6 -1.0] T16 1.0] -60.0 60.0] [union [bx 21.5 60.0 y0 y1 -431.0 -407.0] [bx -60.0 -21.5 y0 y1 -431.0 -407.0]]]]]]]
 [let fposts [fn [r y0 y1] [intersection T16S [both [fn [s] [union [rod [* s 27.5] -401.0 r y0 y1] [scale s 1.0 1.0 [bx 27.5 50.0 y0 y1 -402.5 -399.5]]]]]]]]
@@ -39,10 +49,12 @@
 [pub let fore-shell [difference [fholes 1.25 -30.0 -11.5] [union [intersection shellside fore] [union [fposts 4.2 -21.9 -10.0] [union [rib6 -10.0 -8.2] [rib6 12.0 13.8]]]]]]
 ; one pad on a2, beside the wires: they lie flat in this 3.4 slot on the other half
 [let fpads [intersection T16S [bx 20.0 23.5 -40.0 -30.85 -430.0 -418.0]]]
-[pub let fore-lid [difference [union [fholes 1.7 -60.0 -15.0] [fholes 3.3 -60.0 -26.2]] [union [intersection lidside fore] [union fpads [intersection lidside [union [fposts 4.6 -40.0 -22.1] [rib6 -25.0 -23.2]]]]]]]
+[pub let fore-lid [difference [union [fholes 1.7 -60.0 -15.0] [fholes 3.3 -60.0 -26.2]] [union [union [coll6 -35.5 -26.7 -60.0 6.0] [intersection lidside fore]] [union fpads [intersection lidside [union [fposts 4.6 -40.0 -22.1] [rib6 -25.0 -23.2]]]]]]]
 
 ; ---- middle ----
-[let mid [intersection dn6 [intersection up7 wall]]]
+; a3 stands close behind the lips at two corners: no turned-in lip there
+[let a3-room [bx -34.0 19.5 14.0 32.5 -475.0 -455.0]]
+[let mid [intersection dn6 [intersection up7 [union wall [union [difference [bx -34.0 -18.0 17.5 32.0 -442.0 -426.0] [intersection [bx -60.0 60.0 -31.2 31.2 -442.0 -426.0] [lip6 -1.0 1.6]]] [difference a3-room [intersection [bx -31.2 31.2 -60.0 60.0 -475.0 -455.0] [lip7 1.0 1.9]]]]]]]]
 [let disc7 [fn [r] [c7 r -60.0 -30.0]]]
 [let mside [union shellside [disc7 33.3]]] [let mlid [difference [disc7 33.5] lidside]]
 ; the head outside the forearm's round cheek. The rear one springs 4 over a3's corner when the shell goes on
@@ -54,14 +66,16 @@
 [let mpads [intersection T16S [union [bx -9.0 -5.0 30.35 40.0 -440.0 -436.0] [bx -40.0 -30.85 21.5 25.0 -466.0 -460.0]]]]
 ; the wires pass 1.8 thick between a3 and the wall: wall 1.25 there
 [let wirepocket [bx -32.85 -30.0 -14.0 14.0 -508.0 -492.0]]
-[pub let mid-shell [difference [union wirepocket [mholes 1.25 -30.0 -14.8]] [union [intersection mside mid] [union [mposts 3.6 -21.9 -14.0] [union mpads [rib7 19.6 21.4 21.0 60.0]]]]]]
+[pub let mid-shell [difference [union wirepocket [mholes 1.25 -30.0 -14.8]] [union [union [coll6 25.3 35.5 -13.0 193.0] [intersection mside mid]] [union [mposts 3.6 -21.9 -14.0] [union mpads [rib7 19.6 21.4 21.0 60.0]]]]]]
 [pub let mid-lid [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [intersection mlid mid] [intersection mlid [union [intersection dn6 [mposts 4.0 -40.0 -22.1]] [union [rib7 19.6 21.4 -60.0 -22.1] [rib7 -21.4 -19.6 -60.0 -22.1]]]]]]]
 
 ; ---- end ----
 [let LK 31.15]
 [let low [bx -60.0 60.0 -60.0 60.0 -560.0 -518.65]]
 [let hollow [union [difference low IN] [cyz LK -560.0 -518.3]]]
-[let ewall [intersection dn7 [difference [bx -60.0 60.0 -60.0 60.0 -560.0 -528.8] [difference hollow OUT]]]]
+; its lip turned in too, but for a slanted end beside a3, and 1.1 lower on that side: a3 comes close at the full palm bend
+[let elip [union [intersection [bx -31.2 31.2 -60.0 0.0 -520.0 -495.0] [lip7 -1.0 1.9]] [intersection [lip7 -1.0 2.8] [intersection [bar [vee [- W7 1.1] T36 -1.0] -60.0 60.0] [flat #[#[-14.6 -0.01] #[31.2 -0.01] #[31.2 60.0] #[-9.0 60.0] #[-14.6 22.0]] -520.0 -495.0]]]]]
+[let ewall [intersection dn7 [union [difference [bx -60.0 60.0 -60.0 60.0 -560.0 -528.8] [difference hollow OUT]] elip]]]
 ; flange between a4's floor and the lock's rim
 ; part of a ring, r0 to r1, from angle a0 to a1 (from the front toward the outside)
 [let ring [fn [r0 r1 a0 a1 z0 z1] [flat [flatten #[[arc 0.0 0.0 r1 a0 a1 24] [arc 0.0 0.0 r0 a1 a0 24]]] z0 z1]]]
@@ -79,9 +93,11 @@
 [let button [fn [r x0 x1] [translate 0.0 0.0 -523.73 [rotate 0.0 0.0 260.0 [cyx r x0 x1]]]]]
 ; the middle piece's cheek swings through there
 [let cheek7 [c7 33.9 -60.0 -30.9]]
-[pub let end [difference [button 2.3 25.0 60.0] [union ewall [difference cheek7 [union flange [union [union [arm 134.0 82.0 90.0] [root4 126.0 134.0]] [union [arm 226.0 278.0 270.0] [root4 226.0 234.0]]]]]]]]
+[pub let end [difference [button 2.3 25.0 60.0] [union [union ewall [union [coll7 25.3 35.0 -48.0 48.0] [coll7 25.3 35.0 132.0 228.0]]] [difference cheek7 [union flange [union [union [arm 134.0 82.0 90.0] [root4 126.0 134.0]] [union [arm 226.0 278.0 270.0] [root4 226.0 234.0]]]]]]]]
 
 ; ---- sleeve of a wrist motor: open toward the other joint, where nobody sees it, so it springs on. Drawn on J6, four alike
 [let gap6 [slab #[#[0.0 W6] #[-40.0 [- W6 57.1]] #[40.0 [- W6 57.1]]] -60.0 60.0]]
-[pub let sleeve [difference gap6 [difference [c6 28.55 -60.0 60.0] [c6 29.2 -26.0 24.5]]]]
+; on the plate's side it reaches over the plate's edge, where the band is open and no wire turns in
+[let over [intersection [union [sec6 166.0 218.0] [sec6 14.0 36.0]] [c6 29.2 -30.6 -25.0]]]
+[pub let sleeve [difference gap6 [difference [c6 28.55 -60.0 60.0] [union [c6 29.2 -26.0 24.5] over]]]]
 [root fore-shell "print"] [root [translate 0.0 -40.0 0.0 fore-lid] "print"] [root mid-shell "print"] [root [translate 0.0 -40.0 0.0 mid-lid] "print"] [root [translate 0.0 0.0 -30.0 end] "print"] [root [translate 90.0 0.0 0.0 sleeve] "print"]

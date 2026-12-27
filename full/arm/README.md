@@ -44,14 +44,14 @@ Peak stress in the exported part against yield: 480 MPa, everything is 7075 now.
 | (1.0, 0.8, 0.67, 0.5 mm) | upper-arm motor's full 36 N·m, twisting | 1.5 |
 | a1, elbow to forearm motor (0.5, 0.4 mm) | lowest of 5: full motor torques and 3 kg from every side, sideways and twisting also on the finer grid | 2.5 |
 | a2, forearm motor to wrist (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 2.6 |
-| a3, between the wrist motors (0.5, 0.375 mm) | bending, twisting, sideways | 1.6, 1.7, 1.9 |
+| a3, between the wrist motors (0.5, 0.375, 0.3 mm; sideways the first two) | bending, twisting, sideways | 1.7, 1.8, 1.7 |
 | a4, wrist to hand lock (0.5, 0.4 mm) | lowest of 3, 14 N·m each | 1.8 |
 
 **Bearing pin and bush, by hand:** about 870 N, 6 MPa on the plastic bush and 6 MPa bending in the journal. Far below what either can take.
 
 **The arm plates were redrawn too.** The first version fell to 1.2 on a 0.67 mm grid, at the sharp inside bend beside the upper-arm motor. Now that bend is rounded and the strip is 38 mm wide there instead of about 30. Sideways, grid by grid from coarse to fine: 1.94, 1.78, 1.93, 1.94, 1.65, 1.60. Air to the motor: 0.5 mm. All countersinks in this folder are now drawn as real 90 degree cones. They used to be flat steps, and a shop would have cut them that way. The other parts were calculated again with the cones. The elbow box has its new numbers in the table: twisting gives 2.67, 1.54, 2.16 and 1.87 from coarse to fine, the 1.54 is a single cell. The other parts stayed the same or got slightly better, and the table keeps their older numbers.
 
-**a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is 0.6 wider with a beveled edge. Outside nothing changed. Both motors have 0.5 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
+**a3 and a4 were redrawn.** On finer grids the first versions fell to 1.2 (a3, bending) and 1.6 (a4, still falling). Both had sharp inner corners. Now those are rounded, 7.5 and 4 mm, and a3's pocket round the second wrist motor is wider and ends in a round of radius 2. With only a bevel there bending and twisting kept falling on every finer grid (to 1.64 and 1.55). With the round they stay: bending 1.82, 1.73, 1.83, twisting 1.83, 1.86, 1.80. Later the corner that shows in the second wrist band got a curve of radius 20, and the back plate a round end. Both motors have 0.3 mm air or more, and over the whole wrist range the angles stay 2.9 mm apart.
 
 The elbow motor hangs on one plate only, so a sideways load at the hand with the forearm turned 90 degrees twists that plate. It is in the table.
 
@@ -108,10 +108,10 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 | `top.loon` | upper arm above the ring seam: shell, lid |
 | `upper.loon` | upper arm below the ring seam: shell, lid |
 | `elbow.loon` | shell, lid, strip over the top |
-| `wrist.loon` | forearm: shell, lid. Middle piece: shell, lid (two small pieces). End at the hand: one piece. Two motor sleeves, alike |
+| `wrist.loon` | forearm: shell, lid. Middle piece: shell, lid. End at the hand: one piece. Two motor sleeves, alike |
 
 - Shoulder, upper arm and elbow are drawn for the left arm, the right one is the mirror image. **Everything in `wrist.loon` is the same part on both arms,** turned 180 degrees like the metal a1 to a4.
-- Wall 1.8 mm, the motor sleeves 0.65: there is no more room beside a3 and a4. All pieces of one arm together about 380 cm³ of plastic.
+- Wall 1.8 mm, the motor sleeves 0.65: there is no more room beside a3 and a4. All pieces of one arm together about 385 cm³ of plastic.
 - **Screws, for plastic:** 3 M3x16 (upper arm 1, elbow 2), 4 M3x12 (forearm 2, middle 2), 3 M3x10 (top 2, shoulder 1). All on the side facing the body. The shoulder's sits inside the collar and is reached from the armpit with the arm raised.
 - **Putting it on:** the middle lid before the forearm's lid. The end goes on from below before the hand's lock is screwed to a4 and snaps over the edge of a4's floor. The top shell comes from outside and a little from above, its lower sides spring open by up to 9.5 mm each. The shoulder halves come last, from front and rear.
 - **The button hole** in the end, 4.6 mm, faces the body. A straight 4 mm pin goes 4.5 mm in and presses the lock's release button all the way, on both arms.
@@ -121,5 +121,5 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 - The wires have to lie flat, side by side, in the elbow's 3 mm slot. A round bundle doesn't fit.
 - **Checked on the exported files:** every piece closed and in one body, no overlap with metal, motors or each other. Shoulder from 12 inward to 145 out: 0.5 mm or more. Wrist 30 side to side and 70 at the palm: covers 0.4 mm or more, metal to motor sleeve 0.29.
 - **Not checked:** the motors' plugs inside the wrist, see [WIRES.md](WIRES.md).
-- a3's corner shows in the open band of the second wrist joint, on the outer side. It gets the color of the covers.
+- **The open bands at the wrist:** short collars close the slots beside the motor sleeves, 0.8 mm of air to the sleeve, and the lips turn inward instead of ending as a thin wall. On the outer side of the second band a3 stays visible: a curve around the motor in the color of the covers. The hand's lip has a slanted end there, so it clears a3 with the palm fully bent. Low at the rear of the second joint a small gap stays open, the wires turn in there.
 - `skin/` holds the approved shape as rings and slices, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.
