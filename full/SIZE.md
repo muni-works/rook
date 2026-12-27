@@ -137,7 +137,7 @@ Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin ab
 From the exported parts at the hardest moments of both walks, shoves included, each alloy with its own yield (7075: 435, 6061: 240). Below the thigh tube the parts touch only round their screws. The last 1 mm beside a clamped face or a screw's rim is left out: there the number belongs to the calculation, not to the part. If the two ankle motors carried nothing at all, the lowest spot, beside the box's top, would have 1.49.
 
 - **Two parts were changed because of the finer grids:** the shin block holds the knee tube further round, with 12 screws instead of 10 (the tube had fallen to 1.36). The shin sheets are 1 mm wider at the rear beside the box's top (1.48 before).
-- **For the shop:** the knee tube's twelve M4 countersinks are not drawn. True 90 degree cones from the inside, 8.4 across at the inner face. They are in the calculation. The thigh tube's eight M5 are drawn, from the outside.
+- **Countersinks are drawn as true 90 degree cones:** the knee tube's twelve M4 from the inside, 8.4 across at the inner face, the thigh tube's eight M5 from the outside.
 
 - **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
 - **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
