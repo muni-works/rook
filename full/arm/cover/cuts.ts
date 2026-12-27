@@ -1,6 +1,6 @@
 // writes skin/wrist_cuts.loon: the outlines that cut the wrist's skin at the two joints. Run by skins.sh.
 // Each joint: OWN = the side with the motor, body and one full round knuckle flowing into each other. OTH = the other side, body with one round cheek.
-// REAR-OWN, REAR-OTH: at the second joint the other side has a second cheek at the rear, a flat plate 0.6 behind the end of the knuckle, the wires lie inside. One body each, edges soft toward the skin
+// REAR-OWN, REAR-OTH: at the second joint the other side has a second cheek at the rear, a flat plate 1.0 behind the end of the knuckle and 0.5 from a3, the wires lie inside. One body each, edges soft toward the skin
 // Each has eight sets: seven for the soft edge, one 1.8 deep for the inside. A set = two bodies that overlap, one with the round part and one beside it, each as rings #[place along the joint's axis, points]
 import { writeFileSync } from "node:fs"
 const W6 = -426.5, W7 = -488.5, R = 33, GAP = 0.9, CHEEK = 25.6
@@ -63,4 +63,4 @@ function sets(name: string, f: F, w: number, up: number, kind: "own" | "oth", re
 const soft = (x: number): [number, number, number][] => [[-60, 2.4, 50], [-36.2, 2.4, 50], [-35.7, 1.5, 50], [-35.2, 0.85, 50], [-34.7, 0.4, 50], [-34.2, 0.1, 50], [-33.9, 0, 50], [x, 0, 50]]
 writeFileSync(new URL("skin/wrist_cuts.loon", import.meta.url), "; the wrist's cuts at both joints, written by full/arm/cover/cuts.ts. Eight sets each, a set = two bodies as rings #[place #[points]]\n" +
   sets("OWN6", own(18), W6, 1, "own") + sets("OTH6", oth(18), W6, -1, "oth") + sets("OWN7", own(38), W7, 1, "own") + sets("OTH7", oth(38), W7, -1, "oth") +
-  sets("REAR-OWN", own(38), W7, 1, "own", soft(-32.5)) + sets("REAR-OTH", oth(38), W7, -1, "oth", soft(-33.1)))
+  sets("REAR-OWN", own(38), W7, 1, "own", soft(-32.5)) + sets("REAR-OTH", oth(38), W7, -1, "oth", soft(-33.5)))
