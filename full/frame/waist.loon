@@ -38,6 +38,7 @@
 [let arc [fn [cu cv r a0 a1 n] [map [fn [k] [let a [* D2R [+ a0 [* [- a1 a0] [/ [* 1.0 k] n]]]]] #[[+ cu [* r [cos a]]] [+ cv [* r [sin a]]]]] [range 0 [+ n 1]]]]]
 [let polar [fn [n r a0] [map [fn [k] [let a [* D2R [+ a0 [* k [/ 360.0 n]]]]] #[[* r [cos a]] [* r [sin a]]]] [range 0 n]]]]
 [let at-z [fn [pts r z0 z1] [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] r z0 z1]] pts]]]]
+[let polar1x [fn [r a] #[[* r [cos [* D2R a]]] [* r [sin [* D2R a]]]]]]
 [let up [fn [o] [translate 0.0 0.0 Z_F o]]]   ; own frame of the turning parts: z = 0 at the motor's face
 
 ; ---- saddle, front one. A sector of a tube round the pelvis tube, and a flat upright for the cage's finger
@@ -62,16 +63,19 @@
   [intersection [tube-bit F_I F_O [- 971.0 Z_F] 1.8] [bx -60.0 -15.0 -90.0 60.0 15.0 5.0]]
   [intersection [tube-bit 53.9 [- F_O 0.2] -12.0 2.2] [kx-ext #[#[-13.0 -14.0] #[13.0 -14.0] #[17.0 -7.0] #[24.0 -1.0] #[24.0 5.0] #[-24.0 5.0] #[-24.0 -1.0] #[-17.0 -7.0]] -60.0 60.0]]
   [intersection [tube-bit 53.0 55.0 0.4 8.0] [bx -60.0 -22.5 -1.0 60.0 22.5 10.0]]]]]
-[let waist-cage [up [pipe [cz 53.8 0.0 14.0]
+; keeper's eight M2.5: none in front, where the outside is closest, and clear of the RS03's screw heads. Round them the rim is wider than in front
+[let keep-spots [flatten [map [fn [a] #[[polar1x 51.85 a] [polar1x 51.85 [- 0.0 a]]]] #[33.0 78.0 123.0 168.0]]]]
+[let wide [fn [r r1 z0 z1] [union [cz r z0 z1] [intersection [cz r1 z0 z1] [bx -60.0 -60.0 [- z0 1.0] 48.0 60.0 [+ z1 1.0]]]]]]
+[let waist-cage [up [pipe [wide 53.8 54.4 0.0 14.0]
   [difference [cz 50.0 4.0 15.0]]
   [difference [cz 43.2 2.5 5.0]]
   [difference [cz 35.05 -1.0 3.0]]
   [difference [at-z RS03_FRONT_PTS 2.25 -1.0 5.0]]
   [difference [at-z RS03_FRONT_PTS 3.7 1.1 15.0]]   ; M4 low cap screws, head 7 wide and 2.8 high. They go in past the bearing's seat
-  [difference [at-z [polar 8 51.85 0.0] 1.0 6.0 15.0]]
+  [difference [at-z keep-spots 1.0 6.0 15.0]]
   [union fingers]
   [difference [fold-u [map [fn [p] [kx [nth p 0] [- [nth p 1] Z_F] 2.75 -60.0 60.0 24]] finger-spots]]]]]]
-[let waist-keeper [up [pipe [cz 53.6 14.0 15.5] [difference [cz 46.5 13.0 16.0]] [difference [at-z [polar 8 51.85 0.0] 1.35 13.0 16.0]]]]]
+[let waist-keeper [up [pipe [wide 53.6 54.3 14.0 15.5] [difference [cz 46.5 13.0 16.0]] [difference [at-z keep-spots 1.35 13.0 16.0]]]]]
 
 ; ---- between motor and hub
 [let waist-spacer [up [pipe [cz 21.5 2.5 5.0] [difference [cz 7.0 2.0 6.0]] [difference [at-z RS03_OUT_PTS 2.25 2.0 6.0]]]]]
