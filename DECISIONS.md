@@ -11,7 +11,7 @@
 | Date | Decision | Who | Why |
 |---|---|---|---|
 | 2026-12-27 | **rook full's battery is charged inside the robot.** No quick swap, no hatch. For repairs it comes out forward, after the cover and the front sheet with its screws. Where the charging socket shows on the outside is still open, with a picture | Cam | yes |
-| 2026-12-27 | **rook full charges over USB-C, "fast default charge".** Wireless "through to feet if we can swing it" is **open** until a page on paper says whether it works | Cam | "Usbc fast default charge, and wireless charging through to feet if we can swing it" |
+| 2026-12-27 | **rook full charges over USB-C, "fast default charge".** Wireless "through to feet if we can swing it" is **open**, the page on paper is [full/WIRELESS.md](full/WIRELESS.md): works with compromises | Cam | "Usbc fast default charge, and wireless charging through to feet if we can swing it" |
 | 2026-12-27 | **rook full's shoulder cover opens along a thin line:** a front and a rear half that meet on top | Cam | yes to the picture |
 | 2026-12-26 | **rook full's shoulder: a round cap that ends flush, with one thin seam.** The arm goes 145 degrees out and 12 inward. Bracket and arm plates are milled for it | Cam | clean look |
 | 2026-12-26 | **rook full's elbow and arm covers: thin ring seams,** an 8 mm slot for the plate on the outside, a 3 mm slot for the wires on the body side. The elbow bends to 120 degrees, with a soft hollow above it | Cam | |

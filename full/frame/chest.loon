@@ -3,6 +3,8 @@
 ; chest.loon -- rook full, chest frame, from the yoke of waist.loon up to the shoulder plates. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
 ; PARTS  lean-plate      2x  left and mirrored, 7075 sheet 4, laser cut. Hold the lean motors by their rear rings, yoke below and beam on top between them
+;        lean-bar-front  1x  7075 bar 10.5 x 22.3. Between the lean plates in front of the motors, 4x M4 from each side: makes the two plates a box. Goes in last
+;        lean-bar-back   1x  the same behind, one M4 from each side
 ;        chest-beam      1x  7075 bar. Between the lean plates' top edges, the floor is screwed down on it
 ;        chest-floor     1x  7075 sheet 3, laser cut. The battery stands on it
 ;        chest-crossbar  2x  7075 bar 10 x 23. Bolted across the beam's ends, 4x M5 each: they carry the sideways load. Under the floor's front and back edge, front and back sheet are screwed on
@@ -41,17 +43,21 @@
 [let yoke-spots #[#[-20.0 1125.0] #[-24.0 1138.0] #[0.0 1138.0] #[20.0 1125.0] #[24.0 1138.0]]]   ; waist.loon
 [let beam-spots #[#[-70.0 1245.0] #[-58.0 1251.0] #[14.0 1245.0] #[32.0 1245.0] #[50.0 1245.0]]]   ; from the sides, clear of the motors
 [let end-spots #[#[-7.0 1239.0] #[-7.0 1251.0] #[7.0 1239.0] #[7.0 1251.0]]]                       ; M5 through the crossbars into the beam's ends
+[let bar-spots #[#[34.0 1156.0] #[34.0 1167.0] #[34.0 1217.0] #[34.0 1227.0] #[-77.7 1223.7]]]      ; the first four outside the motor's rim: the front bar goes in last, after the second motor's screws
 [let lean-plate-left [pipe
   [ext-y #[#[-35.0 1118.3] #[35.0 1118.3] #[39.0 1130.0] #[39.0 1233.6] #[57.8 1233.6] #[57.8 1256.4] #[-74.8 1256.4] #[-74.8 1232.0] #[-84.0 1230.0] #[-84.0 1175.0]] Y_I Y_R]
   [holes [ky X_L Z_L 47.5 0.0 20.0 128]]
   [holes [fold-u [map [fn [p] [ky [+ X_L [nth p 0]] [+ Z_L [nth p 1]] 2.25 0.0 20.0 24]] RS04_BACK_PTS]]]
   [holes [translate X_L 0.0 Z_L [rotate 0.0 -216.0 0.0 [bx 40.0 5.0 -8.5 90.0 20.0 8.5]]]]    ; the motor's plug
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.75 0.0 20.0 24]] yoke-spots]]]
-  [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.25 0.0 20.0 24]] beam-spots]]]
+  [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.25 0.0 20.0 24]] [concat beam-spots bar-spots]]]]
   [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 5.3]] yoke-spots]]]            ; M5 and M4 countersunk, flush: the motor lies right on them
-  [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 4.3]] beam-spots]]]]]
+  [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 4.3]] [concat beam-spots bar-spots]]]]]]
 [let lean-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-plate-left]]
 [let top-spots #[-46.0 -24.0 2.0 38.0]]                 ; from the floor
+[let bar-holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 1.65 -20.0 20.0 24]] bar-spots]]]
+[let lean-bar-front [pipe [bx 28.5 [- 0.05 Y_I] 1150.0 38.95 [- Y_I 0.05] 1232.0] [holes bar-holes]]]
+[let lean-bar-back [pipe [bx -83.5 [- 0.05 Y_I] 1217.0 -72.0 [- Y_I 0.05] 1230.0] [holes bar-holes]]]
 [let chest-beam [pipe [ext-y #[#[-74.8 1233.5] #[-57.0 1233.5] #[-53.0 1243.6] #[-2.0 1243.6] #[2.0 1233.5] #[57.8 1233.5] #[57.8 1256.45] #[-74.8 1256.45]] [- 0.0 Y_I] Y_I]
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 1.65 -20.0 20.0 24]] beam-spots]]]
   [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 -90.0 -61.0 24]] end-spots]]]
