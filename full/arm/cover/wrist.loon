@@ -7,7 +7,7 @@
 ; GOES ON forearm shell from outside, before a3 is screwed to the first wrist motor. Middle shell from outside, before a4 is screwed to the second. Then the middle lid from the body's side, then the forearm's lid. End: from below, before the lock's arm half is screwed on. Its two hooks snap over the edge of a4's floor, the lock's rim holds it from below
 ; HOLDS   M3x12 screws for plastic from the body's side: two on the forearm (x 27.5 and -27.5, z -401), one on the middle (x 30.5, z -452). The middle lid's rear edge snaps in
 ; SITS    round openings on the front ends of both motors, small pads on the angles a2 and a3
-; WIRES   leave each knuckle through a slot beside its flat end, 2.4 wide, out of sight while the wrist is straight
+; WIRES   leave each knuckle through a slot beside its flat end, 3.1 and 3.7 wide with rounded edges, out of sight while the wrist is straight
 ; BUTTON  4.6 hole in the end, on the side facing the body: a pin through it presses the lock's release button
 ; PRINT   PETG or ASA
 [use full.arm.cover.skin.wrist_out [WRIST-OUT]] [use full.arm.cover.skin.wrist_in [WRIST-IN]] [use full.arm.cover.skin.wrist_t16 [WRIST-T16]] [use full.arm.cover.skin.wrist_500 [WRIST-500]]
@@ -33,13 +33,18 @@
 [let above [bx -60.0 60.0 -60.0 60.0 -451.1 -380.0]] [let below [bx -60.0 60.0 -60.0 60.0 -545.0 -465.1]] [let between [bx -60.0 60.0 -60.0 60.0 -465.1 -451.1]]
 [let shellside [bx -60.0 60.0 -21.9 60.0 -600.0 -300.0]] [let lidside [bx -60.0 60.0 -60.0 -22.1 -600.0 -300.0]]
 [let rod [fn [x z r y0 y1] [translate x 0.0 z [cyy r y0 y1]]]]
+; a wires' slot through a round knuckle's rim (r 31.2 to 33), from a to b along the joint's axis. Drawn along z. Edges at b (inside) rounded, radius 0.7 in two steps, at a (toward the skin) only beveled 0.35: the skin is thin there
+[let cn [fn [r0 r1 z h] [translate 0.0 0.0 z [cone r0 r1 h]]]] [let cl [fn [r z h] [translate 0.0 0.0 z [cylinder-n r h 96]]]]
+[let round-up [fn [z] [union [difference [union [cn 32.3 32.795 [- z 0.01] 0.215] [cn 32.795 33.02 [+ z 0.205] 0.6]] [cl 34.0 [- z 0.005] 0.7]] [union [cn 31.9 31.405 [- z 0.01] 0.215] [cn 31.405 31.18 [+ z 0.205] 0.5]]]]]
+[let bevel [union [difference [cn 32.65 33.02 -0.01 0.37] [cl 34.0 -0.005 0.36]] [cn 31.55 31.18 -0.01 0.37]]]
+[let wslot [fn [a b] [difference [cl 29.0 [- a 3.0] [+ [- b a] 6.0]] [union [cl 34.0 a [- b a]] [union [round-up b] [translate 0.0 0.0 a [rotate 180.0 0.0 0.0 bevel]]]]]]]
 ; a sector seen along a joint's axis, a0 to a1 in degrees: 0 = toward the front (first joint) or outside (second), 90 = up
 [let sec6 [fn [a0 a1] [slab [flatten #[#[#[0.0 W6]] [arc 0.0 W6 60.0 a0 a1 24]]] -60.0 60.0]]] [let sec7 [fn [a0 a1] [bar [flatten #[#[#[0.0 W7]] [arc 0.0 W7 60.0 a0 a1 24]]] -60.0 60.0]]]
 
 ; ---- forearm ----
 [let fore-in [intersection IN [cut-y [nth OWN6 7]]]]
 ; the wires' slot, the front end of the first wrist motor, the lower end of the forearm motor that turns in here
-[let fore-open [union [union [c6 29.2 20.0 26.0] [cyz 29.2 -393.2 -385.0]] [intersection [sec6 200.0 284.0] [difference [c6 30.5 -60.0 60.0] [c6 34.0 -33.6 -31.1]]]]]
+[let fore-open [union [union [c6 29.2 20.0 26.0] [cyz 29.2 -393.2 -385.0]] [intersection [sec6 212.0 298.0] [translate 0.0 0.0 W6 [rotate -90.0 0.0 0.0 [wslot -32.3 -29.2]]]]]]
 [let fore [difference [union fore-in fore-open] [soft [fn [i] [cut-y [nth OWN6 i]]]]]]
 [let fposts [fn [r y0 y1] [intersection T16S [both [fn [s] [union [rod [* s 27.5] -401.0 r y0 y1] [scale s 1.0 1.0 [bx 27.5 50.0 y0 y1 -402.5 -399.5]]]]]]]]
 [let fholes [fn [r y0 y1] [both [fn [s] [rod [* s 27.5] -401.0 r y0 y1]]]]]
@@ -53,10 +58,10 @@
 ; rooms cut from inside stop 1.2 under the second joint's cut
 [let UNDER7 [cut-x [nth OWN7 5]]]
 ; open toward the first joint: a rim of 5 stays all round. Behind the cheek for a3, at the corners for a3 and the wires
-[let mid-open6 [union [intersection IN [union [c6 31.2 25.0 60.0] [intersection UNDER7 [union [bx -31.6 19.0 13.0 31.2 -475.0 -441.0] [bx -31.0 -5.0 -33.5 -30.0 -475.0 -442.0]]]]] [intersection IN5 [c6 37.0 -60.0 27.5]]]]
+[let mid-open6 [union [intersection IN [union [c6 31.2 25.0 60.0] [intersection UNDER7 [union [bx -31.6 19.0 13.0 31.2 -475.0 -441.0] [bx -31.0 -5.0 -33.5 -29.3 -475.0 -442.0]]]]] [intersection IN5 [c6 37.0 -60.0 27.5]]]]
 ; the second motor's front end, the wires' slot, the wires' room under a thinner wall
-[let mid-open7 [union [c7 29.2 20.0 26.0] [union [intersection [sec7 217.0 323.0] [difference [c7 30.5 -60.0 60.0] [c7 34.0 -33.0 -30.8]]]
-  [intersection [intersection IN12 UNDER7] [union [bx -32.95 -30.0 -26.0 26.0 -514.0 -458.0] [bx -33.4 -28.0 0.0 31.2 -480.0 -438.0]]]]]]
+[let mid-open7 [union [c7 29.2 20.0 26.0] [union [intersection [sec7 217.0 323.0] [translate 0.0 0.0 W7 [rotate 0.0 90.0 0.0 [wslot -32.0 -28.3]]]]
+  [intersection [intersection IN12 UNDER7] [union [bx -34.4 -30.0 -26.0 26.0 -519.3 -458.0] [union [bx -33.4 -28.0 0.0 31.2 -480.0 -438.0] [bx -31.0 4.0 -33.5 -24.0 -475.0 -455.0]]]]]]]
 ; inside, the strip above the knuckle goes with the lid too: the motor passes there when the shell goes on
 [let knuckle [fn [g] [union [intersection [c7 [+ 34.0 g] [- -30.9 g] [+ 25.0 g]] [bx -60.0 60.0 -60.0 60.0 -560.0 [+ -458.2 g]]] [bx [- -30.9 g] [+ 25.0 g] -22.0 0.0 -490.0 [+ -458.2 g]]]]]
 [let mshell [union [difference [knuckle 0.15] shellside] [bx -60.0 60.0 0.1 60.0 -600.0 -300.0]]]
@@ -73,7 +78,7 @@
 [let mpads [intersection T16S [bx -9.0 -5.0 30.35 40.0 -440.0 -436.0]]]
 [let bite6 [c6 34.2 -60.0 25.6]]
 ; a3 comes close at the rear outer corner, thinner wall there
-[let a3-room [intersection [intersection IN12 UNDER7] [union [bx -40.0 -23.0 -22.5 40.0 -496.0 -437.3] [intersection [c6 31.6 25.3 40.0] [bx -40.0 -26.0 25.3 40.0 -440.0 -430.0]]]]]
+[let a3-room [union [intersection IN [bx -40.0 -23.0 -22.5 40.0 -451.6 -440.4]] [intersection [intersection IN12 UNDER7] [union [union [bx -40.0 -23.0 -14.0 40.0 -496.0 -441.0] [bx -40.0 -23.0 -22.5 40.0 -496.0 -451.5]] [union [union [bx -30.3 -23.0 25.3 40.0 -439.1 -435.4] [bx -31.0 -23.0 25.3 40.0 -440.5 -439.0]] [intersection [c6 31.3 25.3 40.0] [bx -40.0 -14.0 25.3 40.0 -441.1 -422.0]]]]]]]
 [pub let mid-shell [difference [union [union a3-room [nose 0.25]] [mholes 1.25 -30.0 -14.8]] [union [intersection mshell mid] [union [difference bite6 [mposts 3.6 -21.9 -14.0]] mpads]]]]
 [pub let mid-lid [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [intersection mlid mid] [union tongue [intersection lidside [difference bite6 [mposts 4.0 -40.0 -22.1]]]]]]]
 
@@ -81,8 +86,8 @@
 [let LK 31.15]
 [let bite7 [c7 34.2 -60.0 25.6]]
 ; open toward the joint as above. The cheek has a closed face toward the knuckle, with a slot for a4, whose round head fills it at the top
-[let end-in [intersection [bx -60.0 60.0 -60.0 60.0 -525.5 -440.0] [union [intersection IN [union [cut-x [nth OTH7 7]] [union [bx 25.0 30.35 -18.45 18.45 -540.0 -440.0] [bx -33.0 -30.5 -30.0 30.0 -530.0 -500.0]]]] [intersection IN5 [c7 37.0 -60.0 25.95]]]]]
-[let hollow [union end-in [union [intersection IN [bx -60.0 60.0 -60.0 60.0 -527.15 -525.4]] [cyz LK -568.5 -526.8]]]]
+[let end-in [intersection [bx -60.0 60.0 -60.0 60.0 -525.5 -440.0] [union [intersection IN [union [cut-x [nth OTH7 7]] [bx 25.0 30.35 -18.45 18.45 -540.0 -440.0]]] [union [intersection IN5 [c7 37.0 -60.0 25.95]] [intersection IN [bx -33.5 -27.0 -16.0 16.0 -524.7 -500.0]]]]]]
+[let hollow [union end-in [union [intersection IN [bx -60.0 60.0 -60.0 60.0 -526.95 -525.4]] [cyz LK -568.5 -526.8]]]]
 [let ewall [intersection [bx -60.0 60.0 -60.0 60.0 -537.3 -440.0] [difference hollow [soft [fn [i] [cut-x [nth OTH7 i]]]]]]]
 ; flange between a4's floor and the lock's rim
 ; part of a ring, r0 to r1, from angle a0 to a1 (from the front toward the outside)

@@ -13,13 +13,17 @@
 | Upper arm turn (150 each way) | hairpin below the motor ring, round the elbow plates | 185 | 14 | yes |
 | Elbow (14 back to 125) | flat across the back of the motor | 90 to 110 | 15 | yes, up to 1.8 thick: 2.9 mm gap |
 | Forearm turn (150 each way) | hairpin round the motor | 145 | 9 | yes |
-| Wrist, side to side (30 each way) | flat across, on the body side, out through a 2.4 mm slot beside the round knuckle | about 60 | 12.6 with the arm straight | yes, up to 1.8 thick |
-| Wrist, palm (70 each way) | flat across, on the rear side, out through the same kind of slot | about 60 to 78 | 9 | yes, up to 1.8 thick |
+| Wrist, side to side (30 each way) | flat across, on the body side, out through a slot beside the round knuckle | 72 | 25 | yes, up to 1.8 thick |
+| Wrist, palm (70 each way) | flat across, on the rear side, out through the same kind of slot. **Reaches 45 each way only** | 61 | 16 | yes, up to 1.8 thick |
 
 The wrist angles are the approved ones.
 
-**Checked:** the bundle's middle line with the arm hanging straight, from the second shoulder joint to the lock, against all exported parts and motors. It goes through everywhere. The tightest places are the two wrist slots: 0.97 mm from the middle line to the plastic, so a pair 1.8 thick has less than 0.1 of air on each side there. Widen the slot if real wire rubs.
+**Checked:** the bundle's middle line with the arm hanging straight, from the second shoulder joint to the lock, against all exported parts and motors. It goes through everywhere. The tightest place is behind the palm motor, between a3 and the cover: 2.3 mm for wires of at most 1.8, so about 0.2 on each side. More would need a thinner a3 or a bulge outside.
 
-**Not checked:** the wrist's wires with the wrist bent, in the new shape (its lengths are the old ones plus 4 mm), the whole path with the joints bent (each joint was calculated by itself; only the piece past the second shoulder motor was swung through, it keeps 12 mm), the path from the chest to the first joint, how the wires are held, and the plugs. Plug sizes come from a drawing: 5.8 mm stick out of the small motors, and the wires need about 5 mm more to turn, so in the wrist they have to leave sideways.
+**The wrist bent, calculated as an elastic line of fixed length:** side to side it works over the full 30 each way. The palm works to 45 each way. Beyond that the wires run into the end of their slot: the slot can only be about 53 degrees long to each side without showing while the wrist is straight, and the bundle needs 5 of them. Both joints together change nothing, because the wires are held on the middle piece in between. Checked in 3D against the exported parts at 0, 15 and 30 side to side and 0, 25 and 45 at the palm, both ways: 0.4 mm of air or more on each side in the slots, 0.35 beside a2, 0.2 to 0.3 behind the palm motor.
+
+**Plugs in the wrist:** the small motors have two sockets, opposite each other, facing outward. With the plug pushed in it stands 5.8 out of the motor and the wires need about 5 more to turn. Straight up, down or sideways that hits a cover or an angle, in every quarter turn. So the screw holes on the motors' backs are turned in a2 and a3: the plug of the first wrist motor points up and to the rear, 120 degrees from the front, and passes a notch in a2's edge. The palm motor's points up toward the body, 125 degrees from outside. Checked with a block of 12.3 x 5.2 and 0.3 of air all round, wires' first bend included: the first motor's is clear, at the palm motor only the outermost corner of the bend, 10 mm out, touches the forearm cover, so its wires have to turn a little sooner there. **Open:** the maker's drawing of the plug can't be read online. 12.3 wide and 11.8 long are a shop's figures, 5.2 thick is the socket in the motor maker's 3D file. Measure a real one.
+
+**Not checked:** the whole path with the joints bent (each joint was calculated by itself; only the piece past the second shoulder motor was swung through, it keeps 12 mm), the path from the chest to the first joint, how the wires are held, and the plugs outside the wrist.
 
 **The covers need seams for this:** a thin ring at the upper arm turn (about 115 mm below the shoulder) and one at the forearm turn (about 388 mm below), plus a slot in the elbow cover's rim on the body side where the wire crosses.

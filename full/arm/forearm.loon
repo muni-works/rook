@@ -7,13 +7,15 @@
 ; SCREWS    a1: 6x M4x14 countersunk + 3 pins 4 mm through 6 mm of spacer into J4, 4 go in (4.7 is all there is, LONGER ONES BLOCK THE MOTOR). 4x M3x8 countersunk into J5's back, 3.5 go in (4 there)
 ;           a2: 6x M3x8 countersunk + 3 pins 3 mm into J5, 4 go in (5 there). 4x M3x8 countersunk into J6's back, 3.5 go in      a3: 6x M3x8 countersunk + 3 pins 3 mm into J6, 3.5 go in. 4x M3x8 countersunk into J7's back, 3.5 go in
 ;           a4: 6x M3x8 countersunk + 3 pins 3 mm into J7. Lock: 6x M3 from the hand's side into threads here, 4.5 deep
-[use shared.robstride [RS06_OUT_PTS RS06_PIN_PTS RS00_OUT_PTS RS00_PIN_PTS RS00_BACK_PTS]]
+[use shared.robstride [RS06_OUT_PTS RS06_PIN_PTS RS00_OUT_PTS RS00_PIN_PTS RS00_BACK_PTS ring-pts]]
 [use full.arm.lib [arc flat bar slab cyx cyy hx hy hz kx ky kz]]
 [let at [fn [z o] [translate 0.0 0.0 z o]]]
 ; room for a motor, its rim rounded like the cutter: radius c. Open end at y0 / x0, the rim lies at y1 / x1
 [let rim [fn [r c l] [union [cylinder-n r [- l c] 96] [union [translate 0.0 0.0 [- l c] [cone r [- r [* 0.293 c]] [* 0.707 c]]] [translate 0.0 0.0 [- l [* 0.293 c]] [cone [- r [* 0.293 c]] [- r c] [* 0.293 c]]]]]]]
 [let rim-y [fn [r c y0 y1] [translate 0.0 y0 0.0 [rotate -90.0 0.0 0.0 [rim r c [- y1 y0]]]]]]
 [let rim-x [fn [r c x0 x1] [translate x0 0.0 0.0 [rotate 0.0 90.0 0.0 [rim r c [- x1 x0]]]]]]
+; the back screws of both wrist motors, turned so that the plug has room: J6's points diagonally up to the rear (120 degrees from the front), J7's up toward the body (125 degrees from outside)
+[let J6_BACK [ring-pts 4 19.0 75.0 90.0]] [let J7_BACK [ring-pts 4 19.0 80.0 90.0]]
 [let E -291.0] [let W6 -426.5] [let W7 -488.5]
 
 ; ---- a1: hub y 27 to 31, floor z -336.5 to -341, inside corner radius 2.5. Heads only 8.0 here: 8.4 would leave no wall to the pin holes
@@ -28,7 +30,9 @@
 [let a2-roof [flat [flatten #[[arc 0.0 0.0 18.0 0.0 180.0 40] #[#[-20.0 -8.0] #[-20.0 -30.75] #[20.0 -30.75] #[20.0 -8.0]]]] -397.0 -393.0]]
 [let a2-side [slab [flatten #[[arc 0.0 W6 24.0 180.0 360.0 48] #[#[20.0 -393.0] #[-20.0 -393.0]]]] -30.75 -26.25]]
 [let out3z [fn [z0 z1 zh0 zh1] [union [union [hz RS00_OUT_PTS 3.4 z0 z1] [hz RS00_PIN_PTS 3.0 z0 z1]] [kz RS00_OUT_PTS 3.4 6.4 zh0 zh1]]]]
-[let a2-cuts [union [out3z -400.0 -390.0 -395.4 -400.0] [at W6 [union [hy RS00_BACK_PTS 3.4 -40.0 -20.0] [ky RS00_BACK_PTS 3.4 6.4 -29.15 -40.0]]]]]
+; a notch in the roof's edge for J6's plug, corners rounded, radius 3
+[let a2-plug [flat [flatten #[#[#[-30.0 -23.4]] [arc -11.0 -20.4 3.0 -90.0 0.0 6] [arc -11.0 -19.6 3.0 0.0 90.0 6] #[#[-30.0 -16.6]]]] -400.0 -390.0]]
+[let a2-cuts [union [union a2-plug [out3z -400.0 -390.0 -395.4 -400.0]] [at W6 [union [hy J6_BACK 3.4 -40.0 -20.0] [ky J6_BACK 3.4 6.4 -29.15 -40.0]]]]]
 [pub let a2 [difference a2-cuts [union a2-roof a2-side]]]
 
 ; ---- a3: side y 25.75 to 30.25 on J6, plate x -30.75 to -26.25 on J7's back, the corner between them filled as far as both round knuckles of the covers allow
@@ -40,7 +44,7 @@
 [let a3-pad2 [union [slab #[#[-32.0 -425.0] #[-17.5 -429.0] #[-17.5 -445.0] #[-12.0 -456.0] #[-12.0 -466.0] #[-32.0 -466.0]] 29.0 30.983] [union [slab #[#[-32.0 -425.8] #[-18.3 -429.8] #[-18.3 -445.0] #[-12.8 -456.0] #[-12.8 -466.0] #[-32.0 -466.0]] 29.0 31.717] [slab #[#[-32.0 -426.6] #[-19.1 -430.6] #[-19.1 -445.0] #[-13.6 -456.0] #[-13.6 -466.0] #[-32.0 -466.0]] 29.0 32.45]]]]
 ; rib over J7's motor: spreads the corner's load over the whole plate. Both rooms are cut out of it
 [let a3-rib [bar #[#[-12.0 -443.0] #[20.0 -443.0] #[20.0 -468.5] #[-12.0 -468.5]] -29.0 -14.0]]
-[let a3-cuts [union [at W6 [union [union [hy RS00_OUT_PTS 3.4 20.0 40.0] [hy RS00_PIN_PTS 3.0 20.0 40.0]] [ky RS00_OUT_PTS 3.4 6.4 28.65 40.0]]] [at W7 [union [hx RS00_BACK_PTS 3.4 -40.0 -20.0] [kx RS00_BACK_PTS 3.4 6.4 -29.15 -40.0]]]]]
+[let a3-cuts [union [at W6 [union [union [hy RS00_OUT_PTS 3.4 20.0 40.0] [hy RS00_PIN_PTS 3.0 20.0 40.0]] [ky RS00_OUT_PTS 3.4 6.4 28.65 40.0]]] [at W7 [union [hx J7_BACK 3.4 -40.0 -20.0] [kx J7_BACK 3.4 6.4 -29.15 -40.0]]]]]
 ; inner corner rounded, radius 7.5
 [let a3-bev [flat [flatten #[#[#[-18.75 19.5] #[-27.0 19.5] #[-27.0 11.5]] [arc -18.75 11.5 7.5 180.0 90.0 6]]] -476.0 -453.0]]
 [let a3-fill [union [bar #[#[19.0 -476.0] #[29.0 -476.0] #[29.0 -432.0] #[25.75 -432.0] #[19.0 -441.0]] -30.75 6.0] a3-bev]]
@@ -56,8 +60,10 @@
 [let a3-room6 [translate 0.0 -40.0 0.0 [rotate -90.0 0.0 0.0 [union [union [union [union [union [union [cylinder-n 34.0 61.7 96] [translate 0.0 0.0 61.700 [cone 34.000 33.864 1.035]]] [translate 0.0 0.0 62.735 [cone 33.864 33.464 0.965]]] [translate 0.0 0.0 63.700 [cone 33.464 32.828 0.828]]] [translate 0.0 0.0 64.528 [cone 32.828 32.000 0.636]]] [translate 0.0 0.0 65.164 [cone 32.000 31.035 0.400]]] [translate 0.0 0.0 65.564 [cone 31.035 30.000 0.136]]]]]]
 ; under the round cheek at J6: circle 31, a round of 5, then a line falling at 17.9 degrees
 [let a3-cheek [slab [flatten #[#[#[-51.943 -447.863]] [arc -34.447 -436.958 5.0 -72.1 16.888 8] [arc 0.0 W6 31.0 196.888 120.0 40] #[#[-18.0 -390.0] #[-51.943 -390.0]]]] 10.0 40.0]]
+; lower edge behind J7 beveled, 1 deep over 1.6, for the wires to the hand
+[let a3-wires [intersection [bar #[#[-40.0 -530.0] #[40.0 -530.0] #[40.0 -497.0] #[-40.0 -497.0]] -30.76 -29.0] [difference [translate -30.8 0.0 W7 [rotate 0.0 90.0 0.0 [cone 22.32 25.2 1.8]]] [at W7 [cyx 60.0 -30.76 -29.0]]]]]
 ; the order of the cuts matters for a clean STEP file
-[pub let a3 [difference a3-cuts [difference a3-edge [difference [at W7 [cyx 31.8 -23.25 12.0]] [difference [at W6 a3-room6] [difference a3-off [difference a3-run [difference a3-cheek [difference a3-knuckle [union a3-pad2 [union a3-pad [union a3-rib [union a3-fill [union a3-side a3-back]]]]]]]]]]]]]]
+[pub let a3 [difference [union a3-cuts a3-wires] [difference a3-edge [difference [at W7 [cyx 31.8 -23.25 12.0]] [difference [at W6 a3-room6] [difference a3-off [difference a3-run [difference a3-cheek [difference a3-knuckle [union a3-pad2 [union a3-pad [union a3-rib [union a3-fill [union a3-side a3-back]]]]]]]]]]]]]]
 
 ; ---- a4: side x 25.75 to 29.75 on J7, its round head (radius 32.6) fills the opening in the end cover's cheek, floor z -522.5 to -527.0 for the lock
 [let a4-side [bar [flatten #[[arc 0.0 W7 32.6 57.533 122.467 24] #[#[-17.5 -527.0] #[17.5 -527.0]]]] 25.75 29.75]]
