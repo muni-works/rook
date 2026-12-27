@@ -472,7 +472,7 @@ Goal 15 Hz. With 2 kg moving at the head's middle, more than the 1.5 kg assumed 
 ## Covers of chest, waist, pelvis and hips
 ![Closed from front and behind, and the pieces apart](look/torso-covers.jpg)
 
-Printed, PETG or ASA in the robot's color, 1.8 mm wall. Files in [`body/cover/`](body/cover/), the outside comes straight from the approved shape. **Not measured yet, nothing may be printed.** Snap forces, the fabric and its folds are guesses until a real part exists. The picture is from before the pelvis' top edge was cut straight.
+Printed, PETG or ASA in the robot's color, 1.8 mm wall. Files in [`body/cover/`](body/cover/), the outside comes straight from the approved shape. **Not measured yet, nothing may be printed.** Snap forces, the fabric and its folds are guesses until a real part exists.
 
 | Piece | cm³ | Held by | Least air to metal, mm |
 |---|---:|---|---:|
