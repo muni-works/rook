@@ -5,7 +5,7 @@
 [let y-out [fn [y z o] [translate 0.0 y z [rotate -90.0 0.0 0.0 o]]]]
 [let j5m [translate 0.0 0.0 -392.1 [rotate 180.0 0.0 0.0 rs00-body]]]
 [let j6m [y-out 24.75 -426.5 rs00-body]]
-[let j7m [translate 0.0 0.0 -484.5 [on-x 24.75 rs00-body]]]
+[let j7m [translate 0.0 0.0 -488.5 [on-x 24.75 rs00-body]]]
 ; colours for looking: light = flat 7075, sand = milled 7075, dark = motors
 [material "al7075" 0.80 0.81 0.83 0.9 0.28] [material "al7075m" 0.78 0.62 0.40 0.85 0.3] [material "motor" 0.05 0.05 0.055 0.3 0.45]
 [root brk-asm "al7075m"] [root plates "al7075m"] [root leg "al7075"] [root back "al7075"] [root blocks "al7075"]
