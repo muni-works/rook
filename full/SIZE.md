@@ -515,9 +515,9 @@ Printed, PETG or ASA in the robot's color, 1.8 mm wall. Files in [`body/cover/`]
 |---|---:|---|---:|
 | Chest front, rear | 263, 279 | four snap tongues per side, two M3x12 under the neck's edge | 1.6 |
 | Cap of the charging plug | 1 | snaps in, fingernail notch | 0.2 to the shell |
-| Waist: ring below, collar above in two halves | 26, 15, 18 | cable tie on the waist cage, collar round the chest's yoke with two M3x10 | 0.2 ring, 0.3 collar |
+| Waist: ring below, collar above in two halves | 31, 13, 18 | cable tie on the waist cage, collar round the chest's yoke with two M3x10 | 0.2 ring, 0.3 collar |
 | Pelvis front, rear | 63, 63 | ribs on the tube, two hooks each, two M3x10 from below | 0.3 at ribs and hooks |
-| Hip, each side: cap, inner piece, carrier | 123, 26, 32 | carrier with four M4x16 on the turn motor's rear, the rest snaps on | 1.0, ledges 0.4 |
+| Hip, each side: cap, inner piece, carrier | 123, 25, 32 | carrier with four M4x16 on the turn motor's rear, the rest snaps on | 1.0, ledges 0.4 |
 
 Together about 1.4 kg in PETG.
 
@@ -525,7 +525,8 @@ Together about 1.4 kg in PETG.
 - **Waist sleeve:** stretch fabric in the robot's color, needs to stretch by at least 100 % along its length. A cord in each hem, below in the ring, above in the collar. 95 to 103 mm long standing, 65 to 145 with full lean and turn. At the very end of lean and turn together it touches the lean rods lightly.
 - **Charging plug:** XT60E-F between the shoulders at z 1537, behind a flush 26 x 16 cap, on a bent 2 mm holder on nerv pro's plate. Lower down, nerv pro's battery plug is in the way. Measure a real plug before the holder is made, its hole distance of 25 comes from one shop.
 - **Neck lock:** a 3.4 mm pinhole on the back, 3 below the neck's seam, pressed with a 2.5 mm hex key. For that lock, turn motor and stop screw sit turned round by 180 degrees, and the cable coil's moving end is tied on the other side of the neck.
-- **Hip:** the turn motor's cable has to leave forward or backward.
+- **Hip:** the turn motor's cable has to leave forward or backward. The lower edge over the thigh ends 0.8 thick, before it ran out to a knife edge. In a picture the seam looks the same.
+- **Waist ring:** 1.7 thick in front and behind, 1.0 at the sides, where the legs' wires pass inside.
 - **Open:** the lean motors' plugs have only about 14 mm to the chest's cover, the cable's bend there isn't checked.
 
 **Fan in each thigh:** Orion OD6025-48HBIP68, 60 x 60 x 25, 28 to 60 V, 5.3 W, 42 m³/h free, IP68. Two of them, $26 each ([RS](https://us.rs-online.com/product/orion-fans/od6025-48hbip68/71732509/), 2026-12-27). It runs straight from nerv pro's switched 48 V output, so there's no 12 V supply.

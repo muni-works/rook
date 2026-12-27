@@ -164,8 +164,7 @@
 ; ---- charging plug, behind the chest cover's opening, above nerv pro's plate: under it the battery's plug and cable need the place. Local: x up along the skin, y left, z out, 0 on the skin (full/body/cover/chest.loon)
 ; The plug's flange stands 7 to 10 under the skin, the holder's two arms behind it. The screws' distance, 25, is one shop's number: measure a real plug first. Drill the arms after bending
 [let at-plug [fn [s] [translate -70.1 0.0 1537.0 [rotate 0.0 -69.25 0.0 s]]]]
-[let bend [difference [ky -58.16 1529.0 2.0 -18.0 18.0 48] [intersection [ky -58.16 1529.0 4.0 -17.0 17.0 48] [ext-y #[#[-58.16 1529.00] #[-64.71 1531.48] #[-65.11 1528.15] #[-63.92 1525.03] #[-61.45 1522.82] #[-58.16 1522.00]] -17.0 17.0]]]]
-[let plug-holder [pipe [union bend [union [bx -58.17 -17.0 1525.0 -43.0 17.0 1527.0] [at-plug [bx -3.26 -17.0 -12.0 9.0 17.0 -10.0]]]]
+[let plug-holder [pipe [extrude 0.0 34.0 0.0 [sketch 0.0 -17.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[line -43.000000 1525.000000 -58.160000 1525.000000] [arc -58.160000 1525.000000 -61.900541 1530.417164 -58.160000 1529.000000 false] [line -61.900541 1530.417164 -57.560029 1541.873307] [line -57.560029 1541.873307 -55.689758 1541.164724] [line -55.689758 1541.164724 -60.030270 1529.708582] [arc -60.030270 1529.708582 -58.160000 1527.000000 -58.160000 1529.000000 true] [line -58.160000 1527.000000 -43.000000 1527.000000] [line -43.000000 1527.000000 -43.000000 1525.000000]]]]
   [holes [union [bx -70.0 -8.8 1520.0 -51.0 8.8 1528.0] [at-plug [bx -20.0 -8.8 -20.0 5.4 8.8 0.0]]]]
   [holes [at-plug [union [hz 0.0 12.5 1.25 -20.0 0.0] [hz 0.0 -12.5 1.25 -20.0 0.0]]]]
   [holes [union [hz -48.5 13.0 1.7 1520.0 1530.0] [hz -48.5 -13.0 1.7 1520.0 1530.0]]]]]
