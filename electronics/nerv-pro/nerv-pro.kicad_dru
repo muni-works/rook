@@ -19,7 +19,7 @@
 # Metal that reaches past its own pad: areas stay 0.3 mm from the metal, with the part 0.15 mm out of place
 (rule "areas beside metal, 0.38 mm"
   (layer outer)
-  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R17') || B.memberOfFootprint('R18') || B.memberOfFootprint('R19') || B.memberOfFootprint('R90') || B.memberOfFootprint('R94') || B.memberOfFootprint('R105') || B.memberOfFootprint('R170') || B.memberOfFootprint('R194') || B.memberOfFootprint('R208'))")
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R112') || B.memberOfFootprint('R17') || B.memberOfFootprint('R18') || B.memberOfFootprint('R19') || B.memberOfFootprint('R90') || B.memberOfFootprint('R94') || B.memberOfFootprint('R105') || B.memberOfFootprint('R170') || B.memberOfFootprint('R194') || B.memberOfFootprint('R208'))")
   (constraint clearance (min 0.38mm)))
 (rule "areas beside metal, 0.40 mm"
   (layer outer)
@@ -47,15 +47,15 @@
   (constraint clearance (min 0.56mm)))
 (rule "areas beside metal, 0.66 mm"
   (layer outer)
-  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('D48'))")
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('C80') || B.memberOfFootprint('D48') || B.memberOfFootprint('J8'))")
   (constraint clearance (min 0.66mm)))
 (rule "areas beside metal, 0.70 mm"
   (layer outer)
-  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R10') || B.memberOfFootprint('R93') || B.memberOfFootprint('R193'))")
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('R10') || B.memberOfFootprint('R110') || B.memberOfFootprint('R93') || B.memberOfFootprint('R193'))")
   (constraint clearance (min 0.70mm)))
 (rule "areas beside metal, 0.72 mm"
   (layer outer)
-  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('F2') || B.memberOfFootprint('F3') || B.memberOfFootprint('F4') || B.memberOfFootprint('F5'))")
+  (condition "A.Type == 'Zone' && B.Type == 'Pad' && A.NetName != B.NetName && (B.memberOfFootprint('F2') || B.memberOfFootprint('F3') || B.memberOfFootprint('F4') || B.memberOfFootprint('F5') || B.memberOfFootprint('F6'))")
   (constraint clearance (min 0.72mm)))
 (rule "areas beside metal, 0.74 mm"
   (layer outer)

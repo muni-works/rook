@@ -4,7 +4,7 @@
 
 ![Block diagram and board](plan.svg)
 
-- [`nerv-pro.loon`](nerv-pro.loon): the circuit, 509 parts, the placement and all copper.
+- [`nerv-pro.loon`](nerv-pro.loon): the circuit, 517 parts, the placement and all copper.
 - [`build.sh`](build.sh) exports it and runs all checks. [`drc.sh`](drc.sh) is its last step: KiCad's design rules with our own on top ([`nerv-pro.kicad_dru`](nerv-pro.kicad_dru)).
 - [`picture.ts`](picture.ts) writes `plan.svg`; the board in it is read from the Loon file.
 
@@ -49,6 +49,7 @@ By hand from the joint torques of rook full, trunk level, +-30 %. The leg's slow
 | CAN | 4 buses | 5 |
 | Head | 48 V out, bought module | 16.8 V made on the board |
 | Start | pulse through resistors, one per branch | one charger for all |
+| Thigh fans | | one 48 V output for both, on or off |
 | Controller, stop, 5 V, 3.3 V | | the same |
 
 **All big transistors are one type, Infineon IPT015N10N5,** nerv's breaker type. Brakes and charging use one type too, TI CSD19532Q5B, nerv's brake type.
@@ -102,9 +103,20 @@ A second LM5013: 16.8 V, 2 A, ahead of the breaker behind a 2 A fuse, so it stay
 - **It doesn't limit at 2 A exactly.** In a fault up to about 3 to 5 A flow, over both contacts at 270.
 - It's a supply, not a charger. Fine here, this head has no battery.
 
+## The thigh fans
+One plug (`J8`, "FANS") for both fans of rook full, on or off together. Cam's yes: 2026-12-27. rose's fan: Orion OD6025-48HBIP68, 28 to 60 V, 0.11 A each ([sheet](https://orionfans.com/productFiles/datasheet/OD6025-IP68.pdf)).
+
+- **Behind the breaker:** the fans stop with the motors. Without a program they're off.
+- **Filter:** 15 ohm (`R110`) and 22 uF (`C80`) keep the bus's short spikes off the fans. By hand, bus at 57 V, both fans running: 56 V at the fans in a spike to 69 V. With an aged capacitor 59 V at 75 V, and 60 V at 79 V, which takes a loose bus capacitor too.
+- It costs 3.3 V and 0.7 W. At 33 V on the bus the fans still get about 30.
+- **Fuse `F6`, 0.5 A slow, for now.** The sheet doesn't give the starting current. Measure it on the first fan, then settle the fuse.
+- **Switched by the waist bus's CAN chip** (`U43`, pin 9, `GPIO0`), over SPI. The controller's own free pins are walled in by tracks. The pin is an input after power-on, so the program sets it to output first.
+- **Plug:** Molex DuraClik 502352-0200, with a lock, cable out to the rear. Middle at x 35, 20 mm right of the robot's middle. Its housing is 502351-0200. **+48 V is the contact nearer the brake plug,** the other one is switched. About 6.4 mm high by a copy's listing, under the taller brake plugs beside it. rose keeps 15 mm free behind it.
+- `C9` and `C61` moved to the back for `C80`, right next to the breaker's transistor `Q71`. `D6`, `R95`, `R99`, `R199` and `R200` made room for the plug.
+
 ## Room and heat
 **110 x 100 mm, flat on top of the battery** (rose), 31 mm high in all. Tall parts and plugs down, transistors and small parts up towards rose's aluminium plate.
-- **All 509 parts fit without overlap** in KiCad. It's tight: about three quarters of the front is taken.
+- **All 517 parts fit without overlap** in KiCad. It's tight: about three quarters of the front is taken.
 - **The back isn't flat:** the transistors are 2.3 mm high. The plate needs a soft heat pad over them, about 3 mm more height.
 - **Cables, 25 mm free left and right: the XT90 fits.** Plugged in it reaches 13.5 mm past the board's plug ([Amass](https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf)), which leaves 11 mm for the bend of two 14 AWG. Shrink tube instead of Amass' rear cover, the cover takes 5 mm more.
 - **Arm wire, planned:** two pairs of 20 AWG side by side, same length, joined at both ends (lymb). At 17.9 A for good about 70 C over the air, calculated. Not drawn yet.
@@ -128,7 +140,7 @@ The table is the first estimate from the parts. Calculated from the finished cop
 
 Heat at 35 A lasting: 14.3 W with 1 oz inside, 16.1 with 0.5. Walking currents are effective ones at 36 V, so a nearly empty pack. The slow walk comes from the 690 W in [`full/SIZE.md`](../../full/SIZE.md), the shoved one from the simulation above (17 A in the busier leg), +-30 %.
 
-- **Build-up: 6 layers, 1 oz outside, 1 oz inside.** Half an ounce inside makes the hottest spot about 20 degrees hotter, because the motor bus runs inside. JLCPCB makes 0.5 oz by default and offers 1 and 2 ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). No public price for the step found, the quote has to show it.
+- **Build-up: 6 layers, 1 oz outside, 1 oz inside.** Half an ounce inside makes the hottest spot about 20 degrees hotter, because the motor bus runs inside. JLCPCB makes 0.5 oz by default and offers 1 and 2 ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). It costs $17 more for five boards.
 - **It needs the plate in any case.** At 40 C air and with a covered back, 35 A lasting would be near 135 C at the hottest spot, slow walking near 115.
 - Biggest drop in the copper at 35 A: 54 mV across the motor bus. Most through one via: 2.6 A.
 
@@ -150,11 +162,11 @@ Heat at 35 A lasting: 14.3 W with 1 oz inside, 16.1 with 0.5. Walking currents a
   - [`via-check`](../../shared/via-check): enough vias on every power path, at most 3.5 A each. Both leg shunts had 8 where 14 were needed, now 22.
   - [`thin-check`](../../shared/thin-check): takes the thin tracks of the power nets away and lists the pads that are cut off. **It found two more:** the head supply's capacitors `C101` and `C103` reached ground only by thin tracks. Fixed. 51 pads may hang on thin tracks, each with its reason in [`nerv-pro.thin.json`](nerv-pro.thin.json).
 - One input capacitor each (`C96`, `C101`) sits right next to the two LM5013.
-- **Filled and capped vias stay:** 427 of 1,575 have their hole in a pad, most under the transistors, shunts and clamps, where they carry the current and heat. At JLCPCB that costs nothing extra from 6 layers up ([their page](https://jlcpcb.com/help/article/pcb-via-covering)). Another maker may charge for it.
+- **Filled and capped vias stay:** 450 of 1,589 have their hole in a pad, most under the transistors, shunts and clamps, where they carry the current and heat. At JLCPCB that costs nothing extra from 6 layers up ([their page](https://jlcpcb.com/help/article/pcb-via-covering)). Another maker may charge for it.
 - **White print:** every plug has its name, no part numbers, checked by the same program as nerv's.
 
 ## Parts and cost
-Stock and prices from JLC's public parts list on 2026-12-26, small quantities.
+Stock and prices from JLC's public parts list on 2026-12-26, the fans' parts on 2026-12-27, small quantities.
 
 | Part | Per board | In stock | Each |
 |---|---:|---:|---:|
@@ -174,18 +186,23 @@ Stock and prices from JLC's public parts list on 2026-12-26, small quantities.
 | Capacitor APAQ 101AVHA470M1012, 47 uF 100 V | 6 | 180 | $1.2 |
 | Fuse 0680L2000, head | 1 | **20** | $1.1 |
 | Clamp 5.0SMDJ18A, head | 1 | 2,155 and more, several makers | $0.4 |
+| Fans: fuse 0680L0500, the second on the board | 1 | **196** | |
+| Fans: capacitor MA100V22M6X10, 22 uF 100 V | 1 | 9,229 | |
+| Fans: resistor RC2512FK-7W15RL, 2 W | 1 | 15,241 | |
+| Fans: transistor DMN10H220L-7 | 1 | 11,451 | |
+| Fans: plug 502352-0200 | 1 | 5,827 | |
 
 **Order files:** `./order.sh BUILD_OUT OUT` after `build.sh`. It writes the Gerbers and both lists for JLC, and turns every part the way JLC counts ([`jlc-order`](../../shared/jlc-order)). It orders nothing.
 
 - **Fuse:** 0998080 in the first version was wrong, that's the larger MEGA size with 51 mm between the holes. JDT's figures (58 V, breaks 2,500 A, 41 x 12 x 8 mm) are from the shop's listing, no sheet found. Same size with a sheet: OptiFuse MIDA-80A, but it only breaks 1,000 A at 58 V. The pack is 50.4 V.
 - **Capacitor:** any 100 V polymer type of 10 mm, up to 13 mm high, at least 27 uF and at most 35 mOhm fits. Panasonic 100SXV27M goes on the same land. **Not AISHI SPZ1KM470G12:** the shop lists it as 100 V, by the maker's table that size is the 80 V type.
 
-**About 550 to 950 dollars per board when two are built,** 1,100 to 1,900 together, five bare boards included. nerv's own estimate is 1,100 to 1,750 for two. Parts are about 190 of it per board, the rest is board, assembly, shipping and duty. Estimate from the first plan, no quote.
+**About 550 to 950 dollars per board when two are built,** 1,100 to 1,900 together, five bare boards included. nerv's own estimate is 1,100 to 1,750 for two. Parts are about 190 of it per board, the rest is board, assembly, shipping and duty. Estimate from the first plan. **Five bare boards cost $113.30 at JLCPCB** (quote, 2026-12-26), 1 oz inside $17 more. The assembly quote is parked.
 
 **Kept cheap:** 6 layers, 1 oz copper, filled vias at no extra cost, one type for all big transistors and one for all small ones, nerv's part types elsewhere. 14 pulse resistors fell away. Parts on both sides are needed, one side is too small.
 
 ## Lands against the makers' drawings
-Compared on 2026-12-26 by the drawer. The coordinator looked at both plugs too and agrees; for the battery plug the sheet prints no signs, the chamfered side is minus as on the leg plug. Fuse, coil and capacitor: the drawer's reading only.
+Compared on 2026-12-26 by the drawer. The coordinator looked at both plugs too and agrees; for the battery plug the sheet prints no signs, the chamfered side is minus as on the leg plug. It compared fuse, coil and capacitor as well (30 mm between the holes; coil 8.0 inside, 14.2 outside, 5.0; capacitor 4.3 / 4.4 / 1.9): they match.
 
 | Land | Drawing | Result |
 |---|---|---|
@@ -193,15 +210,19 @@ Compared on 2026-12-26 by the drawer. The coordinator looked at both plugs too a
 | Battery plug `AMASS_XT90PW_M_2026` | [Amass XT90PW-M](https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf) | KiCad's land has the right positions and signs, but holes of 3.8 where Amass asks for 3.9 (+0.1), and slots of 0.6 x 1.4 instead of 0.8 x 1.9. Own land with 3.95 and 0.85 x 1.95 |
 | Fuse `Fuse_MIDI_30mm_M5` | [OptiFuse MIDA](https://www.optifuse.com/optifuse_ecommerce_tools/datasheets/MIDA.pdf), [Littelfuse 0498](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312190945_Littelfuse-0498080-MXT-HD_C19283190.pdf) page 2 | 30.0 mm between the holes in both, fits. Fuse 41 to 42 x 12 mm |
 | Coil `L_Bourns_SRP1245A` | [Bourns SRP1265A](https://www.bourns.com/docs/Product-Datasheets/SRP1265A.pdf) | Same land, fits |
+| Fan plug `Molex_DuraClik_502352-0200` | not reached | KiCad's standard land, not compared. JLC's own land for it fits, but it numbers the two contacts the other way round |
 | Capacitor `CP_Elec_10x12.6` | [APAQ AVHA](https://datasheet.lcsc.com/datasheet/pdf/1ad2fe44c89a95713fa5fd1fe213717a.pdf?productCode=C20415677) | 10 x 12.3 mm, KiCad's standard land |
 
 ## Voltages
-Checked with [`voltage-check`](../../shared/voltage-check). 66 parts have a row over their rating, all of a kind known from nerv ([STATUS.md](../nerv/STATUS.md)): 48 V or 5 V on small pins after a chip or transistor has already failed, and clamps or Zeners that conduct on purpose. The reasons don't depend on the current, so they hold at 160 A too.
+Checked with [`voltage-check`](../../shared/voltage-check). 67 parts have a row over their rating, all of a kind known from nerv ([STATUS.md](../nerv/STATUS.md)): 48 V or 5 V on small pins after a chip or transistor has already failed, and clamps or Zeners that conduct on purpose. The reasons don't depend on the current, so they hold at 160 A too.
 - **One that does:** 101 V across a leg's 100 V transistors, see above.
-- **Not in the check, 9 parts:** the Molex plugs of brake and head and the programming contacts (no sheet), the inputs of the comparators `U22`, `U42`, `U30`, `U38` (their limit counts from their own supply, all behind 20k or more) and three pins of `U7` at 3.3 V or less.
+- **Not in the check, 10 parts:** the Molex plugs of brake, head and fans and the programming contacts (no sheet), the inputs of the comparators `U22`, `U42`, `U30`, `U38` (their limit counts from their own supply, all behind 20k or more) and three pins of `U7` at 3.3 V or less.
 
 ## Open
-- [ ] What 1 oz inside costs more: only the quote shows it
+- [x] What 1 oz inside costs more: $17 for five boards
+- [ ] Fans: measure the starting current on the first one, then settle `F6`
+- [ ] Fan plug: compare land, height and depth with Molex's drawing or the real part
+- [ ] Program: `U43`'s `GPIO0` to output, fans on and off
 - [ ] Pick the two metal spacers under the 80 A fuse, and its screws and nuts. Its body hangs about 4 mm below its two lugs. They carry the full current, so brass or copper
 - [ ] Program: 40 A per leg over 0.45 s and 50 A over 0.3 s, and the board reports both averages. Checked against rose's shoves: neither steps in
 - [ ] The battery has to give 80 A for 0.3 s and up to 118 A for some ms. Its own protection isn't chosen

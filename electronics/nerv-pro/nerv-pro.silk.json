@@ -6,6 +6,7 @@
   "SILK_WAIST": ["F", "J15"],
   "SILK_BRAKE_1": ["F", "J5"],
   "SILK_BRAKE_2": ["F", "J7"],
+  "SILK_FANS": ["F", "J8"],
   "SILK_HEAD": ["F", "J2"],
   "SILK_USB": ["F", "J3"],
   "SILK_STOP": ["F", "J4"],
