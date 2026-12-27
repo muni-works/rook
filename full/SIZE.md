@@ -169,7 +169,7 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 | Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 1.9 |
 | Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
-| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.1 |
+| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.0 |
 | Shin block, knee tube to shin sheets | 2 | 7075, milled | 380 g | 2.1 |
 | Shin sheets, knee to ankle | 2 of each | 7075 sheet, 4 mm, laser cut | 210 g | 1.5 |
 | Box between the sheets, low | 2 | 7075, milled, 96 long | 210 g | 1.5 |
@@ -177,7 +177,7 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
 
 ### Margins on every grid
-Thigh parts with all their screw holes. **Not run again with the new ones: knee tube, knee plates and the hip bracket's tube.**
+Thigh and knee parts with all their screw holes and the wires' notch. **Not run again with the new ones: the hip bracket's tube.** The knee's set screws themselves are by hand only.
 
 | Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
@@ -186,8 +186,8 @@ Thigh parts with all their screw holes. **Not run again with the new ones: knee 
 | Thigh tube | 2.68 | **2.25** | 2.48 | 2.39 |
 | Fork block | 1.94 | 2.01 | 1.93 | **1.78** |
 | Side plates | 2.36 | **1.94** | 1.95 | 2.17 |
-| Knee tube | 2.18 | 1.93 | **1.71** | 1.77 |
-| Knee plates | 7.93 | **3.08** | 4.49 | 4.94 |
+| Knee tube | 2.16 | 1.90 | **1.70** | 1.76 |
+| Knee plates | 7.77 | **3.00** | 4.44 | 4.89 |
 | Shin block | 3.19 | 3.01 | 2.33 | **2.11** |
 | Shin sheets and box: ankle to the lower motor | 1.85 | 1.91 | 1.86 | **1.76** |
 | beside the box's top | 1.84 | **1.54** | 1.59 | 1.60 |
