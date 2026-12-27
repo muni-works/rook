@@ -40,13 +40,13 @@ All 7075. Work on every part: quote needed.
 | Upper end block | 1 | 8 mm plate, holes in the edge | 27 |
 | Lower end block | 1 | 24 mm plate, holes in the edge | 90 |
 | Elbow plates: leg, back | 1 each | cut from sheet, 6 and 4 mm | 204 together |
-| Forearm angles a1 to a4 | 1 each | milled from bar | 210 together |
+| Forearm angles a1 to a4 | 1 each | milled from bar | 229 together |
 
-About 1.03 kg finished. **Raw metal:** about 5 kg per arm with what is milled away, estimated. At the price of [12 x 12 x 1/2 inch 7075-T651, $157.56 for 3.3 kg](https://www.speedymetals.com/p-2725-12-7075-t651-aluminum-plate.aspx), read 2026-12-26, that is about $240 per arm.
+About 1.05 kg finished. **Raw metal:** about 5 kg per arm with what is milled away, estimated. At the price of [12 x 12 x 1/2 inch 7075-T651, $157.56 for 3.3 kg](https://www.speedymetals.com/p-2725-12-7075-t651-aluminum-plate.aspx), read 2026-12-26, that is about $240 per arm.
 
 ## Covers
 
-All are drawn, see [the README](README.md#covers): about 380 cm³ per arm, so 400 g of ASA if printed solid. One spool of 1 kg for both arms, with little to spare for supports and misprints, so 2 stay on the list, [$26.99](https://www.matterhackers.com/store/c/asa) each, read 2026-12-25, out of stock then.
+All are drawn, see [the README](README.md#covers): about 425 cm³ per arm, so 455 g of ASA if printed solid. Both arms nearly empty one spool of 1 kg before supports and misprints, so 2 stay on the list, [$26.99](https://www.matterhackers.com/store/c/asa) each, read 2026-12-25, out of stock then.
 
 ## Small parts, per arm
 

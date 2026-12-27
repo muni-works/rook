@@ -10,6 +10,7 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-27 | **rook full's wrist: a calmer shape.** Each part ends in one round knuckle, no motor sleeves, the metal is hidden. The hand sits 8.5 mm further out, the range stays 70 and 30 | Cam | yes to the picture |
 | 2026-12-27 | **rook full's shoulder and wrist covers open along thin lines:** the shoulder's in a front and a rear half that meet on top, forearm and middle wrist piece in shell and lid, the end at the hand in one piece | Cam | yes to the picture |
 | 2026-12-27 | **A 4.6 mm hole in the wrist's end cover for the hand's release button,** on the side facing the body | Cam | yes to the picture. A pin through it lets the hand off |
 | 2026-12-26 | **rook full's shoulder: a round cap that ends flush, with one thin seam.** The arm goes 145 degrees out and 12 inward. Bracket and arm plates are milled for it | Cam | clean look |
