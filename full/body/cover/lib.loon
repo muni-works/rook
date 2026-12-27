@@ -1,0 +1,13 @@
+; rook full, helpers shared by the torso covers. mm, x forward, y left, z up from the floor, standing.
+[use full.arm.lib [cyx cyy cyz]]
+; rings lying flat, #[z #[x y ...]], to a body
+[pub let body-z [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+; the same, running on by 2 past both ends: an inside that is open there
+[pub let open-z [fn [rs] [let a [nth rs 0]] [let b [nth rs [- [len rs] 1]]] [body-z [flatten #[#[#[[- [nth a 0] 2.0] [nth a 1]]] rs #[#[[+ [nth b 0] 2.0] [nth b 1]]]]]]]]
+; rings standing upright, #[y #[x z ...]]
+[pub let body-y [fn [rs] [loft [map [fn [r] [sketch 0.0 [nth r 0] 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [nth r 1]]]]] rs]]]]
+[pub let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[pub let all [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
+; round body along y from #[y radius], middle at x 0, z 928.3 (the hips' forward axis)
+[let circle [fn [r] [flatten [map [fn [k] [let a [* 0.0654498469 k]] #[[* r [cos a]] [* r [sin a]]]] [range 0 96]]]]]
+[pub let round-y [fn [v] [loft [map [fn [p] [sketch 0.0 [nth p 0] 928.3 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [circle [nth p 1]]]]]] v]]]]
