@@ -67,7 +67,7 @@
 [let rear-free [difference [loft [map ring-x REAR-OWN]] [bx -50.0 -32.5 -45.0 45.0 -540.0 -440.0]]]
 [let ring-fill [fn [x1] [intersection [nth SKINS 5] [difference [union [bx -40.0 -20.0 0.0 60.0 -477.8 -440.0] [union [bx -40.0 -20.0 -60.0 60.0 -560.0 -493.5] [bx -40.0 -20.0 -27.6 27.6 -540.0 -440.0]]] [c7 32.6 -32.5 x1]]]]]
 ; a wall right behind the wires, so nobody looks into the wrist beside the cheek: x -30.93 to -29.37, round a3's hub, on the outside only below a3. Open where the wires come round the corner from the body's side
-[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.75 -440.0] #[-13.75 -452.4] #[-21.6 -478.0] #[-21.6 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -461.4]]] [union [c7 32.3 -30.93 -29.37] [intersection [nth SKINS 4] [bx -30.93 -29.37 -40.0 0.0 -473.0 -450.0]]]]]
+[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.75 -440.0] #[-13.75 -452.4] #[-21.6 -478.0] #[-21.6 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -461.4]]] [union [c7 32.3 -30.93 -29.37] [intersection [cut-x [nth OWN7 4]] [intersection [nth SKINS 3] [bx -30.93 -29.37 -40.0 0.0 -473.0 -450.0]]]]]]
 ; inside, the strip above the knuckle goes with the lid too: the motor passes there when the shell goes on
 [let knuckle [fn [g] [union [intersection [c7 [+ 34.0 g] [- -33.0 g] [+ 25.0 g]] [bx -60.0 60.0 -60.0 60.0 -560.0 [+ -458.2 g]]] [bx [- -30.9 g] [+ 25.0 g] -22.0 0.0 -490.0 [+ -458.2 g]]]]]
 [let mshell [union [difference [knuckle 0.15] shellside] [bx -60.0 60.0 0.1 60.0 -600.0 -300.0]]]
@@ -86,8 +86,8 @@
 [let bite6 [c6 34.2 -60.0 25.6]]
 ; a3 comes close at the rear outer corner, thinner wall there
 [let a3-room [union [intersection T16S [bx -40.0 -23.0 -22.5 40.0 -451.7 -440.3]] [intersection [intersection IN12 UNDER7] [union [union [bx -40.0 -23.0 -14.0 40.0 -496.0 -441.0] [bx -40.0 -23.0 -22.5 40.0 -496.0 -451.5]] [union [union [bx -30.3 -23.0 25.3 40.0 -439.1 -435.4] [bx -31.0 -23.0 25.3 40.0 -440.5 -439.0]] [intersection [c6 31.3 25.3 40.0] [bx -40.0 -14.0 25.3 40.0 -441.1 -422.0]]]]]]]
-[pub let mid-shell [union [intersection [union [ring-fill -31.05] web] [bx -40.0 -20.0 0.1 40.0 -540.0 -440.0]] [difference [union [nose 0.25] [mholes 1.25 -30.0 -14.8]] [union [difference a3-room [mid mshell]] [union [difference bite6 [mposts 3.6 -21.9 -14.0]] mpads]]]]]
-[pub let mid-lid [union [intersection [union [ring-fill -30.2] web] [bx -40.0 -20.0 -40.0 -0.1 -540.0 -458.4]] [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [mid mlid] [union tongue [intersection lidside [difference bite6 [mposts 4.0 -40.0 -22.1]]]]]]]]
+[pub let mid-shell [union [intersection [union [union [ring-fill -31.05] [difference [bx -40.0 -20.0 0.0 28.75 -540.0 -440.0] [ring-fill -30.1]]] web] [bx -40.0 -20.0 0.1 40.0 -540.0 -440.0]] [difference [union [nose 0.25] [mholes 1.25 -30.0 -14.8]] [union [difference a3-room [mid mshell]] [union [difference bite6 [mposts 3.6 -21.9 -14.0]] mpads]]]]]
+[pub let mid-lid [union [intersection [union [ring-fill -30.2] web] [bx -40.0 -20.0 -40.0 -0.1 -540.0 -450.7]] [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [mid mlid] [union tongue [intersection lidside [difference bite6 [mposts 4.0 -40.0 -22.1]]]]]]]]
 
 ; ---- end ----
 [let LK 31.15]
