@@ -174,7 +174,7 @@ Left leg, drawn in [`frame/foot.loon`](frame/foot.loon), all parts fit right too
 | 30 | 5, one side only |
 | 25 | 10 |
 | 20 | 15, 20 to one side |
-| 15 to 25 down | 20 |
+| from 15 up to 25 down | 20 |
 
 - **Least air over the whole range:** 1.0 between a rod and the rear block, 0.5 between front block and shin sheets right before the sideways stop. Metal to the foot's outside at least 3.9.
 - **Rods' lower joints** swivel up to 20.5 degrees with their pins tipped 8 down. The mini's cones allow 24.
