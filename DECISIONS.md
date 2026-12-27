@@ -10,6 +10,10 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-27 | **Rook full chest frame: flat plates and bars, nothing bent.** Battery screwed to two rails from the sides, no strap. nerv pro's plate carries the neck, tied to the front and back sheet with four flat cut braces | coordinator | light, laser cut, and nothing presses on nerv pro. See [SIZE.md](full/SIZE.md) |
+| 2026-12-27 | **Rook full: lean motor plates 6 mm, yoke changed.** The yoke's block is 18.4 wide between the plates with a foot 28 wide, its screws moved. The yoke merged before is out of date, don't make it | coordinator | with 4 mm the plates were too weak, and one of each motor's rear screws sat inside the old block. The wide foot also helps the stop plate |
+| 2026-12-27 | **Rook full chest: room stays free for a fan and for two slim chargers,** 100 x 60 x 18, one outside each resistor plate. None is drawn | coordinator | separate charger board or charger on nerv pro is open, Cam decides |
+| 2026-12-27 | **Rook full, wireless charging if it comes: each foot has its own two wires into the same charging circuit as USB-C.** Nothing flows backwards through nerv pro's leg ports. No coil bay in the foot until Cam says yes | coordinator | |
 | 2026-12-27 | **rook full's battery is charged inside the robot.** No quick swap, no hatch. For repairs it comes out forward, after the cover and the front sheet with its screws. Where the charging socket shows on the outside is still open, with a picture | Cam | yes |
 | 2026-12-27 | **rook full charges over USB-C, "fast default charge".** Wireless "through to feet if we can swing it" is **open**, the page on paper is [full/WIRELESS.md](full/WIRELESS.md): works with compromises | Cam | "Usbc fast default charge, and wireless charging through to feet if we can swing it" |
 | 2026-12-27 | **rook full's shoulder cover opens along a thin line:** a front and a rear half that meet on top | Cam | yes to the picture |

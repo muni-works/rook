@@ -212,18 +212,18 @@ Boxes and cylinders in the approved outside, standing. Not real parts: screws, r
 | Heat pad and plate on it, together at most 5.5 | up to z 1525 | outside 3.2 at the corners: **round them** |
 | Shoulder motor plates, 6 | at the motors' faces | outside 7.6 |
 | Brake resistors, two per side, one above the other | -10, +-71.5, 1315 | 2 all round, off the battery |
-| Place for a fan, 60 x 60 x 25 | 53, 0, 1218 | lean motors 8.0, outside 10.1. The plates that hold the motors have to end before it |
+| Place for a fan, 60 x 60 x 25 | 53, 0, 1202 | frame 1.5 all round |
 | Collar, round 80, free for the head's lock | from z 1525 up | |
 
 Outside means the cover's outer face, 2.5 of it is the cover.
 
 - **Lean range: 30 forward, 15 back, 20 to each side, as an oval,** for example 21 forward together with 14 sideways. With real rod ends the full corners don't clear. An earlier version here allowed them, it was checked with thin rods only.
 - Rods 8 mm thick, 111.6 between the joints, cranks 62.1. Upper joints at 32.5, +-64.4, 1178.7, lower ones at 30.2, +-28.1, 1073.2. Leverage at the worst place 0.41 forward, 0.44 sideways. Holding the chest 30 forward takes about 68 per motor.
-- **A frame of flat, bolted sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. Not drawn, strength not checked.
+- **A frame of flat, bolted sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. See below.
 - **The legs' wires are tight at one spot.** There is a way 14 mm wide down to the waist, then only 3.7 to 4.2 beside and behind the waist turn motor, for wires about 3.5 thick. The waist cover has to be about 1.2 thick there on the inside, that leaves about 2 of air at the sides. The motor holder's fingers are in front and behind, so the wires pass at the sides. Wires flat side by side, the loop for turning above the motor.
 
 ### Waist, the metal
-Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The two plates that hold those motors come with the chest frame.
+Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The yoke has a foot 28 wide on the stop plate, above it 18.4 between the two plates of the chest frame.
 
 - **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 1.0 (rod to lean motor), 0.6 at the rod ends' own seats.
 - **Room to the outside,** cover included: 4.1 at the saddles, 2.2 in front of the motor holder, where the cover is 1.2 thick. The rest has more than 5.
@@ -277,7 +277,37 @@ The sleeves get 34 MPa at most.
 
 About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for 100, my guess, no shop asked: hub 350 / 90 dollars, motor holder 300 / 80, yoke 150 / 40, saddle 120 / 30, crank 100 / 25. The plate, keeper and drive sheets are laser cut.
 
-**Open:** the lean motors' plates, the cover that gives way, cables.
+**Open:** the cover that gives way, cables.
+
+### Chest, the metal
+Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](look/chest-layout.jpg). Flat parts and bars, nothing bent. One part is turned, the neck's riser.
+
+| Part | Pieces | From | Grams each |
+|---|---:|---|---:|
+| Lean motors' plates | 2 | 7075, 6 | 130 |
+| Beam between them | 1 | 7075 bar 18.4 x 23 | 110 |
+| Crossbars at its ends | 2 | 7075 bar 10 x 23 | 70 |
+| Floor under the battery | 1 | 7075, 3 | 162 |
+| Front sheet, back sheet | 1 + 1 | 7075, 3 | 361, 280 |
+| Shoulder plates | 2 | 7075, 6 | 136 |
+| Shoulder to front, shoulder to back | 2 + 2 | 7075, cut outlines | 39, 54 |
+| Rails beside the battery | 2 | 6061 bar 10 x 12 | 45 |
+| nerv pro's plate | 1 | 6061, 4 | 146 |
+| Its ties to front and back sheet | 2 + 2 | 7075, cut outlines | 24, 37 |
+| Neck's riser | 1 | 6061, turned, 62 across, 31.5 high | 157 |
+| Resistor plates, their blocks | 2 + 4 | 6061 | 41, 3 |
+| **All** | **28** | | **2.4 kg** |
+
+- **Room to the outside,** cover included: 3.0 at the closest, shoulder to front sheet. nerv pro's plate has 1.5 to nerv pro, the battery at least 1.0 all round.
+- **Battery:** stands on 1 mm of insulation, its case is screwed to the rails from the sides with four M4. It comes out forward, after the cover and the front sheet.
+- **Neck:** the mini's lock (`arm-chest-lathe`, 6 x M4 on a 24 circle) sits on the riser, its rest face at the height of the neck's foot. **Open:** its button has to be reached from outside at the collar.
+- **Heat of the lean motors:** paste between motor and plate, then beam, crossbars, front and back sheet. Not calculated yet with the covers on.
+- **Assembly:** yoke between the plates first, then both motors, their rear screws from between the plates with a hex key, 18 wide, open at the top and in front. Then beam, crossbars, floor. The beam's screws are outside the motors' rims.
+- **Cable ways,** widest bundle: arms 6 thick through the 20 x 10 opening, legs 15, head 18, waist 10, resistors 10, charging socket to the battery's top 10. Behind the battery's top edge there is only 2 in the middle, so its leads leave at the rear corners.
+- **Kept free:** the fan's place, and two places of 100 x 60 x 18 for chargers, one outside each resistor plate (x -6, y +-91, z 1362). No charger is drawn. A single thicker one, 100 x 60 x 25, would only fit in the fan's place.
+- **Feet:** [charging through the soles, on paper](WIRELESS.md).
+
+CHEST_TABLES
 
 ## Weight, kg
 | | | Range | From |

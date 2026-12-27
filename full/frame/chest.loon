@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Strength not checked yet, cables, battery straps and nerv pro's plate not drawn !!
+; !! DO NOT MAKE before vcad has measured the exported files !!
 ;
 ; chest.loon -- rook full, chest frame, from the yoke of waist.loon up to the shoulder plates. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
