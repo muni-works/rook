@@ -70,7 +70,48 @@ Margins are from the exported parts, at the hardest moments of both walks below,
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
-**Open:** the screws between tube, rings and hub, the holder up to the waist motor, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+**Open:** the screws between tube, rings and hub, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+
+### Heat out of the hip motors
+**Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
+
+Minutes until the first motor's housing is at 75 degrees, from 25, calculated by [`heat/pelvis.ts`](heat/pelvis.ts), nothing measured: dry 27 at 0.4 m/s and 10 at 0.55, **with paste 29 and 12.**
+
+- **The metal isn't what holds the heat back, the cover is.** In front of and behind the tube there are only 3 to 5 mm of air.
+- **An air way is kept free:** a slot in the tube's bottom, 40 x 24, right below the cable opening. Air can pass between the two motors' backs, 9 cm2. By itself it changes nothing.
+- The tube with the slot: 2.60 on the 1.5 mm grid, 2.23 on the 1.0 one, without it 2.63 and 2.29. The weakest place stays the cable opening on top, not the slot. Finer grids weren't run with the slot.
+
+### Can rook walk and charge all day?
+Goal: 30 minutes of slow walking, 45 on the pad with nearly straight knees, again and again, no motor housing over 75 degrees. **Only with a fan.** Calculated by [`heat/cycle.ts`](heat/cycle.ts) until the days repeat, nothing measured. Hottest housing, degrees:
+
+| | Room | Forward/back | Turn | Sideways | Knee | Over 75 |
+|---|---:|---:|---:|---:|---:|---|
+| 1. Metal behind, closed cover | 25 | 100 | 93 | 94 | 91 | in the second walk |
+| | 30 | 105 | 98 | 99 | 96 | after 28 minutes |
+| 2. Gel from the metal to the cover, no fan | 25 | 87 | 80 | 81 | 82 | in the second walk |
+| | 30 | 92 | 85 | 86 | 87 | after 29 minutes |
+| **3. Gel and a fan in each thigh, 3 l/s** | 25 | **61** | 57 | 61 | **67** | never |
+| | 30 | **66** | 62 | 66 | **72** | never |
+| 3 without gel, 3 l/s | 25 | 64 | 60 | 65 | 70 | never |
+| | 30 | 69 | 65 | 70 | 75 | just at it |
+
+- **Why gel isn't enough:** a leg makes about 260 W while walking, about 105 averaged over the round. That has to leave through the cover's outside, and still air takes only about 10 W per m² and degree there. Even if all the metal had the same temperature, 2 would reach 76 at 25 degrees, 81 at 30. An aluminum cover would hardly change that.
+- **Without a fan** a round of 75 minutes allows about 17 minutes of walking closed and 22 with gel, at 25 degrees. At 30 it's 15 and 19.
+- **The fan does the work, the gel gives 3 degrees more.** The knee is the hottest then, not the hip.
+- **How sure:** if the air takes heat only 60 % as well, 3 stays under 75 (69 and 74). **If the motors need 15 % more torque than simulated, 3 reaches 80 at 25 degrees and 85 at 30.** The simulation is good for +-30 %. So the real walk's heat has to be measured before anyone counts on all day.
+
+**Where the air would go, nothing drawn into the parts:**
+
+![Blue: air in. Red: air out. Right: left leg cut in the middle, the fan's place yellow](look/vents.jpg)
+
+- **In** at the seams at waist and hips, 2 to 3 mm wide as they are. Past the hip motors, down the thigh tube to the fan, past the knee motors, **out** at the knee's seams and above the ankle. **No new slot, no wider seam.**
+- **The way is there** in the drawn metal: 11 cm² at the narrowest beside the turn motor, about 5 at the knee. Cables aren't counted. 3 l/s need roughly 30 Pa, my estimate.
+- **The fan's place** is the one kept free in the thigh tube, 82 round and 40 long. One fan per leg, two in all, a few watts each. It needs a ring of foam between tube and cover, or the air runs in a circle. It would be heard.
+- A fan in the chest can't do this, the waist's turn motor closes the way down.
+
+**Rain:** the seams aren't tight today either, but a fan pulls drops and dust in at waist and hips, right above the motors. So in rain the fan stays off, and rook has the 22 minutes of version 2. A fine mesh behind the seams helps against splashes and dust, not against rain, and costs air. **Blowing the other way** would keep the hips dry and draw in dirt from the floor instead.
+
+**My pick: 3.** It's Cam's decision.
 
 **The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
 
@@ -96,7 +137,7 @@ The hip arm's inner corner beside the turn motor is round with 3 mm now, before 
 - Minutes count from 25 degrees to the first motor's housing at 75. With heat loss that's the knee at 0.4 before, the forward/back pair in the others.
 - **The heat paths are estimates, nothing is measured:** 2,300 J per degree for two motors in their tube, 1,050 for the sideways motor, 700 to 1,300 for the metal behind at 1.2 to 3 W per degree, 0.5 W per degree through the cover, 1.2 to 2 W per degree with a fan.
 - **The price of the straighter knee:** it catches fewer shoves. At 0.55 m/s that was 60 of 96 for only 2 minutes more, so the old walk stays there.
-- Not drawn: fan and vents. No belt.
+- Not drawn: fan and vents, see "Can rook walk and charge all day?" No belt.
 
 ## Thigh, knee and shin metal
 

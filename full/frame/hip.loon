@@ -10,6 +10,7 @@
 ;        drive-sheet  30x  spring steel 0.2, laser cut, 5 per joint
 ; BUY    61816-2RS, 80 x 100 x 10, at least 13.3 kN static: 6x
 ; MOTORS RS04. Front against the ring, 10x M4 from the bearing's side, heads sunk
+; HEAT   thin paste between each motor and its ring, and between ring and tube. No pads, the motors come out as before
 ; FITS   bearing: 100 in ring and arm, 80 on arm and hub, snug. To be set for the bearing that arrives
 [use shared.robstride [RS04_FRONT_PTS RS04_OUT_PTS RS04_PIN_PTS]]
 [let D2R 0.017453292519943295]
@@ -95,6 +96,7 @@
 [let pelvis-tube [pipe [translate 0.0 -64.3 Z_P [rotate -90.0 0.0 0.0 [cz T_O 0.0 128.6]]]
   [difference [translate 0.0 -65.3 Z_P [rotate -90.0 0.0 0.0 [cz T_I 0.0 130.6]]]] sinks bores
   [difference [bx -20.0 -18.0 Z_P 20.0 18.0 1010.0]]
+  [difference [extrude 0.0 0.0 60.0 [sketch 0.0 0.0 850.0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten [flatten [map [fn [c] [map [fn [k] [let a [* D2R [+ [nth c 2] [* 15.0 k]]]] #[[+ [nth c 0] [* 6.0 [cos a]]] [+ [nth c 1] [* 6.0 [sin a]]]]] [range 0 7]]] #[#[14.0 6.0 0.0] #[-14.0 6.0 90.0] #[-14.0 -6.0 180.0] #[14.0 -6.0 270.0]]]]]]]]]]   ; slot at the bottom, 40 x 24, corners round with 6: with the opening on top, air can pass between the motors' backs
   [difference [fold-u [map [fn [y] [fold-u [map [fn [k] [translate 0.0 y Z_P [rotate 0.0 [* 36.0 k] 0.0 [rotate 0.0 90.0 0.0 [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]]]]]] [range 0 10]]]] #[-58.7 58.7]]]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4] [material "al7" 0.93 0.52 0.16 0.9 0.4] [material "blue" 0.36 0.62 0.80 0.9 0.4]
 ; in their places, for checks and pictures
