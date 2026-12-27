@@ -1,0 +1,14 @@
+[package]
+name = "nerv-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared no_std USB wire protocol and RobStride Classic CAN codec for nerv / nerv-pro and Ipse host"
+
+[features]
+default = []
+std = []
+
+[dependencies]
+
+[dev-dependencies]
