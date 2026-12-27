@@ -10,7 +10,7 @@
   {"net":"VIN","pads":["R1.2","R91.1","U1.6","R11.1","R106.1"],"why":"Supply and sense pins of U1, voltage dividers, 100 ohm to the breaker chip's sense pin"},
   {"net":"VIN_S","pads":["R10.1"],"why":"Pre-charge resistor of the bus, 120 ohm, only for a moment"},
   {"net":"VIN_BK","pads":["R20.1","U5.2"],"why":"The 5 V supply, behind its 0.5 A fuse"},
-  {"net":"VBUS48","pads":["C5.2","U2.13","R311.1","R411.1","R511.1","R611.1","R711.1","R94.1","R95.1","R14.1","R194.1","R195.1"],"why":"Chip supply pins behind 100 ohm, boost capacitor, voltage dividers"},
+  {"net":"VBUS48","pads":["C5.2","U2.13","R311.1","R411.1","R511.1","R611.1","R711.1","R94.1","R14.1","R194.1","R195.1"],"why":"Chip supply pins behind 100 ohm, boost capacitor, voltage dividers"},
   {"net":"VBUS48","pads":["Q4.1","Q4.2","Q4.3"],"why":"Pre-charge transistor of the bus, 0.4 A, only for a moment"},
   {"net":"P1_SRC","pads":["Q51.2","Q61.2"],"why":"The second pair of transistors: its current goes straight from one to the other on wide copper. This 0.5 mm joint only holds both pairs' middles at the same voltage"},
   {"net":"P2_SRC","pads":["Q52.2","Q62.2"],"why":"As P1_SRC; 0.4 mm joint"},
