@@ -65,7 +65,7 @@
   [intersection [tube-bit 53.0 55.0 0.4 8.0] [bx -60.0 -22.5 -1.0 60.0 22.5 10.0]]]]]
 ; keeper's eight M2.5: none in front, where the outside is closest, and clear of the RS03's screw heads. Round them the rim is wider than in front
 [let keep-spots [flatten [map [fn [a] #[[polar1x 51.85 a] [polar1x 51.85 [- 0.0 a]]]] #[33.0 78.0 123.0 168.0]]]]
-[let wide [fn [r r1 z0 z1] [union [cz r z0 z1] [intersection [cz r1 z0 z1] [bx -60.0 -60.0 [- z0 1.0] 48.0 60.0 [+ z1 1.0]]]]]]
+[let wide [fn [r r1 z0 z1] [let d [/ [- 2959.4 [* r r]] [- [* 2.0 r] 96.0]]] [intersection [cz r1 z0 z1] [translate [- 0.0 d] 0.0 0.0 [cz [+ r d] z0 z1]]]]]   ; r1 all round, r in front, from x 48 on
 [let waist-cage [up [pipe [wide 53.8 54.4 0.0 14.0]
   [difference [cz 50.0 4.0 15.0]]
   [difference [cz 43.2 2.5 5.0]]
@@ -113,6 +113,7 @@
 [let waist-hub [up [pipe [union [cz 39.98 6.0 14.0] [cz 43.1 14.0 20.0]]
   [union [left-right [fold-u #[ear horn ramp [bx -16.2 17.3 17.2 16.2 19.4 [- Z_H 8.7]]]]]]
   [difference [left-right [at-ball eye-room]]]
+  [difference [difference [cz 45.9 13.0 18.0] [cz 60.0 14.5 16.2]]]   ; the horns' corners turn above the keeper, 0.7 of air
   [union [union post-front post-rear]]
   [union [left-right [fold-u #[post-front-side post-rear-side [foot -21.0 14.0 13.5 31.0 26.0]]]]]
   [difference [cz 31.0 5.0 12.0]]
