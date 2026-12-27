@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Real motors, bearing and tube to be measured, stops and cables not finished !!
+; !! DO NOT MAKE: draft. Real motors, bearing and tube still to be measured, cables not drawn !!
 ;
 ; waist.loon -- rook full, waist joint: turns on the pelvis, leans on a cross joint. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
@@ -100,8 +100,9 @@
 [let post-rear [pipe [post -44.0 -32.0 -5.0 5.0] [cut-at 180.0] [cut-at 157.5] [cut-at -157.5]]]
 [let post-front-side [pipe [post 9.0 16.7 19.8 28.5] [cut-at -45.0] [cut-at -67.5]]]
 [let post-rear-side [pipe [post -37.0 -20.0 20.0 35.0] [cut-at -112.5] [cut-at -135.0] [cut-at -157.5]]]
+[let ramp [ext-y #[#[7.0 25.0] #[25.0 25.0] #[25.0 [- Z_H 7.0]] #[13.5 [+ Z_H 2.0]] #[7.0 [+ Z_H 2.0]]] 18.4 28.2]]   ; slope from the ear down to the horn
 [let waist-hub [up [pipe [union [cz 39.98 6.0 14.0] [cz 43.0 14.0 20.0]]
-  [union [left-right [fold-u #[ear horn [bx -16.2 17.3 17.2 16.2 19.4 [- Z_H 8.7]]]]]]
+  [union [left-right [fold-u #[ear horn ramp [bx -16.2 17.3 17.2 16.2 19.4 [- Z_H 8.7]]]]]]
   [difference [left-right [at-ball eye-room]]]
   [union [fold-u #[post-front post-rear [foot 27.0 44.0 -13.0 13.0 28.5] [foot -44.0 -28.0 -11.0 11.0 26.0]]]]
   [union [left-right [fold-u #[post-front-side post-rear-side [foot -40.0 -18.0 17.5 37.0 24.5] [foot -21.0 14.0 13.5 31.0 26.0]]]]]

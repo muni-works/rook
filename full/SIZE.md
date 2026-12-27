@@ -179,7 +179,7 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 | Hip turn | RS04 | 18 / 26 | 29 to 40 | 73 | 120 |
 | Knee | 2 x RS04 | 53 / 73 | 57 to 80 | 182 | 240 |
 | Ankle, both motors, rods about 1.7:1 | 2 x RS06 | 25 / 16 | 28 to 38 | 128 | 125 |
-| Waist lean, both motors through rods, 0.44:1 at 30 degrees | 2 x RS04 | 56 at 30 degrees | 25 to 35 | 56 at 30 degrees | 105 |
+| Waist lean, both motors through rods, 0.41:1 at 30 degrees | 2 x RS04 | 56 at 30 degrees | 24 to 33 | 56 at 30 degrees | 98 |
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
 | Upper arm turn, elbow | RS06 | 5 | 8 to 11 | 15 with 3 kg | 36 |
@@ -206,21 +206,45 @@ Boxes and cylinders in the approved outside, standing. Not real parts: screws, r
 | | Place, x y z | Closest |
 |---|---|---|
 | Waist turn RS03 | 0, 0, 1021 | hip motors 4.4, outside 5.0 |
-| Two waist lean RS04, held by their rear rings, outputs outward | 3.7, +-28.1, 1196.9 | battery 3.6, each other 4.0, outside 6.0 |
+| Two waist lean RS04, held by their rear rings, outputs outward | -27.5, +-28.1, 1194.9 | battery 5.6, each other 4.0, outside 6.9 |
 | Battery, 140 x 124 x 227 | -10, 0, 1374 | shoulder motors 4.7, outside 7.4 |
 | nerv pro, 110 left to right x 100 x 31 high | -6, 0, 1504 | battery 1.0, outside 7.1 |
 | Heat pad and plate on it, together at most 5.5 | up to z 1525 | outside 3.2 at the corners: **round them** |
 | Shoulder motor plates, 6 | at the motors' faces | outside 7.6 |
 | Brake resistors, two per side, one above the other | -10, +-71.5, 1315 | 2 all round, off the battery |
-| Place for a fan, 60 x 60 x 25 | -75, 0, 1218 | lean motors 6.7, outside 11.7 |
+| Place for a fan, 60 x 60 x 25 | 53, 0, 1218 | lean motors 8.0, outside 10.1. The plates that hold the motors have to end before it |
 | Collar, round 80, free for the head's lock | from z 1525 up | |
 
 Outside means the cover's outer face, 2.5 of it is the cover.
 
-- **The lean motors had to move 32 mm further forward.** Where they were, the rods had a leverage of only about 0.3 forward. The table above used to count with 1.
-- **Lean range: 30 forward, 15 back, 20 to each side,** all combined. Rods 8 mm thick, cranks 64.9, lower joints at x -32, y +-27, z 1069.2. Leverage 0.40 to 0.52 forward, 0.45 or more sideways, at least 1.7 mm of air. 45 straight forward would clear, but takes 116 per motor to hold.
-- **A frame of bent sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. Not drawn, strength not checked.
-- **The legs' wires are tight at one spot.** There is a way 14 mm wide down to the waist, then only 3.7 to 4.2 beside and behind the waist turn motor, for wires about 3.5 thick. The waist cover has to be about 1.2 thick there on the inside, that leaves about 1.5 of air at the side and behind. Wires flat side by side, the loop for turning above the motor.
+- **Lean range: 30 forward, 15 back, 20 to each side, as an oval,** for example 21 forward together with 14 sideways. With real rod ends the full corners don't clear. An earlier version here allowed them, it was checked with thin rods only.
+- Rods 8 mm thick, 111.6 between the joints, cranks 62.1. Upper joints at 32.5, +-64.4, 1178.7, lower ones at 30.2, +-28.1, 1073.2. Leverage at the worst place 0.41 forward, 0.44 sideways. Holding the chest 30 forward takes about 68 per motor.
+- **A frame of flat, bolted sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. Not drawn, strength not checked.
+- **The legs' wires are tight at one spot.** There is a way 14 mm wide down to the waist, then only 3.7 to 4.2 beside and behind the waist turn motor, for wires about 3.5 thick. The waist cover has to be about 1.2 thick there on the inside, that leaves about 2 of air at the sides. The motor holder's fingers are in front and behind, so the wires pass at the sides. Wires flat side by side, the loop for turning above the motor.
+
+### Waist, the metal
+Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The two plates that hold those motors come with the chest frame.
+
+- **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 1.0 (rod to lean motor), 0.6 at the rod ends' own seats.
+- **The motor holder is one turned and milled part,** not bent straps: the straps' upper screws, M3, would each have to hold about 3 kN, and the bearing's seat has to run true to the motor.
+- **The lower rod ends must swivel 17 degrees,** a rod end does 13 on a full seat. So they sit on a small stepped steel washer.
+
+Strength, yield over highest stress, on four grids. Loads: both lean motors at their limit (105 forward or 108 sideways, half of each together), 60 turning, 880 N down, 300 N level. Against the stops: 2.8 kN in front and behind, 4.4 at the side, 2.2 at the corners. Goal 1.5.
+
+| | 1.5 mm | 1.2 | 1.0 | 0.8 |
+|---|---:|---:|---:|---:|
+| Saddle, 6061 | 2.41 | 2.34 | 2.08 | 2.12 |
+| Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
+| Hub, rods and cross | 4.11 | 3.58 | 3.95 | 3.50 |
+| Hub, against the stops | 2.17 | 1.78 | 1.71 | 1.51 |
+| Yoke | 4.62 | 3.80 | 3.76 | 3.30 |
+| Stop plate | 1.82 | 1.89 | 1.64 | 1.60 |
+| Crank | 2.46 | 1.70 | 1.67 | 1.65 |
+The last millimetre beside a screw's pressed circle is left out. Cross, sleeves, keeper, clamp and drive sheets only by hand or like the hip's. Falls and hits are not in it.
+
+About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for 100, my guess, no shop asked: hub 350 / 90 dollars, motor holder 300 / 80, yoke 150 / 40, saddle 120 / 30, crank 100 / 25. The plate, keeper and drive sheets are laser cut.
+
+**Open:** the lean motors' plates, the cover that gives way, cables.
 
 ## Weight, kg
 | | | Range | From |

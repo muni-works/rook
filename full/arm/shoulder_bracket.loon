@@ -6,7 +6,7 @@
 ; SCREWS    base: 6x M4x16 cap head + 3 pins 4 mm into the first motor through a 5 mm spacer, 5 go in (6 is all there is). Front leg: 6x M4x20 countersunk + 3 pins into the second motor through two 5 mm spacers, 5 go in (6 is all there is). Rear leg: 6x M4x10 countersunk + 3 pins into the bearing pin's flange, 5 go in. LONGER ONES PRESS INTO THE MOTOR
 ; FITS      pin holes 4.0 H7. Inside of the legs square to the base within 0.05, both hole circles on one line within 0.05, one set-up (proposal)
 [use shared.robstride #[RS03_OUT_PTS RS03_PIN_PTS]]
-[use full.arm.lib [arc flat bar slab rrect hx hy]]
+[use full.arm.lib [arc flat bar slab rrect hx kx hy]]
 [let T 5.0] [let TB 6.0] [let RI 6.0] [let RO 11.0]                        ; legs, base, inside and outside corner radius
 [pub let XF 41.0] [let XR -41.0] [let FACE -77.3] [let YB [+ FACE 7.5]]    ; inside faces of the legs, underside of the base
 [let yc [+ [+ YB TB] RI]] [let yo [+ YB RO]]                                 ; corner centres inside and outside: the base is 1 thicker than the legs
@@ -21,7 +21,7 @@
 ; the wires come up through the base behind the first motor's spacer, 6.5 by 13
 [let wire-hole [slab [rrect -32.5 -26.0 -6.5 6.5 3.2] -90.0 -60.0]]
 [let cuts [union wire-hole [union
-  [union [union [hx RS03_OUT_PTS 4.5 -60.0 60.0] [hx RS03_PIN_PTS 4.0 -60.0 60.0]] [union [hx RS03_OUT_PTS 8.4 43.8 60.0] [hx RS03_OUT_PTS 8.4 -60.0 -43.8]]]
+  [union [union [hx RS03_OUT_PTS 4.5 -60.0 60.0] [hx RS03_PIN_PTS 4.0 -60.0 60.0]] [union [kx RS03_OUT_PTS 4.5 8.4 43.8 60.0] [kx RS03_OUT_PTS 4.5 8.4 -43.8 -60.0]]]
   [union [hy RS03_OUT_PTS 4.5 -90.0 -50.0] [hy RS03_PIN_PTS 4.0 -90.0 -50.0]]]]]
 [pub let bracket [difference cuts [intersection profile [bar leg-o -60.0 60.0]]]]
 [root bracket "al7075"]
