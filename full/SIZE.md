@@ -164,7 +164,7 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 | Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.2 |
 | Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.3 |
 | Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.8 |
-| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 2.1 |
+| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 1.9 |
 | Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
 | Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.1 |
@@ -175,13 +175,15 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
 
 ### Margins on every grid
+Thigh parts with all their screw holes. **Not run again with the new ones: knee tube, knee plates and the hip bracket's tube.**
+
 | Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
 | Hip arm | 2.10 | 2.24 | **1.59** | 1.94 |
-| Thigh head | 3.24 | 3.03 | 3.18 | **2.17** |
-| Thigh tube | 2.67 | **2.26** | 2.49 | 2.39 |
-| Fork block | 1.97 | 2.02 | 1.93 | **1.82** |
-| Side plates | 2.33 | **2.06** | 2.10 | 2.29 |
+| Thigh head | 3.25 | 3.04 | 3.17 | **2.17** |
+| Thigh tube | 2.68 | **2.25** | 2.48 | 2.39 |
+| Fork block | 1.94 | 2.01 | 1.93 | **1.78** |
+| Side plates | 2.36 | **1.94** | 1.95 | 2.17 |
 | Knee tube | 2.18 | 1.93 | **1.71** | 1.77 |
 | Knee plates | 7.93 | **3.08** | 4.49 | 4.94 |
 | Shin block | 3.19 | 3.01 | 2.33 | **2.11** |
@@ -267,11 +269,11 @@ Straight lines in between. The software has to limit both together. At 30 up the
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Foot plate | 3.05 | 1.84 | 2.42 | 2.11 |
-| Heel pad | 2.88 | 3.17 | 2.70 | 4.85 |
+| Foot plate | 3.05 | 1.84 | 2.42 | 2.10 |
+| Heel pad | 2.86 | 3.17 | 2.69 | 4.83 |
 | Toe pad | 3.68 | 2.59 | 4.99 | 4.88 |
-| Front block | 3.04 | 2.38 | 2.55 | 1.99 |
-| Rear block | 3.14 | 2.61 | 2.44 | 2.02 |
+| Front block | 3.02 | 2.38 | 2.53 | 1.99 |
+| Rear block | 3.16 | 2.62 | 2.45 | 2.03 |
 
 - The last 1 mm beside the screws' pressed circles is left out, as in the other parts. In the foot plate it reaches 1640 MPa on the finest grid, 480 on the one before. That is where the calculation ties the parts together, so it says little about the real plate.
 - With a plate of 6 the hole for the wires fell to 1.46 on the finest grid. So the plate is 7 and the pads 9 instead of 10.
