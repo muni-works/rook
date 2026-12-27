@@ -37,9 +37,9 @@ Without what the robot uses meanwhile. The computer and idle motors take about 1
 
 ## The cable
 - **Rectifier in the foot,** so only DC goes up. 300 W at 44 V is 7 A, 500 W is 11 A.
-- Two wires of 2.1 mm², 2.8 across each. Foot to battery 1.45 m: 1.2 W lost at 7 A, 3 W at 11 A, 81 g.
-- Way: ankle, shin between the sheets, behind the knee, through the hip, waist. Knee, hip and waist already have motor wires, so there it's two more wires. **The ankle is new:** nothing crosses it so far, and the loop has to follow the whole ankle range, up to 45 degrees toes-up and down.
-- Maybe simpler: feed the ankle motors' 48 V wires in the shin, then only the ankle needs new cable. That sends current backwards through nerv pro's leg port. nerv has to say if that's allowed.
+- Two wires of 2.1 mm² per foot, 2.8 across each. Foot to battery 1.45 m: 1.2 W lost at 7 A, 3 W at 11 A, 81 g.
+- Way: ankle, shin between the sheets, behind the knee, through the hip, waist. Knee, hip and waist already have motor wires, so there it's two more wires, in the waist four, where the room beside the turn motor is only about 4 mm. **The ankle is new:** nothing crosses it so far, and the loop has to follow the whole ankle range, up to 45 degrees toes-up and down.
+- **Own two wires per foot, all the way.** They go into the same charging circuit as USB-C, on the battery's own charging connection. Nothing flows backwards through nerv pro's leg ports.
 
 ## What the weight costs in walking
 Walking simulation with heavier feet, 8 runs each, scaled to 70 kg. No shoves tried. N.m, average:
@@ -53,7 +53,7 @@ Walking simulation with heavier feet, 8 runs each, scaled to 70 kg. No shoves tr
 All runs stayed up. With 0.5 kg that's about 40 W of 690, or 6 to 7 minutes less out of 2 hours. At 0.55 m/s it's about +4 %.
 
 ## Conditions
-1. Foot drawn with a flat bay 112 across and 8 high between heel and toes, the outside as approved.
+1. Cam's yes to the bay, then the foot drawn with a flat one 112 across and 8 high between heel and toes, the outside as approved.
 2. A floor plate with two coils and marks or a rim for the feet, within about 10 mm. Not started.
 3. One coil pair measured first: power, heat in the sole, effect of the ankle's metal.
-4. nerv's yes to the way into the battery.
+4. A charging circuit that takes USB-C and both feet. Not chosen yet.
