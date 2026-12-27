@@ -39,10 +39,12 @@ The pieces are drawn for the left leg, the right one is the mirror image. Run wi
 | Shin cover to the thigh's metal, knee 0 to 110 | 1.0 |
 | Ankle rods to the shin cover, foot's whole range | 1.1 |
 | Ankle rods to the sleeve | 3.7 |
+| Shoe, rear to front | 0.20 |
+| Shoe to the front block | 0.40 |
 | Shoe to shin cover and shin's metal, foot's whole range | over 3 |
 
 - Where a cover sits on metal it has 0.2 of air: thigh tube, side plates, knee tube, foot plate.
-- **The sleeve bends.** Tilted more than about 15 degrees the foot pushes against its lower end, and a gap opens on the other side between sleeve and shoe. That soft filament stands this over many steps is not shown.
+- **The sleeve bends.** Tilted more than about 15 degrees the foot pushes against its lower end, and a gap opens on the other side between sleeve and shoe. With both directions together the shoe touches it earlier: about 0.6 deep at toes 10 down and 10 sideways, 2 or more at the ends. That soft filament stands this over many steps is not shown.
 - **Upper half of the knee tube:** nothing touches it over 90 mm of width, there's room for gel, 2.0 to 2.8. The shell slides over it sideways when it goes on.
 - **Wires across the knee:** they lie as a loop in the empty ring between side plate and disc, r 35 to 65. The shin cover has an opening on each side, 12 wide, right in front of the notch in the knee tube, hidden behind the disc: a narrow lip in front keeps it out of sight in the seam. Behind it 6.7 to 7.7 are free between tube and cover. Keep the wires less than 55.5 from the leg's middle there, and on the inner side behind the lid's hook: at most 37 in front of the knee's axis from 57 to 107 below it. The loop itself is in [SIZE.md](../SIZE.md). How long the wires last is not shown.
 - The soft edges of thigh and shin are made of seven fine steps, 0.2 to 0.9: sand them, or they show.

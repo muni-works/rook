@@ -19,4 +19,4 @@ const tongue = (name: string, file: string, y: number, side: 'front' | 'rear', z
 writeFileSync(new URL('tongues.loon', dir), "; outlines of the lids' straight tongues, written by tongues.ts from the ring files. #[x z]\n" +
   tongue('THIGH-F1', 'thigh_in.loon', -33.9, 'front', 556, 586, 5) + tongue('THIGH-F2', 'thigh_in.loon', -33.9, 'front', 645, 685, 5) + tongue('THIGH-F3', 'thigh_in.loon', -33.9, 'front', 740, 770, 5) +
   tongue('THIGH-R', 'thigh_in.loon', -20.9, 'rear', 648, 688, 5) +
-  tongue('SHIN-F', 'shin_in.loon', -28.9, 'front', 238, 268, -7) + tongue('SHIN-F2', 'shin_in.loon', -28.9, 'front', 124, 142, -7) + tongue('SHIN-R', 'shin_in.loon', -28.9, 'rear', 238, 268, -7))
+  tongue('SHIN-F', 'shin_in.loon', -28.9, 'front', 238, 268, -7) + tongue('SHIN-F2', 'shin_in.loon', -28.9, 'front', 129, 142, -7) + tongue('SHIN-R', 'shin_in.loon', -28.9, 'rear', 238, 268, -7))
