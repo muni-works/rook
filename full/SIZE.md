@@ -70,7 +70,22 @@ Margins are from the exported parts, at the hardest moments of both walks below,
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
-**Open:** the screws between tube, rings and hub, the holder up to the waist motor, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+**Open:** the screws between tube, rings and hub, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+
+### Heat out of the hip motors
+**Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
+
+Minutes until the first motor's housing is at 75 degrees, from 25, calculated by [`heat/pelvis.ts`](heat/pelvis.ts), nothing measured:
+
+| | 0.4 m/s | 0.55 m/s |
+|---|---:|---:|
+| Dry | 27 | 10 |
+| **Paste** | **29** | **12** |
+| Paste, 5 litres of air per second through the pelvis | 38 | 13 |
+
+- **The metal isn't what holds the heat back, the cover is.** In front of and behind the tube there are only 3 to 5 mm of air, and the waist turn motor closes the way up. A fan in the chest can't reach the hips.
+- **An air way is kept free:** a slot in the tube's bottom, 40 x 24, right below the cable opening. Air can pass between the two motors' backs, 9 cm2. By itself it changes nothing, it is for a fan and vents, if Cam wants them later. Neither is drawn.
+- The tube with the slot: SLOTNUMBERS
 
 **The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
 
