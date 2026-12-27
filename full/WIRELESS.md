@@ -1,5 +1,7 @@
 # Charging through the feet, on paper
-Cam, 2026-12-27: "wireless charging through to feet if we can swing it". A check, not a design. No part is chosen. USB-C stays the default.
+Cam, 2026-12-27: "wireless charging through to feet if we can swing it". A check, not a design. No part is chosen.
+
+**Changed the same day:** rook full gets a plug and a charger outside, no USB-C and no charger inside. So the coils would need their own charge control in the robot. What is said about USB-C below is out of date.
 
 **Yes, with compromises: about 300 W per foot, both feet on a floor plate, a full charge in about 3 hours.** It costs about 0.45 kg per foot and about 6 minutes of walking per charge. The coil has to go into the foot while the foot is being drawn, later it won't fit.
 
