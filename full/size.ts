@@ -8,7 +8,7 @@ const f0 = (x: number) => x.toFixed(0), f1 = (x: number) => x.toFixed(1), row = 
 console.log(`scale ${S.toFixed(3)}`)
 const Z = { top: 524, neck: 347, shoulder: 258.6, waist: 46, hipPitch: -41, hipRoll: -130, knee: -316, ankle: -534 }
 for (const [n, z] of Object.entries(Z)) row(n, f0(up(z)))
-const thigh = up(Z.hipPitch) - up(Z.knee), shin = up(Z.knee) - up(Z.ankle), upper = 175 * S, fore = 143.8 * S
+const thigh = up(Z.hipPitch) - up(Z.knee), shin = up(Z.knee) - up(Z.ankle), upper = 175 * S, LOCK = 527, WRIST = [426.5, 488.5], fore = LOCK - upper // lock and wrist joints from the middle of the shoulder, the drawn arm
 row('thigh', f0(thigh)); row('shin', f0(shin)); row('upper arm', f0(upper)); row('forearm to the lock', f0(fore))
 
 // ---- motors, maker's sheets. TN: torque it still gives at a speed (rpm), read off the curve
@@ -60,7 +60,7 @@ const UP = 38, hc = .30; for (const a of [20, 30, 45]) console.log(`waist, ${UP}
 // arm straight out: [kg, m from the shoulder]; load in the hand at the lock + 90 mm
 const ARM: [number, number][] = [[1.6, .10], [1.5, .27], [1.0, .40], [.9, .50], [.7, .62]], L = 3, hand = (upper + fore) / 1000 + .09
 const sh = ARM.reduce((s, [m, x]) => s + m * g * x, 0), el = ARM.filter(([, x]) => x * 1000 > upper).reduce((s, [m, x]) => s + m * g * (x - upper / 1000), 0)
-console.log(`arm level: shoulder ${f0(sh)}, with ${L} kg ${f0(sh + L * g * hand)}; elbow ${f1(el)}, with ${L} kg ${f0(el + L * g * (hand - upper / 1000))}; wrist with ${L} kg ${f1((L * .09 + .7 * .09) * g + .3)}`)
+console.log(`arm level: shoulder ${f0(sh)}, with ${L} kg ${f0(sh + L * g * hand)}; elbow ${f1(el)}, with ${L} kg ${f0(el + L * g * (hand - upper / 1000))}; wrist joints with ${L} kg ${WRIST.map(w => f1((L + .7) * (hand - w / 1000) * g + .3)).join(' and ')}, empty ${WRIST.map(w => f1(.7 * (hand - w / 1000) * g + .3)).join(' and ')}`)
 
 // ---- battery
 const heat = (T: number, m = 'RS04', n = 1) => n * M[m].k * (T / n) ** 2

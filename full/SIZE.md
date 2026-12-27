@@ -17,7 +17,7 @@ The outer shape is in [`look/`](look/): shapes, the check that every motor fits,
 | Above the floor | | From joint to joint | |
 |---|---:|---|---:|
 | Top of the head | 1,820 | Upper arm | 291 |
-| Chest's top edge | 1,565 | Forearm, elbow to the lock for the hand | 239 |
+| Chest's top edge | 1,565 | Forearm, elbow to the lock for the hand | 236 |
 | Shoulder | 1,427 | Thigh, hip to knee | 482 |
 | Hip, forward/back axis | 928 | Shin, knee to ankle | 387 |
 | Hip, turn and sideways axes cross | 780 | Between the legs' middles | 260 |
@@ -183,11 +183,14 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
 | Upper arm turn, elbow | RS06 | 5 | 8 to 11 | 15 with 3 kg | 36 |
-| Forearm turn, 2 wrist joints | RS00 | 1 | 3.6 to 5 | 3.6 with 3 kg | 14 |
+| Forearm turn, 2 wrist joints | RS00 | 1.6 | 3.6 to 5 | 7 with 3 kg, palm joint 5 | 14 |
 
 - "All the time" is the maker's figure, standing still to turning, on a large metal plate. A real mount gives less. **An RS04 holds its full 120 only for 1 to 3 seconds.**
 - Leg figures are the mini's simulation, scaled by weight and height, +-30 %. The rest is by hand. **Holding the chest 30 degrees forward takes 64 per motor, more than it gives all the time: only for a while.** Deeper bending comes from the hips. The simulated knee and hip were cut off at 120.
 - **Hip sideways is the one to watch.** Recordings of another small robot, scaled the same way, gave up to 60 there on average instead of 30. Standing on one leg takes 77.
+
+- **Arm lengths, from the middle of the shoulder:** first wrist joint 426.5, palm joint 488.5, the hand's lock 527. The load in the hand counts 90 further out. **The first wrist joint can't hold 3 kg with the arm level all the time, only for a while.** An earlier version said 3.6 there, it left out the way from the joint to the lock.
+- The walking simulation has each arm as a plain rod without wrist or lock. The hand sitting 8.5 further out moves the arm's weight by about 2 mm, so it wasn't run again.
 
 ## Do the motors fit?
 ![Motors inside the outer shape](look/look-motors.jpg)
@@ -212,18 +215,18 @@ Boxes and cylinders in the approved outside, standing. Not real parts: screws, r
 | Heat pad and plate on it, together at most 5.5 | up to z 1525 | outside 3.2 at the corners: **round them** |
 | Shoulder motor plates, 6 | at the motors' faces | outside 7.6 |
 | Brake resistors, two per side, one above the other | -10, +-71.5, 1315 | 2 all round, off the battery |
-| Place for a fan, 60 x 60 x 25 | 53, 0, 1218 | lean motors 8.0, outside 10.1. The plates that hold the motors have to end before it |
+| Place for a fan, 60 x 60 x 25 | 53, 0, 1202 | frame 1.5 all round |
 | Collar, round 80, free for the head's lock | from z 1525 up | |
 
 Outside means the cover's outer face, 2.5 of it is the cover.
 
 - **Lean range: 30 forward, 15 back, 20 to each side, as an oval,** for example 21 forward together with 14 sideways. With real rod ends the full corners don't clear. An earlier version here allowed them, it was checked with thin rods only.
 - Rods 8 mm thick, 111.6 between the joints, cranks 62.1. Upper joints at 32.5, +-64.4, 1178.7, lower ones at 30.2, +-28.1, 1073.2. Leverage at the worst place 0.41 forward, 0.44 sideways. Holding the chest 30 forward takes about 68 per motor.
-- **A frame of flat, bolted sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. Not drawn, strength not checked.
+- **A frame of flat, bolted sheet has room:** 3 mm in front (x 68) and behind (x -85), from the lean motors up to the shoulder plates. See below.
 - **The legs' wires are tight at one spot.** There is a way 14 mm wide down to the waist, then only 3.7 to 4.2 beside and behind the waist turn motor, for wires about 3.5 thick. The waist cover has to be about 1.2 thick there on the inside, that leaves about 2 of air at the sides. The motor holder's fingers are in front and behind, so the wires pass at the sides. Wires flat side by side, the loop for turning above the motor.
 
 ### Waist, the metal
-Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The two plates that hold those motors come with the chest frame.
+Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The yoke has a foot 28 wide on the stop plate, above it 18.4 between the two plates of the chest frame.
 
 - **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 1.0 (rod to lean motor), 0.6 at the rod ends' own seats.
 - **Room to the outside,** cover included: 4.1 at the saddles, 2.2 in front of the motor holder, where the cover is 1.2 thick. The rest has more than 5.
@@ -234,13 +237,13 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Saddle | 8.23 | 7.56 | 7.70 | 7.20 |
+| Saddle | 4.81 | 5.61 | 6.35 | 6.09 |
 | Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
-| Yoke | 4.47 | 3.98 | 3.83 | 3.36 |
-| Stop plate, 10 thick | 2.83 | 2.27 | 2.35 | 2.42 |
+| Yoke | 6.75 | 6.07 | 5.99 | 5.11 |
+| Stop plate, 10 thick | 3.55 | 3.25 | 3.21 | 3.74 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
 
 The last millimetre beside a screw's pressed circle is left out. Falls and hits are not in it. The tube also carries the hardest moment of one hip over to the other one, both highest stresses added.
@@ -253,6 +256,16 @@ The hub's stops once more with finer grids, only the piece round each post. The 
 | Rear post | 3.23 | 2.20 | 2.37 | 2.05 |
 | Ear, sideways | 1.82 | 1.86 | 1.75 | 1.74 |
 | Rear corner post | 2.95 | 2.62 | 2.73 | 2.52 |
+
+The stop plate too, 10 thick. The yoke's block presses on it like an elastic bed that can't pull. A bed twice as stiff changes the lowest number by under 10 %:
+
+| | 0.8 mm | 0.6 | 0.5 |
+|---|---:|---:|---:|
+| Side | 3.74 | 3.19 | 3.21 |
+| Rear corner | 4.51 | 4.04 | 3.66 |
+| Front corner | 8.88 | 6.07 | 6.46 |
+| Front | 6.75 | 4.82 | 4.65 |
+| Rear | 5.46 | 4.88 | 4.73 |
 
 **The cross by hand.** Four pins of 10, bending 98 mm3 each, 5.4 from the shoulder to the sleeve's middle. 42CrMo4 hardened and tempered, yield 650.
 
@@ -267,7 +280,90 @@ The sleeves get 34 MPa at most.
 
 About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for 100, my guess, no shop asked: hub 350 / 90 dollars, motor holder 300 / 80, yoke 150 / 40, saddle 120 / 30, crank 100 / 25. The plate, keeper and drive sheets are laser cut.
 
-**Open:** the lean motors' plates, the cover that gives way, cables.
+**Open:** the cover that gives way, cables.
+
+### Chest, the metal
+Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](look/chest-layout.jpg). Flat parts and bars, nothing bent. One part is turned, the neck's riser.
+
+| Part | Pieces | From | Grams each |
+|---|---:|---|---:|
+| Lean motors' plates | 2 | 7075, 6 | 131 |
+| Beam between them | 1 | 7075 bar 18.4 x 23 | 109 |
+| Crossbars at its ends | 2 | 7075 bar 10 x 23 | 70 |
+| Floor under the battery | 1 | 7075, 3 | 162 |
+| Front sheet, back sheet | 1 + 1 | 7075, 3 | 361, 280 |
+| Shoulder plates | 2 | 7075, 6 | 138 |
+| Shoulder to front, shoulder to back | 2 + 2 | 7075, cut outlines | 39, 54 |
+| Rails beside the battery | 2 | 6061 bar 10 x 12 | 45 |
+| nerv pro's plate | 1 | 6061, 4 | 150 |
+| Its ties to front and back sheet | 2 + 2 | 7075, cut outlines | 24, 37 |
+| Neck's riser | 1 | 6061, turned, 62 across, 31.5 high | 157 |
+| Resistor plates, their blocks | 2 + 4 | 6061 | 41, 3 |
+| **All** | **28** | | **2.4 kg** |
+
+- **Room to the outside,** cover included: 3.0 at the closest, shoulder to front sheet. nerv pro's plate has 1.5 to nerv pro, the battery at least 1.0 all round.
+- **Battery:** stands on 1 mm of insulation, its case is screwed to the rails from the sides with four M4. It comes out forward, after the cover and the front sheet.
+- **Neck:** the mini's lock (`arm-chest-lathe`, 6 x M4 on a 24 circle) sits on the riser, its rest face at the height of the neck's foot. **Open:** its button has to be reached from outside at the collar.
+- **Heat of the lean motors:** paste between motor and plate, then beam, crossbars, front and back sheet. Not calculated yet with the covers on.
+- **Assembly:** yoke between the plates first, then both motors, their rear screws from between the plates with a hex key, 18 wide, open at the top and in front. Then beam, crossbars, floor. The beam's screws and pins are outside the motors' rims.
+- **Left and right:** lean motors' plates, shoulder plates and the ties to the back sheet are mirrored, each side has its own file. All others fit both sides, the crossbars front and back too.
+- **Metal round holes:** at least 2.0 between every countersink and the part's edge. Less in two places: 1.6 at the upper front screw of each shoulder plate, there the cover is only 0.6 away, and 1.9 at the stop plate's cut-out. Between two countersinks 0.9 at the lean motors' plates, 1.4 at the crossbars. Checked with [frame/edges.ts](frame/edges.ts) on the exported files.
+- **Cable ways,** widest bundle: arms 6 thick through the 20 x 10 opening, legs 15, head 18, waist 10, resistors 10, charging plug to the battery's top 10. Behind the battery's top edge there is only 2 in the middle, so its leads leave at the rear corners.
+- **Kept free:** the fan's place. The charger stays outside the robot.
+- **Feet:** [charging through the soles, on paper](WIRELESS.md).
+
+**Strength,** yield over highest stress. All parts together, joined only round their screws, on three grids lined up with the 3 mm sheets. Goal 1.5.
+- **Waist:** both lean motors at their limit (105 forward or 108 sideways, half of each together), 60 turning, 880 N down, 300 N level.
+- **Arms:** both shoulder motors' full 60 N.m, 43 across it, 100 N level, 150 N up or down, all at the shoulder plates. That doesn't depend on the arm's length.
+
+| | Waist, 1.5 mm | 1.0 | 0.75 | Arms, 1.5 mm | 1.0 | 0.75 |
+|---|---:|---:|---:|---:|---:|---:|
+| Lean motors' plates | 2.19 | 2.06 | 2.16 | 3.83 | 3.38 | 3.15 |
+| Beam between them | 3.89 | 3.51 | 2.89 | 3.64 | 3.65 | 2.67 |
+| Front crossbar | 4.39 | 4.26 | 3.93 | 4.15 | 3.91 | 3.41 |
+| Rear crossbar | 5.71 | 4.98 | 3.39 | 4.35 | 3.75 | 2.70 |
+| Floor | 6.74 | 5.92 | 6.30 | 5.71 | 4.90 | 5.13 |
+| Front sheet | 4.32 | 3.72 | 3.62 | 3.56 | 3.25 | 3.26 |
+| Back sheet | 3.80 | 3.43 | 3.32 | 3.63 | 3.50 | 3.41 |
+| Shoulder plates | 5.85 | 4.88 | 4.90 | 4.09 | 3.97 | 3.63 |
+| Shoulder to front | 9.64 | 7.79 | 9.18 | 3.59 | 3.94 | 3.79 |
+| Shoulder to back | 5.05 | 4.73 | 3.65 | 5.07 | 4.23 | 3.58 |
+| Rails | 7.30 | 5.67 | 6.71 | 4.30 | 3.37 | 3.68 |
+| nerv pro's plate | 17.46 | 13.04 | 12.25 | 6.12 | 5.05 | 5.22 |
+| Its ties and the riser | 16.06 | 10.61 | 11.13 | 5.93 | 4.36 | 4.25 |
+
+- **Do the screws hold by friction alone?** Friction 0.15, clamped with 5.5 kN per M4 and 9 kN per M5. The least share of the hardest push that friction holds, over all grids and loads:
+
+| Joint | Screws | Friction holds | Pins |
+|---|---|---:|---|
+| Beam to front crossbar | 4 M4 | 0.38 | two 4 x 14 |
+| Beam to rear crossbar | 4 M4 | 0.41 | two 4 x 14 |
+| Lean motor's plate to beam | 5 M4 | 0.54 | two 4 x 30 |
+| Yoke to lean motor's plate | 5 M5 | 1.28 | none |
+| Floor to beam | 4 M5 | 1.08 | none |
+| Floor to crossbars | 4 M4 | 1.37 | none |
+| Crossbars to front and back sheet | 6 M4 | 1.80 | none |
+| Shoulder plate to its two braces | 2 M4 | 1.02 | none |
+| Shoulder braces to front and back sheet | 4 M4 | 1.09 | none |
+
+- **So the beam has pins:** two at each end, 4 x 14, and two right through it and both lean motors' plates, 4 x 30, hardened. If friction did nothing, the hardest loaded pin gets 4.9 kN, about 390 MPa of shear. The metal round it gets 170 MPa of 435.
+- The four M5 per end drawn before could not hold either, 0.74, and their countersinks almost touched each other. They are M4 now and only clamp. The floor's four screws into the beam are M5 instead of M4.
+- In the waist's calculation the arms are held fast, so the joints at the shoulder plates get more there than in the robot. They are judged by the arms' loads, and there the shoulder plates' joints only just hold, 1.02.
+- The numbers here before were from a calculation that also tied the lean motors' plates to the beam at the motors' screws, which isn't so. All of them are new, with the final shape. Only the shoulder plates got 1.3 higher on top after the runs for arms, neck and the two coarser waist grids, that adds metal.
+- The last millimetre beside each screw's pressed circle is left out, there the number belongs to the calculation.
+- The lean motors' housings are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. **These stand-ins reach 178 MPa at the waist's hardest load, 1.35 to 2.5 against 6061, depending on the grid.** The real housing isn't known, so whether the motor takes that is open.
+- Falls, hits and the heat aren't in it.
+
+**The neck,** with 63 N level at the head's middle, 60 N up or down and the neck motors' 5.5 N.m:
+
+| | 1.5 mm | 1.0 | 0.75 |
+|---|---:|---:|---:|
+| Lowest margin, nerv pro's plate | 7.65 | 7.12 | 5.97 |
+| Wobble forward, Hz | 26 | 25 | 24 |
+| Wobble sideways, Hz | 36 | 36 | 35 |
+| Turning, Hz | 130 | 128 | 129 |
+
+Goal 15 Hz. With 2 kg moving at the head's middle, more than the 1.5 kg assumed for the head. The neck's own softness isn't in it, only the chest up to the lock. The push moves the head's middle 1.8 mm forward or 0.8 sideways.
 
 ## Weight, kg
 | | | Range | From |
