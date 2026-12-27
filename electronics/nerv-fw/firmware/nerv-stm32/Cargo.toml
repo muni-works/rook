@@ -1,0 +1,42 @@
+[package]
+name = "nerv-stm32"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "STM32H723VGT6 Embassy firmware for nerv (rook mini) and nerv-pro (rook full)"
+
+[features]
+default = ["nerv"]
+# rook mini board (4 ports, FDCAN1-3 + U18 MCP2518FD, 1 brake, 28 A cap)
+nerv = []
+# rook full board (5 ports, FDCAN1-3 + U18 + U43 MCP2518FD, 2 brakes, 80 A cap, U43 GPIO0 thigh fans)
+nerv-pro = []
+
+[dependencies]
+nerv-proto = { path = "../../crates/nerv-proto", default-features = false }
+nerv-core = { path = "../../crates/nerv-core", default-features = false }
+
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+critical-section = "1.2"
+
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread", "executor-interrupt"] }
+embassy-stm32 = { version = "0.6", features = [
+    "stm32h723vg",
+    "time-driver-tim2",
+    "exti",
+    "unstable-pac",
+] }
+embassy-time = { version = "0.5", features = ["tick-hz-1_000_000"] }
+embassy-usb = "0.6"
+embassy-sync = "0.9"
+embassy-futures = "0.1"
+embedded-can = "0.4"
+embedded-hal = "1.0"
+static_cell = "2.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = true

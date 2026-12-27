@@ -1,0 +1,14 @@
+[package]
+name = "nerv-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "100% host-testable no_std safety state machine, startup sequencer, monitors, and current limiters for nerv & nerv-pro"
+
+[features]
+default = []
+std = ["nerv-proto/std"]
+
+[dependencies]
+nerv-proto = { path = "../nerv-proto", default-features = false }
+libm = "0.2"
