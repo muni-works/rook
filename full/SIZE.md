@@ -137,7 +137,7 @@ Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin ab
 From the exported parts at the hardest moments of both walks, shoves included, each alloy with its own yield (7075: 435, 6061: 240). Below the thigh tube the parts touch only round their screws. The last 1 mm beside a clamped face or a screw's rim is left out: there the number belongs to the calculation, not to the part. If the two ankle motors carried nothing at all, the lowest spot, beside the box's top, would have 1.49.
 
 - **Two parts were changed because of the finer grids:** the shin block holds the knee tube further round, with 12 screws instead of 10 (the tube had fallen to 1.36). The shin sheets are 1 mm wider at the rear beside the box's top (1.48 before).
-- **For the shop:** the knee tube's twelve M4 countersinks are not drawn. True 90 degree cones from the inside, 8.4 across at the inner face. They are in the calculation. The thigh tube's eight M5 are drawn, from the outside.
+- **Countersinks are drawn as true 90 degree cones:** the knee tube's twelve M4 from the inside, 8.4 across at the inner face, the thigh tube's eight M5 from the outside.
 
 - **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
 - **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
@@ -234,12 +234,12 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Saddle | 8.23 | 7.56 | 7.70 | 7.20 |
+| Saddle | 4.81 | 5.61 | 6.35 | 6.09 |
 | Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
-| Yoke | 4.47 | 3.98 | 3.83 | 3.36 |
+| Yoke | 4.05 | 4.21 | 3.80 | 3.50 |
 | Stop plate, 10 thick | 2.83 | 2.27 | 2.35 | 2.42 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
 
@@ -253,6 +253,16 @@ The hub's stops once more with finer grids, only the piece round each post. The 
 | Rear post | 3.23 | 2.20 | 2.37 | 2.05 |
 | Ear, sideways | 1.82 | 1.86 | 1.75 | 1.74 |
 | Rear corner post | 2.95 | 2.62 | 2.73 | 2.52 |
+
+The stop plate too, 10 thick. The yoke's block presses on it like an elastic bed that can't pull. A bed twice as stiff changes the lowest number by under 10 %:
+
+| | 0.8 mm | 0.6 | 0.5 |
+|---|---:|---:|---:|
+| Side | 2.42 | 2.19 | 2.15 |
+| Rear corner | 3.12 | 2.98 | 2.69 |
+| Front corner | 5.36 | 4.22 | 4.31 |
+| Front | 6.46 | 4.63 | 4.46 |
+| Rear | 5.26 | 4.69 | 4.54 |
 
 **The cross by hand.** Four pins of 10, bending 98 mm3 each, 5.4 from the shoulder to the sleeve's middle. 42CrMo4 hardened and tempered, yield 650.
 
