@@ -1,0 +1,55 @@
+; rook full arm: cover of the shoulder, two printed halves, front and rear: the collar and a round cap over each leg of the bracket. DRAWING, do not print yet.
+; FRAME   as shoulder_bracket.loon: x forward, y along the first shoulder axis, away from the body, z across, 0 = middle of the shoulder. Left arm; the right one is the mirror image
+; OUTSIDE the agreed shape, cut into slices by full/look/src/bin/shoulder_rings.rs, see skins.sh. Wall 1.8
+; LINE    x 0, on top, the halves stand 0.2 apart. Underneath the shape is open, the halves never meet there
+; GOES ON from the front and from the rear. Rear half 1.2 lower than its place, its tongue on top goes under the front half's rib, then up
+; HOLDS   one M3x10 screw for plastic from below, x -6 y -54, up inside the collar: with the arm raised it is reached from the armpit through the open underside. It pulls the rear half up, that keeps the tongue hooked
+; SITS    a cup round the end of each leg, 0.2 of air. A finger behind the bracket's rounded corner keeps the cover from sliding outward
+; WIRES   pass between the legs and round the pivot inside the arm's cover, nothing here is near them
+; PRINT   PETG or ASA, standing on the chest end
+[use full.arm.cover.skin.front_mid_out [FRONT-MID-OUT]] [use full.arm.cover.skin.front_over_out [FRONT-OVER-OUT]] [use full.arm.cover.skin.front_under_out [FRONT-UNDER-OUT]]
+[use full.arm.cover.skin.front_mid_in [FRONT-MID-IN]] [use full.arm.cover.skin.front_over_in [FRONT-OVER-IN]] [use full.arm.cover.skin.front_under_in [FRONT-UNDER-IN]]
+[use full.arm.cover.skin.rear_mid_out [REAR-MID-OUT]] [use full.arm.cover.skin.rear_over_out [REAR-OVER-OUT]] [use full.arm.cover.skin.rear_under_out [REAR-UNDER-OUT]]
+[use full.arm.cover.skin.rear_mid_in [REAR-MID-IN]] [use full.arm.cover.skin.rear_over_in [REAR-OVER-IN]] [use full.arm.cover.skin.rear_under_in [REAR-UNDER-IN]]
+[use full.arm.cover.skin.top_out [TOP-OUT]]
+[use full.arm.lib [arc bar flat cyx cyz]]
+[let solid [fn [rs] [loft [map [fn [r] [sketch 0.0 [nth r 0] 0.0 0.0 0.0 1.0 1.0 0.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+[let three [fn [a b c] [union [solid a] [union [solid b] [solid c]]]]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let F-OUT [three FRONT-MID-OUT FRONT-OVER-OUT FRONT-UNDER-OUT]] [let F-IN [three FRONT-MID-IN FRONT-OVER-IN FRONT-UNDER-IN]]
+[let R-OUT [three REAR-MID-OUT REAR-OVER-OUT REAR-UNDER-OUT]] 
+; the rear inside a hundredth off: no two flat faces in one plane, builds in seconds instead of ten minutes
+[let R-IN [translate 0.011 0.007 0.017 [three REAR-MID-IN REAR-OVER-IN REAR-UNDER-IN]]]
+; a leg seen along x, a wider: half width 25, end radius 26
+[let leg [fn [a x0 x1] [bar [flatten #[#[#[-59.0 [- -25.0 a]] #[-7.0 [- -25.0 a]]] [arc 0.0 0.0 [+ 26.0 a] -74.0 74.0 48] #[#[-7.0 [+ 25.0 a]] #[-59.0 [+ 25.0 a]]]]] x0 x1]]]
+; between the legs all is open, toward the arm too
+[let between [bx -46.25 46.25 -70.0 60.0 -26.6 26.6]]
+[let cup [fn [x0 x1] [difference [leg 0.2 -60.0 60.0] [intersection [leg 1.8 x0 x1] [bx -60.0 60.0 -44.0 40.0 -40.0 40.0]]]]]
+; behind the corner: radius 11 about x 35 y -58.8
+[let round [union [translate 35.0 -58.8 0.0 [cyz 11.25 -20.0 20.0]] [bx 30.0 46.25 -58.8 -40.0 -20.0 20.0]]]
+[let finger [difference round [bx 41.8 48.6 -65.5 -52.0 -10.0 10.0]]]
+; its bridge to the wall
+[let web [fn [x0 x1] [bx x0 x1 -57.6 -52.6 -6.0 6.0]]]
+[let rod [fn [r z0 z1] [translate -6.0 -54.0 0.0 [cyz r z0 z1]]]]
+; the round gap toward the arm, cut once more as a smooth body: between two slices the straight lines stand proud of it
+; beyond y -38.8 only a feather edge is left of the collar: off
+[let gap [union [bx -39.9 39.9 -38.8 60.0 26.2 70.0] [loft [map [fn [i] [let x [* 1.995 i]] [let r [* 61.35 [pow [- 1.0 [pow [/ [abs x] 50.85] 3.8]] [/ 1.0 3.8]]]]
+  [sketch x 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 #[[polygon [flatten [map [fn [k] [let a [* 0.0654498469 k]] #[[* r [cos a]] [* r [sin a]]]] [range 0 96]]]]]]] [range -20 21]]]]]
+; the arm raised to its end at 145 (the axis is tilted 10), 1.2 to 1.3 bigger: the collar's edge stays clear of it
+[let up [intersection [difference [union [cyx 50.3 39.9 60.0] [cyx 50.3 -60.0 -39.9]] [bx -44.0 44.0 -52.0 -30.0 28.0 72.0]] [rotate 155.0 0.0 0.0 [scale 1.022 1.022 1.022 [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] TOP-OUT]]]]]]
+[let clear [union gap up]]
+; the cap's outer edge, beyond the leg's round end: solid
+[let edge [bx 40.0 60.0 28.0 60.0 -40.0 40.0]]
+; ---- front ----
+[let f-block [bx -10.0 8.6 -57.2 -50.0 41.7 49.5]]
+; what stays inside the wall
+; the collar's thin tip is solid
+[let tip [bx 0.1 46.5 -44.0 -30.0 28.5 70.0]]
+[let f-keep [union [union tip [union edge [cup 42.0 60.0]]] [union [bx 2.5 5.2 -56.5 -46.0 53.9 60.0] [union [bx 0.1 9.0 -57.4 -49.7 26.0 48.0] [web 47.0 64.0]]]]]
+[pub let front [difference [rod 1.25 40.0 49.0] [union [union f-block finger] [difference [difference f-keep [union F-IN between]] [difference clear F-OUT]]]]]
+; ---- rear ---- drawn as its mirror image, x to the rear, turned over at the end
+[let r-rod [fn [r z0 z1] [translate 6.0 -54.0 0.0 [cyz r z0 z1]]]]
+[let r-tongue [union [bx -8.0 8.7 -55.8 -46.7 52.2 53.8] [bx -8.0 -5.5 -55.8 -46.7 53.0 54.9]]]
+[let r-keep [union [union tip [union edge [cup 42.0 60.0]]] [union [bx 2.0 9.0 -56.0 -46.5 52.0 60.0] [union [bx 0.1 11.5 -57.4 -46.5 26.0 41.5] [web 47.0 64.0]]]]]
+[pub let rear [scale -1.0 1.0 1.0 [difference [union [r-rod 1.7 20.0 50.0] [r-rod 3.3 20.0 38.0]] [union [union r-tongue finger] [difference [difference r-keep [union R-IN [union between [bx 46.0 51.7 -46.0 -33.0 -14.0 -2.0]]]] [difference clear R-OUT]]]]]]
+[root front "print"] [root [translate -30.0 0.0 0.0 rear] "print"]
