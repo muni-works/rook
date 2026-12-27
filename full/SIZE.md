@@ -226,8 +226,13 @@ Left leg, drawn in [`frame/foot.loon`](frame/foot.loon), all parts fit right too
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-@FT@
+| Foot plate | 3.05 | 1.84 | 2.42 | 2.11 |
+| Heel pad | 2.88 | 3.17 | 2.70 | 4.85 |
+| Toe pad | 3.68 | 2.59 | 4.99 | 4.88 |
+| Front block | 3.04 | 2.38 | 2.55 | 1.99 |
+| Rear block | 3.14 | 2.61 | 2.44 | 2.02 |
 
+- The last 1 mm beside the screws' pressed circles is left out, as in the other parts. In the foot plate it reaches 1640 MPa on the finest grid, 480 on the one before. That is where the calculation ties the parts together, so it says little about the real plate.
 - With a plate of 6 the hole for the wires fell to 1.46 on the finest grid. So the plate is 7 and the pads 9 instead of 10.
 - By hand: cross's stubs 2.2, pin 2.6, against 650 MPa.
 
