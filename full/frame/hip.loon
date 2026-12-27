@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Real motors and tube to be measured, screws, stops and cables not finished !!
+; !! DO NOT MAKE: draft. Real motors and tube to be measured, cables not finished !!
 ;
 ; hip.loon -- rook full, hip metal, left side. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
@@ -8,6 +8,14 @@
 ;        bracket-tube  2x  the pelvis's tube, 51.1 long, its front 9 mm turned down to 122.4
 ;        bracket-hub   2x  6061, turned, one curved cut with the tube's step
 ;        drive-sheet  30x  spring steel 0.2, laser cut, 5 per joint
+;        drive-spacer  6x  6061, 1.5 thick, between a motor's output and its sheets
+;        drive-washer  6x  steel, 2 thick, on top of the sheets, under the screws' heads
+; SCREWS class 12.9, thread glue, every joint
+;        sheets into hub    12x M3x8 button head, from the motor's side, before the hub goes into its bearing
+;        sheets to output   9x M5x10 cap head, through the hollow hub, 5.5 of 6.5 in the motor
+;        ring or arm        10x M4x10 cap head per motor, 4.5 of 5 in the motor
+;        ring in its tube   10x M4x8 button head. On the bracket each in a flat spot, 1.3 clear of the thigh's head
+; PULL   the bearing's inner ring is glued onto its hub (bearing glue), so the hub can't slide out downward. Hub, bearing and ring come off as one
 ; BUY    61816-2RS, 80 x 100 x 10, at least 13.3 kN static: 6x
 ; MOTORS RS04. Front against the ring, 10x M4 from the bearing's side, heads sunk
 ; HEAT   thin paste between each motor and its ring, and between ring and tube. No pads, the motors come out as before
@@ -34,14 +42,18 @@
   [difference [cz 50.0 -1.0 10.0]]
   [difference [cz 46.0 -1.0 12.0]]
   [difference [spots 10 53.0 18.0 36.0 4.5 -1.0 12.0]]
-  [difference [spots 10 53.0 18.0 36.0 7.5 5.0 12.0]]
+  [difference [spots 10 53.0 18.0 36.0 7.5 5.5 12.0]]
   [difference [fold-u [map [fn [k] [rotate 0.0 0.0 [* 36.0 k] [translate 52.0 0.0 5.5 [rotate 0.0 90.0 0.0 [cylinder-n 1.65 10.0 24]]]]] [range 0 10]]]]]]
 
+[let out-holes [fn [z0 z1] [fold-u [concat [map [fn [p] [translate [nth p 0] [nth p 1] z0 [cylinder-n 2.7 [- z1 z0] 32]]] RS04_OUT_PTS] [map [fn [p] [translate [nth p 0] [nth p 1] z0 [cylinder-n 3.05 [- z1 z0] 32]]] RS04_PIN_PTS]]]]]
 ; ---- drive sheet, own frame, 0.2 thick: free between r 23 and 31
 [let drive-sheet [pipe [cz 42.0 2.0 2.2]
   [difference [cz 7.0 1.0 3.0]]
-  [difference [spots 9 18.0 0.0 40.0 5.4 1.0 3.0]]
+  [difference [out-holes 1.0 3.0]]
   [difference [spots 12 35.5 15.0 30.0 3.3 1.0 3.0]]]]
+; the RS04's output: nine M5 in threes, three raised pins of 6 between them
+[let drive-spacer [pipe [cz 23.0 0.5 2.0] [difference [cz 7.0 0.0 3.0]] [difference [out-holes 0.0 3.0]]]]
+[let drive-washer [pipe [cz 23.0 3.0 5.0] [difference [cz 7.0 2.0 6.0]] [difference [out-holes 2.0 6.0]]]]
 
 ; ---- hub that sits in a bearing, own frame: z 3 to top, land of 1.5 against the inner ring
 [let hub-body [fn [top] [union [cz 40.0 3.0 top] [cz 43.0 10.2 top]]]]
@@ -73,13 +85,15 @@
   [difference [difference [at-pitch [cz 66.0 -20.0 30.0]] [bx -80.0 40.0 840.0 80.0 68.6 990.0]]]
   [difference [at-pitch [spots 12 35.5 15.0 30.0 2.5 2.0 11.0]]]
   [difference [at-turn [spots 10 53.0 18.0 36.0 4.5 -1.0 12.0]]]
-  [difference [at-turn [spots 10 53.0 18.0 36.0 7.5 5.0 12.0]]]]]
+  [difference [at-turn [spots 10 53.0 18.0 36.0 7.5 5.5 12.0]]]]]
 
 ; ---- bracket: tube round the sideways motor, ring in front, hub on top. The tube's front is turned down for the thigh's cover, the hub's foot follows that step
 [let R_C 61.2] [let Z_C 2.0]              ; radius in front, where it begins
 [let bracket-tube [pipe [at-side [cz T_O -40.1 11.0]]
   [difference [at-side [cz T_I -42.0 12.0]]]
   [difference [at-side [difference [cz R_C [- Z_C 1.0] 13.0] [cz 80.0 Z_C 12.0]]]]
+  ; ten M4 into the ring, flat spots for their heads
+  [difference [at-side [fold-u [map [fn [k] [rotate 0.0 0.0 [* 36.0 k] [translate 0.0 0.0 5.5 [rotate 0.0 90.0 0.0 [union [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]] [translate 0.0 0.0 R_C [cylinder-n 4.1 6.0 32]]]]]]] [range 0 10]]]]]
   [difference [intersection [bx -40.0 100.0 [+ Z_S 40.0] 23.0 160.0 870.0] [turn-cz 24.5 [+ Z_S 40.0] 870.0]]]]]  ; reaching the 9x M5
 [let bracket-hub [pipe [at-turn [union [cz 40.0 3.0 50.0] [cz 43.0 10.2 50.0]]]
   [difference [at-turn [hub-cuts 14.0]]]

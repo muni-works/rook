@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Nothing measured on real parts, rods and their ends not finished !!
+; !! DO NOT MAKE: draft. Nothing measured on real parts !!
 ;
 ; foot.loon -- rook full, foot metal and ankle joint, left leg. Run with VCAD_LOON_PATH=<repo root>. mm.
 ; Measured from the ankle's crossing point: x forward, y left, z up. The floor is z -60. The parts at the end are in their places above the floor
@@ -13,7 +13,7 @@
 ;        ankle-pin    1x  42CrMo4, turned, 14 x 59.2, M6 in both ends. Sits in the shin sheets
 ;        foot-sole    1x  TPU, printed, ribbed, 6 thick. Six M4 from below, comes off for a new one
 ; BUY    plain bearings with flange 14/16, 17 long: 2x in the cross. 12/14: 15 long in front, 12 behind
-;        rods' lower ends, bolts M5 and cones like the mini's (ankle.loon): the balls swivel 20.5 degrees here, 24 is possible
+;        rods, cranks and their pins: ankle-rods.loon. The pins sit in the rear block with M8, seats 0.9 deep
 ; BAY    round, 112 across, 9 high, between heel and toes under the plate: room for a charging coil of 8. Empty, nothing in it. Its two wires go up through the hole in the plate, back over the front block and up the shin's front
 ; ORDER  cross onto its pin between the shin sheets, blocks onto the cross from front and rear, then both onto the plate
 [let D2R 0.017453292519943295]
@@ -43,11 +43,14 @@
 [let toe-spots #[#[127.0 -42.0] #[127.0 42.0] #[127.0 -14.0] #[127.0 14.0] #[168.0 -24.0] #[168.0 24.0]]]
 [let sole-spots #[#[-42.0 -40.0] #[-42.0 40.0] #[-61.0 0.0] #[148.0 -38.0] #[148.0 38.0] #[174.0 0.0]]]
 
+[let shoe-spots #[#[20.0 43.5] #[20.0 -43.5]]]
 [let foot-plate0 [pipe [whole Z_PAD Z_PLATE]
   [difference [holes front-spots 3.2 -50.0 -30.0]] [difference [sinks front-spots 6.4 Z_PAD]]
   [difference [holes rear-spots 3.2 -50.0 -30.0]]
   [difference [holes toe-spots 2.7 -50.0 -30.0]] [difference [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] -42.8 [cone 1.5 5.5 4.0]]] toe-spots]]]
-  [difference [cz 111.0 0.0 4.5 -50.0 -30.0]]]]
+  [difference [cz 111.0 0.0 4.5 -50.0 -30.0]]
+  ; the shoe's two screws, M3 flat heads from below
+  [difference [holes shoe-spots 1.7 -50.0 -30.0]] [difference [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] [- Z_PAD 0.01] [cone 3.2 1.7 1.5]]] shoe-spots]]]]]
 [let heel-pad0 [pipe [intersection [whole Z_SOLE Z_PAD] [bx -100.0 -80.0 -70.0 3.0 80.0 0.0]]
   [difference [holes rear-spots 3.2 -60.0 -30.0]] [difference [sinks rear-spots 6.4 Z_SOLE]]
   [difference [holes [slice sole-spots 0 3] 1.65 -60.0 -30.0]]
@@ -70,7 +73,7 @@
   [difference [holes front-spots 2.5 -50.0 -26.5]]]]
 ; ---- rear block. Its top stops at 26 toes down
 [let PIN-X -33.0] [let PIN-Z 2.0]
-[let rod-pin-hole [translate PIN-X 19.0 PIN-Z [rotate -98.0 0.0 0.0 [translate 0.0 0.0 -20.0 [cylinder-n 2.1 30.0 32]]]]]
+[let rod-pin-hole [translate PIN-X 19.0 PIN-Z [rotate -98.0 0.0 0.0 [translate 0.0 0.0 -20.0 [union [cylinder-n 3.4 30.0 48] [translate 0.0 0.0 9.9 [cylinder-n 7.2 12.0 64]]]]]]]
 [let rear-block0 [pipe [fold-u #[
     [bx -66.0 -30.0 Z_PLATE -16.0 30.0 -30.0]
     [ext-y #[#[-60.0 -32.0] #[-17.0 -32.0] #[-17.0 0.5] #[-41.0 0.5] #[-41.0 -8.0]] -10.0 10.0]

@@ -70,7 +70,13 @@ Margins are from the exported parts, at the hardest moments of both walks below,
 
 The hip arm's inner corner beside the turn motor is round with 3 mm now, before it was sharp and gave 1.8. The motor's own edge is sharp, so the round sits in a 1.5 mm deep groove around it. In both parts' files the round is drawn as short straight pieces or small steps: the shop has to be told that it is a radius of 3.
 
-**Open:** the screws between tube, rings and hub, end stops, cables, and the tube's real inside (the motor has 0.3 mm of air).
+**Screws** are listed at the top of each drawing in [`frame/`](frame/), with lengths and how deep they sit. The bearing's inner ring is glued onto its hub, that keeps the hub from sliding out.
+
+**A mistake found while listing them:** the drive sheets had their nine inner holes evenly spaced, the RS04 has them in threes. Corrected. A spacer below and a washer above the sheets were missing too.
+
+**Hips and knees have no end stops of their own.** The motors' software limits hold the range, as at the waist. The knee's metal meets at about 120 degrees, 10 past its range.
+
+**Open:** cables, and the tube's real inside (the motor has 0.3 mm of air).
 
 ### Heat out of the hip motors
 **Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
@@ -112,6 +118,15 @@ Goal: 30 minutes of slow walking, 45 on the pad with nearly straight knees, agai
 **Rain:** the seams aren't tight today either, but a fan pulls drops and dust in at waist and hips, right above the motors. So in rain the fan stays off, and rook has the 22 minutes of version 2. A fine mesh behind the seams helps against splashes and dust, not against rain, and costs air. **Blowing the other way** would keep the hips dry and draw in dirt from the floor instead.
 
 **Cam picked 3 on 2026-12-27.**
+
+**Where the gel goes,** soft, between metal and cover. It sticks to the metal, the cover comes off without the motors:
+
+| Place | Size, mm | Gap |
+|---|---|---|
+| Pelvis tube, front and rear, between the cover's ribs | 56 x 33 each | 3.4 to 5.3 front, 4.5 to 6.6 rear |
+| Knee tube, over the top from front to rear | 90 wide, 160 along the curve | 2.0 to 2.8 |
+
+The sides stay free for the air. None on the thigh tube: the fan's air cools it.
 
 **The leg goes 38 degrees out** without an opening to be seen while standing. For that the ball between hip and thigh has a radius of 71.5, the hips are 6 mm wider per side right above the seam, and the seam runs lower on the outside. Turned out by more than about 25 degrees, the opening's edge shows. The thigh's cover may be only 1.8 mm thick beside the bracket.
 
@@ -181,16 +196,36 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **Countersinks are drawn as true 90 degree cones:** the knee tube's twelve M4 from the inside, 8.4 across at the inner face, the thigh tube's eight M5 from the outside.
 
 - **No front or rear plate on the shin.** Closing it was tried: front, rear, both, and all round. Not needed once the sheets keep their full width past both motors.
-- **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
+- **For that the ankle rods are bent outward** and pass outside the sheets, see [ankle rods](#ankle-rods-and-cranks).
 - **The side plates are 3.2 mm, not 4.** With 4 the thigh's cover would have 0.6 mm left at one spot.
 - **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
 - **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side, less when both come together: see [the foot](#foot-and-ankle-metal).
 - Over the whole bend of 0 to 110 the metal keeps at least 2 mm to the other half's cover. Between the side plates and the knee tube are 0.5 mm.
-- **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. An ordinary fan of this size [gives up to 41 m³/h or 62 Pa at 2.8 W and 12 V](https://uk.rs-online.com/web/p/axial-fans/6246599), about 11 m³/h at 30 Pa are needed. **Open:** the fan's type and its 12 V. Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
+- **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. About 11 m³/h at 30 Pa are needed. The fan is picked, see [covers](#covers-of-chest-waist-pelvis-and-hips). Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
 
 **The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
 
-**Open:** the head's screws into the tube, end stops, cables, the rods' ends.
+- **Knee motors in their tube:** ten headless M2.5 screws per end, through the tube into the knee plate's edge. They carry the turning force, about 200 N each. There's no room for heads: 2 mm to the tube's end, 0.5 to the side plate. Pushes sideways hardly load them, because the fork clamps both motors from outside.
+- **Side plates:** all heads sunk flush, the outside is only 3.5 mm away. So each uses 6 of the motor's 9 screws, the heads of all nine would touch. By friction they hold about 180 N.m, the motor gives 120.
+
+**Open:** cables.
+
+### Ankle rods and cranks
+Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for making.**
+
+| Part, per leg | From | Weight | Price each for 2 / 100, my guess |
+|---|---|---:|---:|
+| Upper rod, 259 long | S700MC sheet, 7, laser cut, one bend | 110 g | 35 / 10 |
+| Lower rod, 169 long | the same, 6 | 57 g | 30 / 9 |
+| Crank, 2 | 7075, milled | 16 g | 70 / 18 |
+| Crank pin, 2, and rod pin, 2 | 42CrMo4, turned | 11 g | 25 / 5 |
+| Plain ball bearing GE 6, 4 | bought | 4 g | |
+
+- **Flat strips instead of round rods with screwed ends.** No thread, no locknut, nothing that can come loose. The upper joints tilt by only 0.4 degrees over the whole range, so the crank's flat face beside the eye keeps the rod from twisting, 3 degrees at most.
+- **Least air over the ankle's whole range,** rods twisted by up to 5 degrees: 0.73 upper rod to shin sheet, 0.93 lower one, 2.4 to the approved outside, 3.4 to the sheets' screw heads.
+- **Strength by hand** at the motor's full 36 N.m, 1.9 kN, bent shape and buckling included: 2.0 upper, 2.4 lower. The round one had 1.6.
+- **The length can't be adjusted.** The ankle's zero is set in software.
+- The foot's rear block now has M8 threads for the rod pins, before M5 which was too weak for a pin standing out 9 mm.
 
 ## Foot and ankle metal
 ![Foot without its cover, from above and from below. Orange: the coil's place](look/foot.jpg)
@@ -242,7 +277,9 @@ Straight lines in between. The software has to limit both together. At 30 up the
 - With a plate of 6 the hole for the wires fell to 1.46 on the finest grid. So the plate is 7 and the pads 9 instead of 10.
 - By hand: cross's stubs 2.2, pin 2.6, against 650 MPa.
 
-**Open:** rods and their ends, screws' lengths, the sole's grip and wear, the cover's fixing.
+- **Two M3 holes for the shoe** at x 20, 43.5 to each side, countersunk from below.
+
+**Open:** the sole's grip and wear.
 
 ## Knee: two RS04 on one axis
 **Decided: (b).** 

@@ -1,4 +1,4 @@
-; !! DO NOT MAKE: draft. Real motors and tube to be measured, screws, stops and cables not finished !!
+; !! DO NOT MAKE: draft. Real motors and tube to be measured, cables not finished !!
 ;
 ; shin.loon -- rook full, shin metal with both knee motors, left side. Run with VCAD_LOON_PATH=<repo root>. mm.
 ; Measured from the knee, leg's middle: x forward, y left, z up, standing. The parts at the end are in their places above the floor
@@ -8,6 +8,12 @@
 ;        shin-block   2x  7075, milled. Holds the tube from below over 100 mm with 12x M4 countersunk from inside, shin sheets left and right
 ;        shin-sheet   2x -a, 2x -b, 7075 sheet, 4 thick, laser cut. From the knee to the ankle, both ankle motors between them. a holds the upper motor, b the lower one
 ;        shin-box     2x  7075, milled, 50.8 x 38.1 x 96, walls 4.8. Closes the sheets below the motors: the foot twists with up to 212 N.m
+; SCREWS class 12.9, thread glue
+;        knee motor to plate  10x M4x8 countersunk, 4 of 5 in the motor
+;        plate in the tube    10x M2.5x6 set screw per end, flush. Pushes sideways don't pull on them: the thigh's fork holds both motors together like a clamp
+;        tube to block        12x M4x8 countersunk
+;        sheets to block      6x M5x12 button head a side. Sheets to box 6x M5x8 button head a side
+;        ankle motor          6x M3x10 button head, 6 of 8.5 in the motor
 ; MOTORS knee: 2x RS04 back to back, outputs outward. Ankle: 2x RS06, the upper one's output to the left, the lower one's to the right
 [use shared.robstride [RS06_FRONT_PTS]]
 [let D2R 0.017453292519943295]
@@ -31,12 +37,17 @@
 [let at-saddle [fn [p o] [translate 0.0 [nth p 1] 0.0 [rotate 0.0 [nth p 0] 0.0 o]]]]
 [let sink [translate 0.0 0.0 [- -1.92 T_I] [cone 2.28 5.0 2.72]]]
 [let sinks [fn [o] [fold o [fn [o p] [difference [at-saddle p sink] o]] saddle-pts]]]
+; ten M2.5 set screws per end, flush, threaded into the knee plate's edge: they carry the motor's torque
+[let edge-holes [fn [r y0] [fold-u [map [fn [k] [translate 0.0 y0 0.0 [rotate 0.0 [* 36.0 k] 0.0 [translate 0.0 0.0 55.5 [cylinder-n r 12.0 24]]]]] [range 0 10]]]]]
 [let bores [fn [o] [fold o [fn [o p] [difference [at-saddle p [translate 0.0 0.0 -80.0 [cylinder-n 2.25 18.5 24]]] o]] saddle-pts]]]
 [let knee-tube0 [pipe [ky 0.0 0.0 T_O -56.2 56.2] [difference [ky 0.0 0.0 T_I -60.0 60.0]] sinks bores
+  [difference [edge-holes 1.3 54.2]] [difference [edge-holes 1.3 -54.2]]
   [difference [translate 20.0 0.0 -70.0 [cylinder-n 8.0 20.0 32]]]]]    ; cables, down through the block
 [let knee-plate0 [pipe [ky 0.0 0.0 [- T_I 0.05] 52.2 56.2]
   [difference [ky 0.0 0.0 46.0 50.0 60.0]]
-  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [translate [* 53.0 [cos a]] 54.25 [* 53.0 [sin a]] [rotate -90.0 0.0 0.0 [cone 2.25 4.22 1.97]]]] [range 0 10]]]]
+  [difference [edge-holes 1.025 54.2]]]]
 
 ; ---- block
 [let bolts #[#[-39.0 -66.0] #[-39.0 -78.0] #[35.0 -66.0] #[35.0 -78.0] #[-16.0 -75.0] #[12.0 -75.0]]]
