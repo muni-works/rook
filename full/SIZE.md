@@ -210,7 +210,17 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **Knee motors in their tube:** ten headless M2.5 screws per end, through the tube into the knee plate's edge. They carry the turning force, about 200 N each. There's no room for heads: 2 mm to the tube's end, 0.5 to the side plate. Pushes sideways hardly load them, because the fork clamps both motors from outside.
 - **Side plates:** all heads sunk flush, the outside is only 3.5 mm away. So each uses 6 of the motor's 9 screws, the heads of all nine would touch. By friction they hold about 180 N.m, the motor gives 120.
 
-**Open:** cables.
+### Wires through the knee
+**On paper, nothing bent by hand yet.** Both knee motors sit in the shin, so their wires cross the knee too.
+
+- **A hairpin loop on each side,** in the empty ring between side plate and outer disc, r 35 to 63 from the axis. One end is held on the thigh in front of the side plate, the other moves with the shin. Bending by 110 degrees moves the loop's turn by about 70.
+- **Down into the shin** through a notch in the knee tube's end, 10 wide, low in front.
+- **Per side:** plus and minus for the motors, plus and minus for the charging coil, AWG 20 each, two deep in two rows. The CAN pair lies in a third row on one side. Per leg that is 1.0 mm² for each pole.
+- **Bends:** 13.0 and 11.5 radius, 10.0 in the third row. The ring is 3.1 deep at its tightest, 3.7 with a thinner wall in the disc. The wires need 3.0.
+- **The wire must be a robot wire with strands of 0.05.** 1.5 thick at most, made for a moving bend of 6 times its thickness. Ordinary AWG 20 has strands up to 0.2, they would stretch by about 0.9 % at every step and likely break early.
+- **Warmth and voltage** are fine: about 6 degrees and 0.07 V while walking slowly, 0.6 V at 40 A.
+
+**Open:** how many steps the wire lasts, its data sheet, and that nobody notices when one of two parallel wires breaks. The cable ways at waist, hips and ankles aren't drawn.
 
 ### Ankle rods and cranks
 Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for making.**

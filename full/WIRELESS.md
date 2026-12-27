@@ -81,7 +81,8 @@ Without what the robot uses meanwhile. The computer and idle motors take about 1
 ## The cable
 - **Rectifier in the foot,** so only DC goes up. 300 W at 44 V is 7 A, 500 W is 11 A.
 - Two wires of 2.1 mm² per foot, 2.8 across each. Foot to battery 1.45 m: 1.2 W lost at 7 A, 3 W at 11 A, 81 g.
-- Way: ankle, shin between the sheets, behind the knee, through the hip, waist. Knee, hip and waist already have motor wires, so there it's two more wires, in the waist four, where the room beside the turn motor is only about 4 mm. **The ankle is new:** nothing crosses it so far, and the loop has to follow the whole ankle range, up to 45 degrees toes-up and down.
+- **At most 7 A per foot, so 300 W, with the knee's thin wires.** There each pole is two wires of 0.5 mm². With 7 A they get about 15 degrees warmer, 43 if one of the two breaks. With 11 A it would be 37 and 105, too much. By hand.
+- Way: ankle, shin between the sheets, [the loop at the knee](SIZE.md#wires-through-the-knee), through the hip, waist. Knee, hip and waist already have motor wires, so there it's two more wires, in the waist four, where the room beside the turn motor is only about 4 mm. **The ankle is new:** nothing crosses it so far, and the loop has to follow the whole ankle range, up to 45 degrees toes-up and down.
 - **Own two wires per foot, all the way.** They go into the same charging circuit as USB-C, on the battery's own charging connection. Nothing flows backwards through nerv pro's leg ports.
 
 ## What the weight costs in walking
