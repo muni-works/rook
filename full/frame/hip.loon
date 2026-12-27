@@ -93,7 +93,7 @@
   [difference [at-side [cz T_I -42.0 12.0]]]
   [difference [at-side [difference [cz R_C [- Z_C 1.0] 13.0] [cz 80.0 Z_C 12.0]]]]
   ; ten M4 into the ring, flat spots for their heads
-  [difference [at-side [fold-u [map [fn [k] [rotate 0.0 0.0 [* 36.0 k] [translate 0.0 0.0 5.5 [rotate 0.0 90.0 0.0 [union [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]] [translate 0.0 0.0 R_C [cylinder-n 4.1 6.0 32]]]]]]] [range 0 10]]]]]
+  [difference [at-side [fold-u [map [fn [k] [rotate 0.0 0.0 [* 36.0 k] [translate 0.0 0.0 5.5 [rotate 0.0 90.0 0.0 [union [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]] [translate 0.0 0.0 [+ R_C 0.05] [cylinder-n 4.1 6.0 32]]]]]]] [range 0 10]]]]]
   [difference [intersection [bx -40.0 100.0 [+ Z_S 40.0] 23.0 160.0 870.0] [turn-cz 24.5 [+ Z_S 40.0] 870.0]]]]]  ; reaching the 9x M5
 [let bracket-hub [pipe [at-turn [union [cz 40.0 3.0 50.0] [cz 43.0 10.2 50.0]]]
   [difference [at-turn [hub-cuts 14.0]]]
