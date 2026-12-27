@@ -52,7 +52,7 @@
   [holes [fold-u [map [fn [p] [y-sink [nth p 0] [nth p 1] 4.3]] beam-spots]]]]]
 [let lean-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-plate-left]]
 [let top-spots #[-46.0 -24.0 2.0 38.0]]                 ; from the floor
-[let chest-beam [pipe [ext-y #[#[-74.8 1233.5] #[-66.5 1233.5] #[-63.5 1243.6] #[8.0 1243.6] #[11.0 1233.5] #[57.8 1233.5] #[57.8 1256.45] #[-74.8 1256.45]] [- 0.0 Y_I] Y_I]
+[let chest-beam [pipe [ext-y #[#[-75.0 1233.5] #[-66.5 1233.5] #[-63.5 1243.6] #[8.0 1243.6] #[11.0 1233.5] #[58.0 1233.5] #[58.0 1256.45] #[-75.0 1256.45]] [- 0.0 Y_I] Y_I]
   [holes [fold-u [map [fn [y] [union [ky X_L 1247.9 4.5 y [+ y 6.0] 48] [bx [- X_L 4.5] y 1240.0 [+ X_L 4.5] [+ y 6.0] 1247.9]]] #[4.9 -10.9]]]]      ; the motors' top screw heads
   [holes [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 1.65 -20.0 20.0 24]] beam-spots]]]
   [holes [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 -90.0 -61.0 24]] end-spots]]]
