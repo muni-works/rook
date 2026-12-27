@@ -234,13 +234,13 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Saddle | 4.81 | 5.62 | 6.30 | 6.10 |
+| Saddle | 8.23 | 7.56 | 7.70 | 7.20 |
 | Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
-| Yoke | 4.62 | 3.80 | 3.76 | 3.30 |
-| Stop plate | 1.82 | 1.89 | 1.64 | 1.60 |
+| Yoke | 4.47 | 3.98 | 3.83 | 3.36 |
+| Stop plate, 10 thick | 2.83 | 2.27 | 2.35 | 2.42 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
 
 The last millimetre beside a screw's pressed circle is left out. Falls and hits are not in it. The tube also carries the hardest moment of one hip over to the other one, both highest stresses added.

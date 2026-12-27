@@ -11,7 +11,7 @@
 ;        waist-sheet   5x  spring steel 0.2, laser cut, like the hip's
 ;        waist-cross   1x  steel, four pins of 10
 ;        chest-yoke    1x  7075, milled. Front and rear ears on the cross, screwed between the two motor plates
-;        lean-stop     1x  7075 sheet, 6 thick, laser cut. Its flat underside meets the hub's posts and ears: that makes the oval range
+;        lean-stop     1x  7075 sheet, 10 thick, laser cut. Its flat underside meets the hub's posts and ears: that makes the oval range
 ;        lean-washer   2x  hardened steel, turned. Under the lower rod ends
 ;        lean-crank    2x  left and mirrored, 7075, milled. 62.1 long, on the lean motor's output
 ;        The two flat plates that hold the lean motors belong to the chest frame
@@ -51,7 +51,7 @@
     [bx 41.3 -26.0 970.0 [- F_I 0.05] 26.0 1003.0]]
   [difference [bx [- F_I 0.05] -15.3 969.0 90.0 15.3 1010.0]]
   [difference [ky 0.0 Z_P T_O -40.0 40.0 128]]
-  [difference [fold-u [map [fn [p] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 60.0 [cylinder-n 2.1 30.0 24]]]]] tube-spots]]]
+  [difference [fold-u [map [fn [p] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 60.0 [cylinder-n 2.1 [if [< [nth p 0] 40.0] 14.0 30.0] 24]]]]] tube-spots]]]
   [difference [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 30.0 60.0 24]] finger-spots]]]]]
 [let waist-saddle-rear [mirror 0.0 0.0 0.0 1.0 0.0 0.0 waist-saddle-front]]
 
@@ -122,20 +122,23 @@
 [let waist-cross [fold-u #[[bx -9.5 -9.5 [- Z_C 9.5] 9.5 9.5 [+ Z_C 9.5]] [ky 0.0 Z_C 7.5 -18.6 18.6 48] [ky 0.0 Z_C 5.0 -29.0 29.0 48] [kx 0.0 Z_C 7.5 -12.6 12.6 48] [kx 0.0 Z_C 5.0 -23.0 23.0 48]]]]
 
 ; ---- chest side: yoke between two flat plates
-[let yoke-spots #[#[-24.0 1121.0] #[-24.0 1134.0] #[0.0 1134.0] #[24.0 1121.0] #[24.0 1134.0]]]
+[let yoke-spots #[#[-24.0 1125.0] #[-24.0 1138.0] #[0.0 1138.0] #[24.0 1125.0] #[24.0 1138.0]]]
 [let Y_IN [- Y_R 4.0]]
 ; the yoke's neck, corners rounded 4
 [let neck [fn [g z0 z1] [fold-u #[[bx [- -19.0 g] [- -9.0 g] z0 [+ 19.0 g] [+ 9.0 g] z1] [bx [- -23.0 g] [- -5.0 g] z0 [+ 23.0 g] [+ 5.0 g] z1] [at-z #[#[-19.0 -5.0] #[19.0 -5.0] #[-19.0 5.0] #[19.0 5.0]] [+ 4.0 g] z0 z1]]]]]
-[let chest-yoke [pipe [union [neck 0.0 1079.5 1115.0] [bx -31.0 [- 0.0 Y_IN] 1114.0 31.0 Y_IN 1142.0]]
+;  the block on the stop plate. Corners rounded 4, so the plate bends round no sharp corner
+[let yoke-block [fold-u #[[bx -35.0 [- 4.0 Y_IN] 1118.0 35.0 [- Y_IN 4.0] 1146.0] [bx -31.0 [- 0.0 Y_IN] 1118.0 31.0 Y_IN 1146.0] [at-z [flatten [map [fn [x] #[#[x [- 4.0 Y_IN]] #[x [- Y_IN 4.0]]]] #[-31.0 31.0]]] 4.0 1118.0 1146.0]]]]
+[let chest-yoke [pipe [union [neck 0.0 1079.5 1119.0] yoke-block]
   [difference [bx -13.0 -20.0 1070.0 13.0 20.0 1106.0]]
   [difference [kx 0.0 Z_C 6.0 -40.0 40.0 48]]
   [difference [difference [kx 0.0 Z_C 10.5 -40.0 40.0 48] [bx -40.0 -20.0 1070.0 40.0 20.0 Z_C]]]
-  [difference [at-z #[#[-27.0 0.0] #[27.0 0.0]] 1.65 1110.0 1125.0]]
+  [difference [at-z #[#[-29.0 0.0] #[29.0 0.0]] 1.65 1114.0 1129.0]]
   [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.1 -20.0 20.0 24]] yoke-spots]]]]]
-[let lean-stop [pipe [cz 42.0 [+ Z_C H_S] [+ Z_C H_S 6.0]]
-  [difference [neck 0.1 1100.0 1120.0]]
-  [difference [left-right [bx 17.0 26.0 1100.0 50.0 50.0 1120.0]]]   ; the rods pass here
-  [difference [at-z #[#[-27.0 0.0] #[27.0 0.0]] 2.25 1100.0 1120.0]]]]
+[let lean-stop [pipe [cz 42.0 [+ Z_C H_S] [+ Z_C H_S 10.0]]
+  [difference [neck 0.1 1100.0 1122.0]]
+  [difference [left-right [bx 17.0 26.0 1100.0 50.0 50.0 1122.0]]]   ; the rods pass here
+  [difference [at-z #[#[-29.0 0.0] #[29.0 0.0]] 2.25 1100.0 1122.0]]
+  [difference [fold-u [map [fn [x] [translate x 0.0 1107.0 [cone 5.0 2.0 3.0]]] #[-29.0 29.0]]]]]]   ; 2x M4 countersunk, 8 wide, flush: the posts pass right below
 
 ; ---- crank, own frame: y = 0 on the motor's output, x along the crank. Its end is tilted for the rod, 18 degrees
 [let L_K 62.1] [let A_K 15.1]             ; length; it stands this far below straight ahead
