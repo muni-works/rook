@@ -184,7 +184,7 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **For that the ankle rods are bent outward,** 7 and 3 mm, and pass outside the sheets. Upper rod 7.5 mm thick, lower one 7. They keep 1.0 mm to the sheets and 3 to the outside over the foot's whole range. The bend makes them weaker: about 1.6 left for the upper one in 42CrMo4 with 900 yield, by hand.
 - **The side plates are 3.2 mm, not 4.** With 4 the thigh's cover would have 0.6 mm left at one spot.
 - **Each ankle motor has 6 of its 8 screws.** The other holes would weaken the sheets' edges or be in the rods' way.
-- **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side. At 30 toes up with 10 sideways the rods don't reach.
+- **Ankle motors 16 mm lower,** the rods' lower joints at ankle height, 33 behind the ankle, 19 and 20 to the side. Cranks are 19 mm and sit partly inside the sheets' motor holes. The rods' gearing is 1.7:1. The foot goes from 30 toes up to 25 toes down, 20 to each side, less when both come together: see [the foot](#foot-and-ankle-metal).
 - Over the whole bend of 0 to 110 the metal keeps at least 2 mm to the other half's cover. Between the side plates and the knee tube are 0.5 mm.
 - **Fan in the thigh tube,** Cam's decision, blows down to the knee: 60 x 60 x 25, in a printed TPU holder (50 g) that is pressed into the tube at z 602 to 632, no hole in the tube. It goes in from above before the thigh's head and comes out the same way. The cables pass in two slots of 34 x 9 beside it, the rest of the slots is closed with foam. A ring of soft foam, 20 high, glued round the tube, closes the 2.6 to 13.5 mm to the cover. An ordinary fan of this size [gives up to 41 m³/h or 62 Pa at 2.8 W and 12 V](https://uk.rs-online.com/web/p/axial-fans/6246599), about 11 m³/h at 30 Pa are needed. **Open:** the fan's type and its 12 V. Hole spacing of 50 and corners of 5 are the usual sizes, not measured.
 
@@ -212,12 +212,18 @@ Left leg, drawn in [`frame/foot.loon`](frame/foot.loon), all parts fit right too
 
 | Toes up | Sideways, each way |
 |---:|---|
-| 30 | 5, one side only |
+| 30 | none |
 | 25 | 10 |
-| 20 | 15, 20 to one side |
-| from 15 up to 25 down | 20 |
+| 20 | 15 |
+| from 15 up to 15 down | 20 |
+| 20 down | 15 |
+| 25 down | 10 |
 
-- **Least air over the whole range:** 1.0 between a rod and the rear block, 0.5 between front block and shin sheets right before the sideways stop. Metal to the foot's outside at least 3.9.
+Straight lines in between. The software has to limit both together. At 30 up the rods are up to 0.7 too short for 5 sideways. At 25 down with 20 sideways they would hit the shin's sheets by up to 1.4.
+
+- **Both walks fit into that.** The simulated ankle could go 45 up, and the crouched walks used up to 45 even without shoves. With the ankle stopped at 25 up and 10 sideways both walks stay up as often as before: 34 and 41 of 48 hard shoves, before 34 and 37. They lean on the stop often, so the walking program has to keep the ankle off it.
+
+- **Least air over that range:** 0.16 between rear block and shin box at 25 down, 0.31 between front block and shin box at 30 up, 0.35 between front block and shin sheets at 20 sideways. Rods to the sheets 0.9, with the bend kept to the outside. Metal to the foot's outside at least 3.9.
 - **Rods' lower joints** swivel up to 20.5 degrees with their pins tipped 8 down. The mini's cones allow 24.
 - **Coil's place:** 112 across, 9 high, for a coil of 8, open to the sole. The sole there is a skin 3 thick, 3 above the floor. The two wires go up through a hole of 9 in the plate, over the front block and up the shin's front, with a loop at the ankle.
 - **Sole:** ribs across under heel and toes. Six M4 from below, comes off for a new one.
