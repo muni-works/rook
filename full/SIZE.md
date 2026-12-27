@@ -17,7 +17,7 @@ The outer shape is in [`look/`](look/): shapes, the check that every motor fits,
 | Above the floor | | From joint to joint | |
 |---|---:|---|---:|
 | Top of the head | 1,820 | Upper arm | 291 |
-| Chest's top edge | 1,565 | Forearm, elbow to the lock for the hand | 239 |
+| Chest's top edge | 1,565 | Forearm, elbow to the lock for the hand | 236 |
 | Shoulder | 1,427 | Thigh, hip to knee | 482 |
 | Hip, forward/back axis | 928 | Shin, knee to ankle | 387 |
 | Hip, turn and sideways axes cross | 780 | Between the legs' middles | 260 |
@@ -183,11 +183,14 @@ Standing on one leg with the knee at 90 degrees needs **193 N.m** (182 before th
 | Waist turn | RS03 | small | 13 to 20 | 37 | 60 |
 | Shoulder, 2 per arm | RS03 | 18, arm level | 13 to 20 | 36 with 3 kg | 60 |
 | Upper arm turn, elbow | RS06 | 5 | 8 to 11 | 15 with 3 kg | 36 |
-| Forearm turn, 2 wrist joints | RS00 | 1 | 3.6 to 5 | 3.6 with 3 kg | 14 |
+| Forearm turn, 2 wrist joints | RS00 | 1.6 | 3.6 to 5 | 7 with 3 kg, palm joint 5 | 14 |
 
 - "All the time" is the maker's figure, standing still to turning, on a large metal plate. A real mount gives less. **An RS04 holds its full 120 only for 1 to 3 seconds.**
 - Leg figures are the mini's simulation, scaled by weight and height, +-30 %. The rest is by hand. **Holding the chest 30 degrees forward takes 64 per motor, more than it gives all the time: only for a while.** Deeper bending comes from the hips. The simulated knee and hip were cut off at 120.
 - **Hip sideways is the one to watch.** Recordings of another small robot, scaled the same way, gave up to 60 there on average instead of 30. Standing on one leg takes 77.
+
+- **Arm lengths, from the middle of the shoulder:** first wrist joint 426.5, palm joint 488.5, the hand's lock 527. The load in the hand counts 90 further out. **The first wrist joint can't hold 3 kg with the arm level all the time, only for a while.** An earlier version said 3.6 there, it left out the way from the joint to the lock.
+- The walking simulation has each arm as a plain rod without wrist or lock. The hand sitting 8.5 further out moves the arm's weight by about 2 mm, so it wasn't run again.
 
 ## Do the motors fit?
 ![Motors inside the outer shape](look/look-motors.jpg)
@@ -307,7 +310,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 - **Kept free:** the fan's place, and two places of 100 x 60 x 18 for chargers, one outside each resistor plate (x -6, y +-91, z 1362). No charger is drawn. A single thicker one, 100 x 60 x 25, would only fit in the fan's place.
 - **Feet:** [charging through the soles, on paper](WIRELESS.md).
 
-CHEST_TABLES
+**Strength:** the runs on four grids are not finished yet, the table follows. The arms push with their shoulder motors' full torque, 100 N level and 150 N up or down at the shoulder plates. That doesn't depend on the arm's length.
 
 ## Weight, kg
 | | | Range | From |
