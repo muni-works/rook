@@ -54,7 +54,7 @@
 [let knee-at [fn [o] [translate 0.0 Y_H Z_K o]]]
 [let ky [fn [r y0 y1] [translate 0.0 y0 0.0 [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 128]]]]]
 [let out-spots [fn [n r a0 step d] [fold-u [map [fn [k] [let a [* D2R [+ a0 [* k step]]]] [translate [* r [cos a]] 50.0 [* r [sin a]] [rotate -90.0 0.0 0.0 [cylinder-n [/ d 2.0] 15.0 24]]]] [range 0 n]]]]]
-[let F_TOP_P 82.5]                       ; the plate stands 2.5 higher than the block, for the countersinks
+[let F_TOP_P 82.5]                       ; the plate stands 2.5 higher than the block, for the countersinks. Top edge flat at z 529.2 above the floor: the thigh cover's ring sits on it, don't move it without the cover
 [let fork-pts [flatten #[[arc 0.0 0.0 34.0 180.0 360.0 40] #[#[42.5 34.0] #[42.5 50.0] #[40.0 61.0] #[40.0 72.0] #[32.0 F_TOP_P] #[-10.0 F_TOP_P] #[-17.5 71.0] #[-29.0 53.0] #[-34.0 34.0]]]]]
 [let bolts #[#[-7.0 75.6] #[5.0 75.8] #[17.0 75.0] #[27.0 71.8] #[34.0 66.5]]]   ; M4
 [let at-bolts [fn [r y0 y1] [fold-u [map [fn [p] [translate [nth p 0] y0 [nth p 1] [rotate -90.0 0.0 0.0 [cylinder-n r [- y1 y0] 24]]]] bolts]]]]

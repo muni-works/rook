@@ -221,9 +221,9 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 **On paper, nothing bent by hand yet.** Both knee motors sit in the shin, so their wires cross the knee too.
 
 - **A hairpin loop on each side,** in the empty ring between side plate and outer disc, r 35 to 63 from the axis. One end is held on the thigh in front of the side plate, the other moves with the shin. Bending by 110 degrees moves the loop's turn by about 70.
-- **Down into the shin** through a notch in the knee tube's end, 10 wide, low in front.
+- **Down into the shin** through a notch in the knee tube's end, 10 wide, low in front. There the wires go side by side, one deep: past the tube they have only 3 of room, |y| 50 to 53 from the leg's middle.
 - **Per side:** plus and minus for the motors, plus and minus for the charging coil, AWG 20 each, two deep in two rows. The CAN pair lies in a third row on one side. Per leg that is 1.0 mm² for each pole.
-- **Bends:** 13.0 and 11.5 radius, 10.0 in the third row. The ring is 3.1 deep at its tightest, 3.7 with a thinner wall in the disc. The wires need 3.0.
+- **Bends:** 13.0 and 11.5 radius, 10.0 in the third row. The ring is about 3.7 deep at its tightest, with the disc's thinner wall. The wires need 3.0.
 - **The wire must be a robot wire with strands of 0.05.** 1.5 thick at most, made for a moving bend of 6 times its thickness. Ordinary AWG 20 has strands up to 0.2, they would stretch by about 0.9 % at every step and likely break early.
 - **Warmth and voltage** are fine: about 6 degrees and 0.07 V while walking slowly, 0.6 V at 40 A.
 
