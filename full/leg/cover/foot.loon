@@ -19,9 +19,9 @@
 [let ext-z [fn [pts z0 z1] [extrude 0.0 0.0 [- z1 z0] [sketch 0.0 0.0 z0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten pts]]]]]]]
 [let toe-lip [ext-z #[#[160.0 36.5] #[165.5 32.0] #[171.5 24.0] #[173.0 19.5] #[173.0 70.0] #[160.0 70.0]] -55.9 -54.2]]
 [let lips [intersection in-skin [both [union [bx -90.0 -63.5 9.0 24.0 -55.9 -54.2] toe-lip]]]]
-; ---- seam at x 15, 0.2 apart. The rear piece's tabs lie on the plate, the front piece's blocks on the tabs
-[let tabs [intersection in-skin [both [union [bx 2.0 16.6 46.5 70.0 -37.8 -35.2] [bx 16.4 26.0 37.0 70.0 -37.81 -35.21]]]]]
-[let blocks [intersection in-skin [both [bx 15.5 25.6 37.4 70.0 -35.0 -24.0]]]]
+; ---- seam at x 15, 0.2 apart. The rear piece's tabs lie on the plate, past the seam they stay inside the front piece's wall (y 54.3). The front piece's blocks lie on the tabs, 0.4 in front of the front block
+[let tabs [intersection in-skin [both [union [bx 2.0 14.9 46.5 70.0 -37.8 -35.2] [union [bx 14.8 16.6 46.5 53.9 -37.8 -35.2] [bx 16.4 26.0 37.0 53.9 -37.81 -35.21]]]]]]
+[let blocks [intersection in-skin [both [bx 16.4 25.6 37.4 70.0 -35.0 -24.0]]]]
 [let holes [fn [r z0 z1] [both [cz 20.0 43.5 r z0 z1]]]]
 [let rear-half [bx -100.0 14.9 -100.0 100.0 -80.0 60.0]] [let front-half [bx 15.1 250.0 -100.0 100.0 -80.0 60.0]]
 [pub let shoe-rear [difference [union ground [holes 1.7 -40.0 -30.0]] [union tabs [intersection rear-half [union lips wall]]]]]
