@@ -279,14 +279,14 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Saddle | 4.81 | 5.61 | 6.35 | 6.09 |
+| Saddle | 7.62 | 6.68 | 7.14 | 6.50 |
 | Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
 | Motor holder | 2.55 | 2.02 | 2.05 | 1.90 |
-| Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
-| Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
+| Hub, rods and cross | 3.84 | 3.53 | 3.54 | 3.34 |
+| Hub, against the stops | 2.24 | 2.23 | 1.94 | 1.86 |
 | Yoke | 6.75 | 6.07 | 5.99 | 5.11 |
 | Stop plate, 10 thick | 3.55 | 3.25 | 3.21 | 3.74 |
-| Crank | 2.46 | 1.70 | 1.67 | 1.65 |
+| Crank | 2.28 | 1.58 | 1.55 | 1.53 |
 
 The last millimetre beside a screw's pressed circle is left out. Falls and hits are not in it. The tube also carries the hardest moment of one hip over to the other one, both highest stresses added.
 
@@ -359,7 +359,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 - **Heat of the lean motors:** paste between motor and plate, then beam, crossbars, front and back sheet. Not calculated yet with the covers on.
 - **Assembly:** yoke between the plates first, then both motors, their rear screws from between the plates with a hex key, 18 wide, open at the top and in front. Then beam, crossbars, floor. The beam's screws and pins are outside the motors' rims.
 - **Left and right:** lean motors' plates, shoulder plates and the ties to the back sheet are mirrored, each side has its own file. All others fit both sides, the crossbars front and back too.
-- **Metal round holes:** at least 2.0 between every countersink and the part's edge. Less in two places: 1.6 at the upper front screw of each shoulder plate, there the cover is only 0.6 away, and 1.9 at the stop plate's cut-out. Between two countersinks 0.9 at the lean motors' plates, 1.4 at the crossbars. Checked with [frame/edges.ts](frame/edges.ts) on the exported files.
+- **Metal round holes:** at least 2.0 between every countersink and the part's edge. Less in two places: 1.9 at the upper front screw of each shoulder plate, there the cover is only 0.6 away, and 1.9 at the stop plate's cut-out. Between two countersinks 0.9 at the lean motors' plates, 1.4 at the crossbars, 1.3 at the shoulder plates. Checked with [frame/edges.ts](frame/edges.ts) on the exported files.
 - **Cable ways,** widest bundle: arms 6 thick through the 20 x 10 opening, legs 15, head 18, waist 10, resistors 10, charging plug to the battery's top 10. Behind the battery's top edge there is only 2 in the middle, so its leads leave at the rear corners.
 - **Kept free:** the fan's place. The charger stays outside the robot.
 - **Feet:** [charging through the soles, on paper](WIRELESS.md).
@@ -370,19 +370,19 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 
 | | Waist, 1.5 mm | 1.0 | 0.75 | Arms, 1.5 mm | 1.0 | 0.75 |
 |---|---:|---:|---:|---:|---:|---:|
-| Lean motors' plates | 2.19 | 2.06 | 2.16 | 3.83 | 3.38 | 3.15 |
-| Beam between them | 3.89 | 3.51 | 2.89 | 3.64 | 3.65 | 2.67 |
-| Front crossbar | 4.39 | 4.26 | 3.93 | 4.15 | 3.91 | 3.41 |
-| Rear crossbar | 5.71 | 4.98 | 3.39 | 4.35 | 3.75 | 2.70 |
-| Floor | 6.74 | 5.92 | 6.30 | 5.71 | 4.90 | 5.13 |
-| Front sheet | 4.32 | 3.72 | 3.62 | 3.56 | 3.25 | 3.26 |
-| Back sheet | 3.80 | 3.43 | 3.32 | 3.63 | 3.50 | 3.41 |
-| Shoulder plates | 5.85 | 4.88 | 4.90 | 4.09 | 3.97 | 3.63 |
-| Shoulder to front | 9.64 | 7.79 | 9.18 | 3.59 | 3.94 | 3.79 |
-| Shoulder to back | 5.05 | 4.73 | 3.65 | 5.07 | 4.23 | 3.58 |
-| Rails | 7.30 | 5.67 | 6.71 | 4.30 | 3.37 | 3.68 |
-| nerv pro's plate | 17.46 | 13.04 | 12.25 | 6.12 | 5.05 | 5.22 |
-| Its ties and the riser | 16.06 | 10.61 | 11.13 | 5.93 | 4.36 | 4.25 |
+| Lean motors' plates | 2.20 | 2.06 | 2.16 | 3.83 | 3.38 | 3.16 |
+| Beam between them | 3.90 | 3.51 | 2.89 | 3.67 | 3.67 | 2.69 |
+| Front crossbar | 4.40 | 4.26 | 3.93 | 4.16 | 3.92 | 3.42 |
+| Rear crossbar | 5.72 | 4.99 | 3.39 | 4.38 | 3.78 | 2.72 |
+| Floor | 6.75 | 5.92 | 6.31 | 5.72 | 4.92 | 5.15 |
+| Front sheet | 4.34 | 3.73 | 3.62 | 3.57 | 3.27 | 3.27 |
+| Back sheet | 3.79 | 3.43 | 3.32 | 3.65 | 3.52 | 3.42 |
+| Shoulder plates | 4.95 | 4.61 | 4.84 | 2.43 | 2.03 | 1.74 |
+| Shoulder to front | 9.33 | 7.95 | 9.00 | 3.40 | 3.75 | 3.61 |
+| Shoulder to back | 4.99 | 4.81 | 3.74 | 5.03 | 4.20 | 3.72 |
+| Rails | 7.35 | 5.70 | 6.73 | 4.32 | 3.39 | 3.69 |
+| nerv pro's plate | 17.82 | 13.23 | 12.42 | 6.19 | 5.10 | 5.27 |
+| Its ties and the riser | 16.57 | 10.92 | 11.39 | 5.93 | 4.37 | 4.28 |
 
 - **Do the screws hold by friction alone?** Friction 0.15, clamped with 5.5 kN per M4 and 9 kN per M5. The least share of the hardest push that friction holds, over all grids and loads:
 
@@ -394,23 +394,23 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 | Yoke to lean motor's plate | 5 M5 | 1.28 | none |
 | Floor to beam | 4 M5 | 1.08 | none |
 | Floor to crossbars | 4 M4 | 1.37 | none |
-| Crossbars to front and back sheet | 6 M4 | 1.80 | none |
-| Shoulder plate to its two braces | 2 M5 | 1.02 | none |
-| Shoulder braces to front and back sheet | 4 M4 | 1.09 | none |
+| Crossbars to front and back sheet | 6 M4 | 1.81 | none |
+| Shoulder plate to its two braces | 2 M5 | 1.69 | none |
+| Shoulder braces to front and back sheet | 4 M4 | 1.10 | none |
 
-- **So the beam has pins:** two at each end, 4 x 14, and two right through it and both lean motors' plates, 4 x 30, hardened. If friction did nothing, the hardest loaded pin gets 4.9 kN, about 390 MPa of shear. The metal round it gets 170 MPa of 435.
+- **So the beam has pins:** two at each end, 4 x 14, and two right through it and both lean motors' plates, 4 x 30, hardened. If friction did nothing, the hardest loaded pin gets 4.9 kN, about 387 MPa of shear. The metal round it gets 170 MPa of 435.
 - The four M5 per end drawn before could not hold either, 0.74, and their countersinks almost touched each other. They are M4 now and only clamp. The floor's four screws into the beam are M5 instead of M4.
-- In the waist's calculation the arms are held fast, so the joints at the shoulder plates get more there than in the robot. They are judged by the arms' loads, and there the shoulder plates' joints only just hold, 1.02.
-- The numbers here before were from a calculation that also tied the lean motors' plates to the beam at the motors' screws, which isn't so. All of them are new, with the final shape. Only the shoulder plates got 1.3 higher on top after the runs for arms, neck and the two coarser waist grids, that adds metal.
+- In the waist's calculation the arms are held fast, so the joints at the shoulder plates get more there than in the robot, 1.11. They are judged by the arms' loads. With M5 instead of M4 friction alone holds 1.69 there, before it was 1.02.
+- All numbers are new, with the final shape.
 - The last millimetre beside each screw's pressed circle is left out, there the number belongs to the calculation.
-- The lean motors' housings are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. **These stand-ins reach 178 MPa at the waist's hardest load, 1.35 to 2.5 against 6061, depending on the grid.** The real housing isn't known, so whether the motor takes that is open.
+- **The lean motors' housings: open.** They are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. These stand-ins reach 358 MPa at the hardest push on the waist, right at a screw: 1.59, 1.15, 0.67 against 6061 on the three grids. RobStride's [manual](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/ROBSTRIDE_04_User_Manual.pdf?v=1775299646) gives neither the housing's material nor an allowed load on housing, output or flange. On our side all ten rear screws are already in use, and a wider seat wouldn't help much, because the peak is at the screws. Holding each motor at its front too would take most of the load off, that would be a new part. Not drawn.
 - Falls, hits and the heat aren't in it.
 
 **The neck,** with 63 N level at the head's middle, 60 N up or down and the neck motors' 5.5 N.m:
 
 | | 1.5 mm | 1.0 | 0.75 |
 |---|---:|---:|---:|
-| Lowest margin, nerv pro's plate | 7.65 | 7.12 | 5.97 |
+| Lowest margin, nerv pro's plate | 7.66 | 7.12 | 5.97 |
 | Wobble forward, Hz | 26 | 25 | 24 |
 | Wobble sideways, Hz | 36 | 36 | 35 |
 | Turning, Hz | 130 | 128 | 129 |
