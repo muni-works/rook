@@ -2,7 +2,7 @@
 ;
 ; waist.loon -- rook full, waist joint: turns on the pelvis, leans on a cross joint. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
-; PARTS  waist-saddle  2x  6061, milled. Sits on the pelvis tube, in front and mirrored behind. 6x M5 from inside the tube, countersinks there NOT DRAWN: true 90 degree cones, 9.4 across
+; PARTS  waist-saddle  2x  7075, milled. Sits on the pelvis tube, in front and mirrored behind. 5x M5 from inside the tube, their countersinks are drawn there, hip.loon
 ;        waist-cage    1x  7075, turned, then milled. Holds the RS03's front and the bearing, two fingers go down between the motor's lugs to the saddles
 ;        waist-keeper  1x  stainless sheet 1.5, laser cut. Holds the bearing down, 8x M2.5
 ;        waist-hub     1x  7075, turned, then milled. Sits in the bearing, its two ears carry the cross at the sides, two horns in front carry the rods' lower joints
@@ -42,11 +42,13 @@
 
 ; ---- saddle, front one. A sector of a tube round the pelvis tube, and a flat upright for the cage's finger
 [let F_I 51.2] [let F_O 56.5]             ; finger, inner and outer radius; the motor is 51 between its lugs
-[let tube-spots #[#[53.0 -18.0] #[53.0 0.0] #[53.0 18.0] #[66.0 -18.0] #[66.0 0.0] #[66.0 18.0]]]   ; degrees from straight up, y
+[let tube-spots #[#[32.0 -20.0] #[32.0 20.0] #[44.0 0.0] #[56.0 -20.0] #[56.0 20.0]]]   ; degrees from straight up, y. The same in hip.loon's pelvis-tube
 [let finger-spots #[#[-8.0 979.0] #[8.0 979.0] #[-8.0 996.0] #[8.0 996.0]]]
+[let polar1 [fn [r a] #[#[[* r [cos [* D2R a]]] [+ Z_P [* r [sin [* D2R a]]]]]]]]
 [let waist-saddle-front [pipe [union
-    [ext-y [flatten #[[arc 0.0 Z_P 74.5 18.0 50.0 16] #[#[47.9 985.3] #[41.3 985.3] #[41.3 960.0] #[50.0 940.0]]]] -26.0 26.0]
-    [bx 41.3 -26.0 965.0 [- F_I 0.05] 26.0 1003.0]]
+    [intersection [bx 20.0 -30.0 940.0 90.0 30.0 990.5]   ; the motor is right above
+      [ext-y [flatten #[[polar1 61.5 29.0] [arc 0.0 Z_P 70.0 29.0 35.0 4] [arc 0.0 Z_P 71.5 37.0 65.0 16] [polar1 61.5 65.0]]] -28.0 28.0]]
+    [bx 41.3 -26.0 970.0 [- F_I 0.05] 26.0 1003.0]]
   [difference [bx [- F_I 0.05] -15.3 969.0 90.0 15.3 1010.0]]
   [difference [ky 0.0 Z_P T_O -40.0 40.0 128]]
   [difference [fold-u [map [fn [p] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 60.0 [cylinder-n 2.1 30.0 24]]]]] tube-spots]]]
@@ -90,22 +92,25 @@
 [let flat-round [fn [r] [extrude 0.0 0.0 50.0 [sketch 0.0 0.0 10.0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten [arc 0.0 0.0 r 2.5 357.5 71]]]]]]]]   ; 72 flats
 [let post [fn [x0 x1 y0 y1] [intersection [flat-round 42.8] [bx x0 y0 16.6 x1 y1 [+ Z_H 12.0]]]]]
 [let foot [fn [x0 x1 y0 y1 z1] [intersection [flat-round 42.9] [bx x0 y0 [+ 14.5 [* 0.1 z1]] x1 y1 z1]]]]   ; low and wide under a post
+; a post with a cutter's radius rr all round its foot. The foot is mm wider than the radius, its top at zf. Front view and side view, crossed
+[let flared [fn [u0 u1 rr mm zf] [flatten #[#[#[[- u0 rr mm] 16.6] #[[+ u1 rr mm] 16.6] #[[+ u1 rr mm] zf]] [arc [+ u1 rr] [+ zf rr] rr 270.0 180.0 8] #[#[u1 [+ Z_H 12.0]] #[u0 [+ Z_H 12.0]]] [arc [- u0 rr] [+ zf rr] rr 0.0 -90.0 8] #[#[[- u0 rr mm] zf]]]]]]
+[let round-post [fn [x0 x1 y0 y1 rr mm zf] [intersection [flat-round 42.8] [intersection [ext-y [flared x0 x1 rr mm zf] [- y0 rr mm] [+ y1 rr mm]] [kx-ext [flared y0 y1 rr mm zf] [- x0 rr mm] [+ x1 rr mm]]]]]]
 ; the stop's underside, held at a lean 2 % outside the oval, cuts the posts and ears. So they touch flat, all round
 [let up2 [fn [o] [translate 0.0 0.0 Z_H o]]]
 [let rad [fn [a] [* a 0.0174532925]]]
 [let stop-at [fn [a] [up2 [rotate 0.0 [* [cos [rad a]] [if [> [cos [rad a]] 0.0] 30.6 15.3]] 0.0 [rotate [* 20.4 [sin [rad a]]] 0.0 0.0 [bx -70.0 -70.0 H_S 70.0 70.0 [+ H_S 40.0]]]]]]]
 [let cut-at [fn [a o] [difference [stop-at a] o]]]
 [let ear [pipe [ear-y 19.0 29.0] [cut-at -67.5] [cut-at -90.0] [cut-at -112.5]]]
-[let post-front [pipe [post 34.0 44.0 -7.0 7.0] [cut-at 0.0] [cut-at 22.5] [cut-at -22.5]]]
-[let post-rear [pipe [post -44.0 -32.0 -5.0 5.0] [cut-at 180.0] [cut-at 157.5] [cut-at -157.5]]]
+[let post-front [pipe [round-post 32.0 44.0 -7.0 7.0 5.0 1.3 28.5] [cut-at 0.0] [cut-at 22.5] [cut-at -22.5]]]
+[let post-rear [pipe [round-post -44.0 -30.5 -5.0 5.0 5.0 0.7 26.0] [cut-at 180.0] [cut-at 157.5] [cut-at -157.5]]]
 [let post-front-side [pipe [post 9.0 16.7 19.8 28.5] [cut-at -45.0] [cut-at -67.5]]]
-[let post-rear-side [pipe [post -37.0 -20.0 20.0 35.0] [cut-at -112.5] [cut-at -135.0] [cut-at -157.5]]]
+[let post-rear-side [pipe [round-post -37.0 -20.0 20.0 35.0 4.0 0.6 25.7] [cut-at -112.5] [cut-at -135.0] [cut-at -157.5]]]
 [let ramp [ext-y #[#[7.0 25.0] #[25.0 25.0] #[25.0 [- Z_H 7.0]] #[13.5 [+ Z_H 2.0]] #[7.0 [+ Z_H 2.0]]] 18.4 28.2]]   ; slope from the ear down to the horn
-[let waist-hub [up [pipe [union [cz 39.98 6.0 14.0] [cz 43.0 14.0 20.0]]
+[let waist-hub [up [pipe [union [cz 39.98 6.0 14.0] [cz 43.1 14.0 20.0]]
   [union [left-right [fold-u #[ear horn ramp [bx -16.2 17.3 17.2 16.2 19.4 [- Z_H 8.7]]]]]]
   [difference [left-right [at-ball eye-room]]]
-  [union [fold-u #[post-front post-rear [foot 27.0 44.0 -13.0 13.0 28.5] [foot -44.0 -28.0 -11.0 11.0 26.0]]]]
-  [union [left-right [fold-u #[post-front-side post-rear-side [foot -40.0 -18.0 17.5 37.0 24.5] [foot -21.0 14.0 13.5 31.0 26.0]]]]]
+  [union [union post-front post-rear]]
+  [union [left-right [fold-u #[post-front-side post-rear-side [foot -21.0 14.0 13.5 31.0 26.0]]]]]
   [difference [cz 31.0 5.0 12.0]]
   [difference [at-z RS03_OUT_PTS 3.8 10.0 30.0]]
   [difference [cz 5.0 10.0 21.0]]

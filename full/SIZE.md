@@ -226,6 +226,7 @@ Outside means the cover's outer face, 2.5 of it is the cover.
 Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yoke between the lean motors. The two plates that hold those motors come with the chest frame.
 
 - **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 1.0 (rod to lean motor), 0.6 at the rod ends' own seats.
+- **Room to the outside,** cover included: 4.1 at the saddles, 2.2 in front of the motor holder, where the cover is 1.2 thick. The rest has more than 5.
 - **The motor holder is one turned and milled part,** not bent straps: the straps' upper screws, M3, would each have to hold about 3 kN, and the bearing's seat has to run true to the motor.
 - **The lower rod ends must swivel 17 degrees,** a rod end does 13 on a full seat. So they sit on a small stepped steel washer.
 
@@ -233,14 +234,36 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 
 | | 1.5 mm | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
-| Saddle, 6061 | 2.41 | 2.34 | 2.08 | 2.12 |
+| Saddle | 4.81 | 5.62 | 6.30 | 6.10 |
+| Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
-| Hub, rods and cross | 4.11 | 3.58 | 3.95 | 3.50 |
-| Hub, against the stops | 2.17 | 1.78 | 1.71 | 1.51 |
+| Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
+| Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
 | Yoke | 4.62 | 3.80 | 3.76 | 3.30 |
 | Stop plate | 1.82 | 1.89 | 1.64 | 1.60 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
-The last millimetre beside a screw's pressed circle is left out. Cross, sleeves, keeper, clamp and drive sheets only by hand or like the hip's. Falls and hits are not in it.
+
+The last millimetre beside a screw's pressed circle is left out. Falls and hits are not in it. The tube also carries the hardest moment of one hip over to the other one, both highest stresses added.
+
+The hub's stops once more with finer grids, only the piece round each post. The posts have a cutter's radius of 4 to 5 mm at the foot, drawn. The last grids agree within 15 %:
+
+| | 0.8 mm | 0.6 | 0.5 | 0.4 |
+|---|---:|---:|---:|---:|
+| Front post | 3.85 | 2.82 | 3.06 | 3.28 |
+| Rear post | 3.23 | 2.20 | 2.37 | 2.05 |
+| Ear, sideways | 1.82 | 1.86 | 1.75 | 1.74 |
+| Rear corner post | 2.95 | 2.62 | 2.73 | 2.52 |
+
+**The cross by hand.** Four pins of 10, bending 98 mm3 each, 5.4 from the shoulder to the sleeve's middle. 42CrMo4 hardened and tempered, yield 650.
+
+| | On one pin | Bending | Margin |
+|---|---:|---:|---:|
+| Hard push: both rods 1.93 kN, 880 N down, 300 level, 60 turning | 2.99 kN | 16.1 N.m, 164 MPa | 4.0 |
+| On the side stop with 4.4 kN, 300 up, 300 level, 60 turning | 3.39 kN | 18.3 N.m, 187 MPa | 3.5 |
+
+The sleeves get 34 MPa at most.
+
+**Drive sheets:** lower than at the hip, 60 instead of 120 N.m turning and 138 instead of 195 tipping. Keeper and clamp are like the hip's.
 
 About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for 100, my guess, no shop asked: hub 350 / 90 dollars, motor holder 300 / 80, yoke 150 / 40, saddle 120 / 30, crank 100 / 25. The plate, keeper and drive sheets are laser cut.
 
