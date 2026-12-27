@@ -75,8 +75,8 @@ Pieces per robot. Materials, sizes and screws with their lengths stand at the to
 | Charging plug XT60E-F and its mate | 1 | open |
 | Thigh fan, Orion OD6025-48HBIP68 | 2 | [$26](https://us.rs-online.com/product/orion-fans/od6025-48hbip68/71732509/) |
 | Fans' plug, Molex DuraClik 502351-0200 with contacts | 1 | open |
-| Brake resistors, one per brake channel, on the chest frame | 2 | open |
-| Wires and motor plugs | | open, the ways through waist, hips, knees and ankles aren't finished |
+| Brake resistors on the chest frame, two per side as drawn | 4 | open, nerv pro's notes speak of one per channel |
+| Wires and motor plugs | | open, the ways through waist and ankles aren't finished |
 | Head with computer, cameras and its own battery | 1 | [head/](head/README.md) |
 | Hands | 2 | [hand/BOM.md](hand/BOM.md) |
 

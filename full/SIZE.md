@@ -63,7 +63,7 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
 | Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
 | Hip arm | 2 | 7075, milled | 390 g | 1.6, [all grids](#margins-on-every-grid) |
-| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 2.1 |
+| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 1.5, [all grids](#margins-on-every-grid) |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
 Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. The hip arm on four grids down to 0.8 mm, the others on 1.5 or finer: 2 mm, used before, made them look up to twice as good.
@@ -78,7 +78,11 @@ The hip arm's inner corner beside the turn motor is round with 3 mm now, before 
 
 **Wires past the forward/back joint, on paper:** out of the pelvis on top, through the seam between the covers. There the ring from 56 to 70 round the axis is free all the way round, measured on the exported parts. Then down to a tie on the hip arm's roof, a little in front of the axis. Over the whole swing the wire needs only 20 to 30 mm of slack, and the room above the arm is empty for it.
 
-**Open:** wires past the turn and sideways joints, and the tube's real inside (the motor has 0.3 mm of air).
+**Turn joint, on paper:** down the outer rear of the turn motor, 64 to 68 from its axis, then to the middle of the sideways motor's back. For 45 degrees each way, an assumption, the wire needs about 25 mm of slack. Behind the sideways motor there's plenty of room.
+
+**Sideways joint, on paper:** the tie on the motor's back sits right on the joint's axis. So the wires only bend there and need no slack. From there straight down into the thigh tube and through the slots beside the fan.
+
+**Open:** the tube's real inside (the motor has 0.3 mm of air).
 
 ### Heat out of the hip motors
 **Thin paste, no pads.** Each motor's front is screwed flat onto its ring or the hip arm, the ring sits in the tube. With paste on these faces the forward/back motor is only 2 to 4 degrees warmer than its ring, dry 6 to 13. The motors come out as before.
@@ -177,11 +181,12 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 Both legs from the thigh head to the ankle: 6.0 kg without screws. The margin above is the lowest of all grids.
 
 ### Margins on every grid
-Thigh and knee parts with all their screw holes and the wires' notch. **Not run again with the new ones: the hip bracket's tube.** The knee's set screws themselves are by hand only.
+Thigh and knee parts with all their screw holes and the wires' notch. The knee's set screws themselves are by hand only.
 
 | Grid, mm | 1.5 | 1.2 | 1.0 | 0.8 |
 |---|---:|---:|---:|---:|
 | Hip arm | 2.10 | 2.24 | **1.59** | 1.94 |
+| Hip bracket with its ring | 2.09 | 2.11 | 2.12 | **1.50** |
 | Thigh head | 3.25 | 3.04 | 3.17 | **2.17** |
 | Thigh tube | 2.68 | **2.25** | 2.48 | 2.39 |
 | Fork block | 1.94 | 2.01 | 1.93 | **1.78** |
@@ -222,7 +227,13 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 - **The wire must be a robot wire with strands of 0.05.** 1.5 thick at most, made for a moving bend of 6 times its thickness. Ordinary AWG 20 has strands up to 0.2, they would stretch by about 0.9 % at every step and likely break early.
 - **Warmth and voltage** are fine: about 6 degrees and 0.07 V while walking slowly, 0.6 V at 40 A.
 
-**Open:** how many steps the wire lasts, its data sheet, and that nobody notices when one of two parallel wires breaks. The cable ways at waist, hips and ankles aren't drawn.
+**Open:** how many steps the wire lasts, its data sheet, and that nobody notices when one of two parallel wires breaks.
+
+### Wires at waist and ankle
+**Not solved yet.** What is known, by calculation:
+
+- **Waist:** between turn motor and lean motors, z 1066 to 1125, everything from 45 round the axis out to the sleeve is free, except the two rods. Turning 45 and leaning together changes the wires' way by about 40 mm, wherever they are tied. They have to bow sideways round the waist for that. **Open:** the way past the upper collar and the lean motors.
+- **Ankle:** only the two coil wires cross it, in front. They need about 40 mm of slack over the foot's whole range, an estimate. Their place inside the sleeve isn't checked.
 
 ### Ankle rods and cranks
 Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for making.**
