@@ -10,6 +10,7 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-27 | **Rook full's waist turns 45 degrees to each side,** like the mini's. Software limit in the motor, no extra stop part | coordinator | the cable loop |
 | 2026-12-27 | **Rook full chest frame: flat plates and bars, nothing bent.** Battery screwed to two rails from the sides, no strap. nerv pro's plate carries the neck, tied to the front and back sheet with four flat cut braces | coordinator | light, laser cut, and nothing presses on nerv pro. See [SIZE.md](full/SIZE.md) |
 | 2026-12-27 | **rook full charges with a plug and a bought charger.** The charger for 12 cells in series, 50.4 V, stays outside. One plug on the back between the shoulders, two thick wires straight to the battery's own charging input, so its built-in protection stays in the path. The charging minus never joins GND on nerv pro. No USB-C and no charger inside. Plug type open. Replaces the USB-C and the charger board of the same day | Cam | "plug and a bought charger" |
 | 2026-12-27 | ~~**rook full's charging sockets: two USB-C between the shoulders, in one dark oval,** B in [the picture](full/look/charging-sockets.jpg)~~ *The place stays, with one round plug instead, see above* | Cam | picked from the picture |

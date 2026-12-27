@@ -239,7 +239,7 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 |---|---:|---:|---:|---:|
 | Saddle | 4.81 | 5.61 | 6.35 | 6.09 |
 | Pelvis tube, 6061, at the saddles' screws | 2.63 | 2.27 | 2.29 | 2.56 |
-| Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
+| Motor holder | 2.55 | 2.02 | 2.05 | 1.90 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
 | Yoke | 6.75 | 6.07 | 5.99 | 5.11 |
@@ -278,7 +278,17 @@ The sleeves get 34 MPa at most.
 
 **Drive sheets:** lower than at the hip, 60 instead of 120 N.m turning and 138 instead of 195 tipping. Keeper and clamp are like the hip's.
 
+**The bearing's keeper by hand,** when rook hangs in its support and the legs pull. Legs and pelvis are about 35 kg, taken three times: 1 kN on eight M2.5, 130 N each. The hardest lean tips with 107 N.m on top, 510 N more on the hardest loaded one. The keeper reaches in over the bearing like a lever, so the screw itself gets about twice that, 1.25 kN. An 8.8 screw holds 2.2 kN, **1.7 times that.** The keeper bends with 114 MPa, stainless sheet takes about 200.
+
+Its screws sit at 33, 78, 123 and 168 degrees on both sides, none in front. The metal round them is 1.05 at the keeper, 0.88 at the motor holder, where it only surrounds the thread.
+
+The hub's two front horns turn 0.7 above the keeper. Before, their corners reached 0.5 into it.
+
 About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for 100, my guess, no shop asked: hub 350 / 90 dollars, motor holder 300 / 80, yoke 150 / 40, saddle 120 / 30, crank 100 / 25. The plate, keeper and drive sheets are laser cut.
+
+**The waist turns 45 degrees to each side,** like the mini's. The turn motor's software limit does that, for the cable loop. No stop in the metal.
+
+**Every turning joint was checked through its whole range,** metal against metal, least air in mm: hub to keeper 0.60, clamp to motor holder 0.40, cross to hub and yoke 0.40, hip arm to its ring 0.60, thigh head to the bracket's tube 0.54, knee tube to the side plates 0.50. The waist was turned all the way round. The lean stop touches only at its end. Without cables, screws' heads and rods.
 
 **Open:** the cover that gives way, cables.
 
@@ -343,7 +353,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 | Floor to beam | 4 M5 | 1.08 | none |
 | Floor to crossbars | 4 M4 | 1.37 | none |
 | Crossbars to front and back sheet | 6 M4 | 1.80 | none |
-| Shoulder plate to its two braces | 2 M4 | 1.02 | none |
+| Shoulder plate to its two braces | 2 M5 | 1.02 | none |
 | Shoulder braces to front and back sheet | 4 M4 | 1.09 | none |
 
 - **So the beam has pins:** two at each end, 4 x 14, and two right through it and both lean motors' plates, 4 x 30, hardened. If friction did nothing, the hardest loaded pin gets 4.9 kN, about 390 MPa of shear. The metal round it gets 170 MPa of 435.
