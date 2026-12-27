@@ -1,0 +1,33 @@
+; rook full: the waist. A sleeve of stretch fabric over two printed rings: base on the waist motor's holder, collar inside the chest. DRAWING, do not make yet.
+; FRAME   mm, x forward, y left, z up from the floor, standing
+; WHY     the chest's edge goes 30 down and 32 up when it leans, a hard cover can't follow
+; OUTSIDE below z 1064 the approved shape. Above, the taut fabric runs straight to the chest's edge, about 2 beside it
+; FABRIC  a tube, 0.5 to 0.8 thick, the robot's color, stretches at least 100 % along and 40 % round. Hem with a cord that doesn't stretch at both ends: the cord's loop is smaller than the ring, so it can't slip over
+; SLEEVE  from the base's foot over the ring, up behind the chest's edge to the collar. Way above the ring: 95 to 103 standing, 65 to 131 leaning, up to 145 leaning and turned 45
+; BASE    one printed ring, open behind by 1. Goes round the holder from the side, a cable tie 2.5 wide in its groove clamps it. The fabric covers both
+; COLLAR  two printed halves, joined by two M3x10 for plastic. A tongue in front sits between the yoke's top and the front bar, the one behind hooks over the yoke's rear edge. No hole in the metal
+; GOES ON sleeve over the yoke before the chest frame, base, tie, collar, then the sleeve's cords. For repairs the lower cord comes off and the sleeve rolls up
+[use full.body.cover.skin.waist_out [WAIST-OUT]] [use full.body.cover.skin.waist_in [WAIST-IN]] [use full.body.cover.skin.collar_out [COLLAR-OUT]] [use full.body.cover.skin.collar_in [COLLAR-IN]]
+[use full.body.cover.lib [body-z open-z bx all]] [use full.arm.lib [cyx cyy cyz slab]]
+; ---- base ----
+[let ring [difference [open-z WAIST-IN] [body-z WAIST-OUT]]]
+; thicker where it clamps the holder's disc, r 54.4, 55 in front and behind. Below it the holder's fingers, 56.5
+[let grip [intersection [body-z WAIST-OUT] [difference [cyz 54.6 1040.0 1070.0] [bx -70.0 70.0 -70.0 70.0 1050.3 1057.8]]]]
+[let groove [difference [cyz 57.0 1050.0 1060.0] [bx -70.0 70.0 -70.0 70.0 1052.6 1055.6]]]
+[pub let base [difference [union [bx -80.0 -30.0 -0.5 0.5 1000.0 1070.0] [intersection [cyz 55.2 1040.0 1070.0] [bx -70.0 70.0 -31.0 31.0 1040.0 1070.0]]] [difference groove [union ring grip]]]]
+; ---- collar ----
+[let hoop [difference [open-z COLLAR-IN] [body-z COLLAR-OUT]]]
+[let inner [body-z COLLAR-OUT]]
+[let Z0 1152.0] [let Z1 1162.0]
+[let tongue-f [union [bx 25.0 36.0 -8.8 8.8 1146.4 1149.7] [union [union [bx 35.0 44.0 -8.8 8.8 1146.4 1149.7] [bx 39.4 44.0 -8.8 8.8 1146.4 1162.0]] [intersection inner [bx 40.0 90.0 -8.8 8.8 1152.0 1162.0]]]]]
+; behind it passes under the motors, which reach between the plates, and under their plugs, which point back and 36 degrees down. The collar is open there, 17 wide, for the cables
+[let tongue-r [difference [translate -27.5 0.0 1194.9 [cyy 48.4 -12.0 12.0]]
+  [union [slab #[#[-31.0 1146.3] #[-31.0 1152.0] #[-48.0 1152.0] #[-60.0 1147.0] #[-74.0 1144.5] #[-83.0 1149.5] #[-83.0 1146.0] #[-76.0 1138.5] #[-60.0 1139.0] #[-44.0 1134.0] #[-35.4 1134.0] #[-35.4 1146.3]] -8.8 8.8]
+  [union [bx -83.0 -78.0 -15.0 15.0 1146.0 1149.5] [intersection inner [union [bx -100.0 -80.0 8.5 15.0 1152.0 1158.0] [bx -100.0 -80.0 -15.0 -8.5 1152.0 1158.0]]]]]]]
+[let link [union [bx -84.0 -80.0 8.5 15.0 1146.0 1156.0] [bx -84.0 -80.0 -15.0 -8.5 1146.0 1156.0]]]
+[let lug [fn [x0 x1] [intersection inner [union [bx x0 x1 60.0 90.0 Z0 Z1] [bx x0 x1 -90.0 -60.0 Z0 Z1]]]]]
+[let screw [fn [r x0 x1] [union [translate 0.0 67.0 1157.0 [cyx r x0 x1]] [translate 0.0 -67.0 1157.0 [cyx r x0 x1]]]]]
+[pub let collar-front [difference [screw 1.25 0.0 9.5] [union [union [intersection hoop [bx 0.1 100.0 -100.0 100.0 Z0 Z1]] tongue-f] [lug 0.1 11.0]]]]
+[pub let collar-rear [difference [screw 1.7 -10.0 1.0] [union [union [intersection hoop [union [bx -110.0 -0.1 8.5 100.0 Z0 Z1] [bx -110.0 -0.1 -100.0 -8.5 Z0 Z1]]] [union tongue-r link]] [lug -4.0 -0.1]]]]
+[material "print" 0.9 0.9 0.9 0.0 0.6]
+[root base "print"] [root collar-front "print"] [root collar-rear "print"]

@@ -1,0 +1,32 @@
+; rook full: cover of the pelvis, printed: front shell and rear shell. DRAWING, do not print yet.
+; FRAME   mm, x forward, y left, z up from the floor, standing
+; OUTSIDE the approved shape, cut into rings by full/look/src/bin/torso_rings.rs, see skins.sh. Wall 1.8
+; LINE    x 0, 0.2 wide, only seen from below. Left and right it ends in the hip seams, on top at the waist
+; HOLDS   half ribs of each shell sit on the pelvis tube, left and right of the saddles. On top two hooks per shell snap behind the saddle's upright. Below two M3x10 flat heads for plastic, from below, rear shell to front shell
+; GOES ON legs off. Front shell from the front until the hooks snap, rear shell from behind, two screws. Off again: screws out, press the hooks apart through the waist seam's gap from above
+; OPEN    top: 3 to the waist's sleeve, the fans draw their air in here. Sides: the hips turn there, seam 2.2 as approved
+; PRINT   PETG or ASA in the robot's color. Stands on the line
+[use full.body.cover.skin.pelvis_out [PELVIS-OUT]] [use full.body.cover.skin.pelvis_in [PELVIS-IN]]
+[use full.body.cover.lib [body-y bx all round-y]] [use full.body.cover.skin.groin [GROIN-O GROIN-I]] [use full.arm.lib [cyx cyy cyz slab kz]] [use full.body.cover.skin.pelvis_t16 [PELVIS-T16]]
+; everything inside the seam
+[let hollow [round-y [flatten #[#[#[61.0 [nth [nth GROIN-I 0] 1]]] GROIN-I #[#[70.0 [nth [nth GROIN-I [- [len GROIN-I] 1]] 1]]]]]]]
+[let half [difference hollow [round-y GROIN-O]]]
+[let within [union half [mirror 0.0 0.0 0.0 0.0 1.0 0.0 half]]]
+[let wall [intersection within [difference [body-y PELVIS-IN] [body-y PELVIS-OUT]]]]
+[let both [fn [s] [union s [mirror 0.0 0.0 0.0 0.0 1.0 0.0 s]]]]
+; inside of the wall, a little into it
+[let core [body-y PELVIS-T16]]
+; ---- on the tube, r 63.5 ----
+[let ribs [intersection core [both [difference [translate 0.0 0.0 928.3 [cyy 63.8 0.0 60.0]] [bx -80.0 80.0 30.0 33.0 850.0 985.0]]]]]
+; ---- hooks for the front saddle: upright x 41.3 to 51.2, 26 to each side; the motor starts at z 992.7. Behind the same, mirrored ----
+[let hook [both [union [bx 38.8 75.0 26.4 29.2 989.2 992.0] [bx 38.8 41.0 25.3 29.2 989.2 992.0]]]]
+; ---- below ----
+[let Y_S 20.0]
+[let boss [intersection core [both [bx -9.0 5.0 [- Y_S 5.0] [+ Y_S 5.0] 839.6 851.0]]]]
+[let foot [intersection core [both [bx 0.1 5.0 [- Y_S 5.0] [+ Y_S 5.0] 830.0 851.0]]]]
+[let pad [intersection core [both [bx -9.5 -0.1 [- Y_S 5.5] [+ Y_S 5.5] 830.0 839.3]]]]
+[pub let front [difference [both [translate -4.6 Y_S 0.0 [cyz 1.25 838.0 849.5]]] [union [intersection [bx 0.1 100.0 -80.0 80.0 800.0 1004.97] [union wall [union ribs [intersection core hook]]]] [union boss foot]]]]
+[pub let rear [difference [both [kz #[#[-4.6 Y_S]] 3.4 6.4 838.3 825.0]]
+  [union [intersection [bx -100.0 -0.1 -80.0 80.0 800.0 1004.97] [union wall [union ribs [intersection core [mirror 0.0 0.0 0.0 1.0 0.0 0.0 hook]]]]] pad]]]
+[material "print" 0.9 0.9 0.9 0.0 0.6]
+[root front "print"] [root rear "print"]

@@ -1,0 +1,47 @@
+; rook full: cover of the chest, printed: front shell, rear shell, cap over the charging plug. DRAWING, do not print yet.
+; FRAME   full/README.md: mm, x forward, y left, z up from the floor, standing
+; OUTSIDE the approved shape, cut into rings by full/look/src/bin/torso_rings.rs, see skins.sh. Wall 1.8
+; LINE    x 0, 0.2 wide: from the neck over the shoulder, then under the arm down to the waist
+; HOLDS   four tongues per side on the front shell snap into the rear one. Two M3x12 pan heads for plastic under the neck's edge, their heads end 2 below the edge and show only when the head is off. Pads lean on the front and back sheet
+; GOES ON arms off. Rear shell from behind, front shell from the front, two screws from above, head. The battery comes out forward: head, two screws, front shell, front sheet
+; OPEN    shoulders round their own axis, 54 at the narrowest. Neck. Waist: the edge moves over the waist's sleeve, break its inner edge round by hand
+; HOLES   3.4 for the neck lock's 2.5 hex key, behind, just under the neck's edge. 26 x 16 for the charging plug, closed by the cap
+; PRINT   PETG or ASA in the robot's color. Shells stand on the waist's edge
+[use full.body.cover.skin.chest_out [CHEST-OUT]] [use full.body.cover.skin.chest_in [CHEST-IN]] [use full.body.cover.skin.chest_t13 [CHEST-T13]] [use full.body.cover.skin.chest_t16 [CHEST-T16]] [use full.body.cover.skin.chest_t20 [CHEST-T20]] [use full.body.cover.skin.chest_t34 [CHEST-T34]]
+[use full.body.cover.lib [body-z open-z bx all]] [use full.arm.lib [cyx cyy cyz rrect flat]]
+[let out [body-z CHEST-OUT]] [let in [open-z CHEST-IN]] [let t13 [open-z CHEST-T13]] [let t16 [open-z CHEST-T16]] [let t20 [open-z CHEST-T20]] [let t34 [open-z CHEST-T34]]
+[let both [fn [s] [union s [mirror 0.0 0.0 0.0 0.0 1.0 0.0 s]]]]
+; ---- openings: shoulders at 61 from the shoulder's middle, square to the first axis. Same seam as the arm's cover ----
+[let shoulders [both [translate 0.0 207.9 1426.8 [rotate -10.0 0.0 0.0 [bx -95.0 95.0 -61.0 90.0 -100.0 100.0]]]]]
+[let wall [difference shoulders [difference in out]]]
+; ---- tongues along the line, #[z0 z1]. Free of z 1115 to 1170, there the sleeve moves ----
+[let SPOTS #[#[1176.0 1206.0] #[1240.0 1270.0] #[1300.0 1332.0] #[1500.0 1530.0]]]
+[let strip [fn [x0 x1 more] [difference shoulders [all [map [fn [s] [bx x0 x1 -170.0 170.0 [- [nth s 0] more] [+ [nth s 1] more]]] SPOTS]]]]]
+[let tongues [union [intersection [strip -7.0 5.0 0.0] [difference t34 t20]] [union [intersection [strip 0.1 5.0 0.0] [difference t34 t16]] [intersection [strip -4.6 -3.4 -2.0] [difference t34 t16]]]]]
+[let grooves [intersection [strip -5.0 -3.0 0.4] t13]]
+; ---- neck: an ear of the front shell over a post of the rear one ----
+[let X_N -5.0] [let Y_N 54.0]
+[let at-n [fn [s] [both [translate X_N Y_N 0.0 s]]]]
+[let ear [union [intersection t20 [both [bx -9.6 5.0 49.0 62.0 1557.5 1560.5]]] [intersection t16 [both [bx 0.1 5.0 49.0 62.0 1557.5 1560.5]]]]]
+[let post [intersection t16 [both [bx -10.0 -0.3 49.0 62.0 1542.0 1557.3]]]]
+; ---- pads on the sheets, 0.3 before them ----
+[let pads-f [intersection t16 [both [union [bx 71.3 100.0 36.0 39.0 1290.0 1330.0] [bx 71.3 100.0 36.0 39.0 1420.0 1450.0]]]]]
+[let pads-b [intersection t16 [both [union [bx -120.0 -88.3 36.0 39.0 1270.0 1310.0] [bx -120.0 -88.3 36.0 39.0 1420.0 1450.0]]]]]
+; ---- charging plug: local x up along the skin, y left, z out ----
+[let at-plug [fn [s] [translate -70.1 0.0 1537.0 [rotate 0.0 -69.25 0.0 s]]]]
+[let hole [fn [a b r z0 z1] [at-plug [flat [rrect [- 0.0 a] a [- 0.0 b] b r] z0 z1]]]]
+[let frame [difference [hole 7.0 12.0 3.0 -12.0 8.0] [intersection [hole 10.0 15.0 6.0 -12.0 8.0] [difference t34 t16]]]]
+[let plug-cut [intersection [hole 8.0 13.0 4.0 -12.0 8.0] [difference t20 [hole 9.0 14.0 4.0 -12.0 8.0]]]]
+; ---- neck lock: 160 degrees round from the front, to the left ----
+[let at-key [fn [s] [translate 0.0 0.0 1561.7 [rotate 0.0 0.0 160.0 s]]]]
+[let guide [intersection t16 [at-key [cyx 3.3 46.0 70.0]]]]
+[let key [at-key [cyx 1.7 40.0 80.0]]]
+[pub let front [difference [at-n [cyz 1.7 1550.0 1564.0]] [all #[[intersection [bx 0.1 120.0 -170.0 170.0 1100.0 1580.0] wall] tongues ear pads-f]]]]
+[pub let rear [difference [all #[key plug-cut grooves [at-n [cyz 1.25 1543.5 1560.0]]]] [all #[[intersection [bx -130.0 -0.1 -170.0 170.0 1100.0 1580.0] wall] post pads-b frame [intersection [bx -130.0 -0.1 -80.0 80.0 1540.0 1565.0] guide]]]]]
+; ---- cap, flush. A skirt goes through the frame, two ridges hold it, a notch below for a fingernail ----
+[pub let cap [difference [at-plug [translate -8.6 0.0 0.0 [cyz 3.0 -1.2 4.0]]]
+  [all #[[intersection [hole 7.6 12.6 3.6 -8.0 8.0] [difference in out]]
+    [difference [hole 5.4 10.4 1.6 -9.0 4.0] [intersection [hole 6.6 11.6 2.6 -4.8 4.0] t16]]
+    [difference [hole 5.4 10.4 1.6 -9.0 4.0] [hole 7.3 3.5 0.3 -4.6 -3.8]]]]]]
+[material "print" 0.9 0.9 0.9 0.0 0.6]
+[root front "print"] [root rear "print"] [root cap "print"]
