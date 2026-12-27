@@ -230,10 +230,13 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 **Open:** how many steps the wire lasts, its data sheet, and that nobody notices when one of two parallel wires breaks.
 
 ### Wires at waist and ankle
-**Not solved yet.** What is known, by calculation:
+**On paper, calculated, not drawn and not tried.**
 
-- **Waist:** between turn motor and lean motors, z 1066 to 1125, everything from 45 round the axis out to the sleeve is free, except the two rods. Turning 45 and leaning together changes the wires' way by about 40 mm, wherever they are tied. They have to bow sideways round the waist for that. **Open:** the way past the upper collar and the lean motors.
-- **Ankle:** only the two coil wires cross it, in front. They need about 40 mm of slack over the foot's whole range, an estimate. Their place inside the sleeve isn't checked.
+- **Down the chest:** in front of the lean motors there's a free shaft on each side, 20 to 25 deep and 45 wide, from under the battery to the waist.
+- **Waist:** tied on the front crossbar above and beside the turn motor below. Turn and lean together change the way by up to 57 mm. The wires take that up as an S, half of it in the shaft, half round the waist between z 1066 and 1125, in front of the rods. They pass inside the sleeve and must not get between a rod and its crank.
+- **Ankle:** only the two coil wires cross it, in front. They change by about 32 mm over the foot's whole range and take that up sideways. In front of the shin's metal there's 20 of depth and about 70 of width inside the sleeve.
+
+**Open:** try both loops with real wire. How the wires stay clear of the lean rods isn't checked in motion.
 
 ### Ankle rods and cranks
 Drawn in [`frame/ankle-rods.loon`](frame/ankle-rods.loon). **Draft, not for making.**
