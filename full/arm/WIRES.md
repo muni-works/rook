@@ -8,7 +8,7 @@
 
 | Joint | How the wire moves | Wire in the joint | Tightest bend, radius | Extra pair fits? |
 | --- | --- | --- | --- | --- |
-| Shoulder, first (120 each way assumed) | two hairpins on the upper half of the ring round the motor's axis: one power pair + CAN, one power pair | 160 each | **9** | no, not laid out |
+| Shoulder, first (120 each way assumed) | two hairpins on the upper half of the ring round the motor's axis: one power pair + CAN, one power pair | 160 each | **9** power, 8 CAN | no, not laid out |
 | Shoulder, sideways (12 in to 145 up) | in between the rear leg and the arm's cover, then a hairpin round the pivot between bracket and rear arm plate, CAN on the inside of the turn | 165 | 10 power, 8.5 CAN | not checked again |
 | Upper arm turn (150 each way) | hairpin below the motor ring, round the elbow plates | 185 | 14 | yes |
 | Elbow (14 back to 125) | flat across the back of the motor | 90 to 110 | 15 | yes, up to 1.8 thick: 2.9 mm gap |
@@ -30,9 +30,9 @@ The old loop had 5.4 because 19 mm of depth were counted. With the real chest an
 - **Into the second joint:** both go flat, side by side, between the rear leg's inside face and the side of the arm's cover, on the upper half of the leg. Free at every angle of the second joint, but only **2.1 wide**: 0.2 to 0.3 of air on each side of a 1.5 wire. CAN has to be 1.5 or thinner here, or its two wires lie side by side.
 - **The oval hole in the bracket's base is not used.** Only 1.5 is left between the shoulder plate and the base, no wire gets to the hole. It can stay.
 
-**Checked in 3D** against the exported bracket, arm plates, covers and chest covers, first joint 120 each way in steps of 6, second joint 12 in to 145 up: 0.35 to the shoulder plate, 0.6 to the bracket, 2.8 to the chest's cover, 0.4 to the collar for the power pairs. The arm never comes near the loops.
+**Checked in 3D** against the exported bracket, arm plates, covers and chest covers, first joint 120 each way in steps of 6, second joint 12 in to 145 up: 0.35 to the shoulder plate, 0.55 to the collar, 0.6 to the bracket, 2.8 to the chest's cover. The arm never comes near the loops.
 
-**Before this works, the shoulder's cover has to change inside, nothing visible and no metal:** the bridges at both legs and the screw's bridge on top stand in the loops' way (y -57.9 to -49.6) and have to move toward the arm. CAN on the outside of loop A has only 0.06 to the collar near 20 degrees, there the wall has to be 0.4 thinner. Not drawn yet, and it is open whether the screw's bridge finds room there.
+**The shoulder's cover makes room for this:** the webs at both legs and the hook on top sit nearer to the arm now, y -49.4 and up. The wall stays as it was. CAN lies outermost in loop A and turns with 8 instead of 9, one and a half millimetres lower: there the collar is wide enough.
 
 **Not checked here:** the clamps, the bend where loop B leaves its clamp, and what the wires do when they rub in the 1.6 seam between chest and shoulder.
 
