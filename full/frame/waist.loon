@@ -1,26 +1,32 @@
 ; !! DO NOT MAKE: draft. Real motors, bearing and tube to be measured, stops and cables not finished !!
 ;
-; Lean motors and rods are being moved again, see the lean range. Strength not checked yet.
 ; waist.loon -- rook full, waist joint: turns on the pelvis, leans on a cross joint. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
 ; PARTS  waist-saddle  2x  6061, milled. Sits on the pelvis tube, in front and mirrored behind. 6x M5 from inside the tube, countersinks there NOT DRAWN: true 90 degree cones, 9.4 across
 ;        waist-cage    1x  7075, turned, then milled. Holds the RS03's front and the bearing, two fingers go down between the motor's lugs to the saddles
 ;        waist-keeper  1x  stainless sheet 1.5, laser cut. Holds the bearing down, 8x M2.5
-;        waist-hub     1x  7075, turned, then milled. Sits in the bearing, its two ears carry the cross at the sides, two horns behind the rods' lower joints
+;        waist-hub     1x  7075, turned, then milled. Sits in the bearing, its two ears carry the cross at the sides, two horns in front carry the rods' lower joints
 ;        waist-clamp   1x  steel, turned. Under the bearing's inner ring and the drive sheets, 12x M3 from above
 ;        waist-spacer  1x  6061, 2.5 thick, on the motor's output
 ;        waist-sheet   5x  spring steel 0.2, laser cut, like the hip's
 ;        waist-cross   1x  steel, four pins of 10
 ;        chest-yoke    1x  7075, milled. Front and rear ears on the cross, screwed between the two motor plates
+;        lean-stop     1x  7075 sheet, 5 thick, laser cut. Its flat underside meets the hub's posts and ears: that makes the oval range
+;        lean-washer   2x  hardened steel, turned. Under the lower rod ends
+;        lean-crank    2x  left and mirrored, 7075, milled. 62.1 long, on the lean motor's output
 ;        lean-plate    2x  7075 sheet, 4 thick, laser cut, flat. Each holds a lean motor by its rear ring
 ; BUY    61816-2RS, 80 x 100 x 10, the hip's: 1x. Sleeves 10 x 14 x 10 for the cross: 4x, kind still open
+; RODS   2x, 8 thick, 111.6 between the joints, M6 rod ends 18 across, 9 wide. Lower ones must swivel 17 degrees, upper ones 3.
+;        A rod end does 13 on a full seat, so the lower ones sit on lean-washer
+; RANGE  forward 30, back 15, sideways 20, oval: (pitch/30 or 15)^2 + (roll/20)^2 = 1
 ; MOTORS turn RS03, face up, plugs to the sides. Lean 2x RS04, outputs outward
-[use shared.robstride [RS03_FRONT_PTS RS03_OUT_PTS RS04_BACK_PTS]]
+[use shared.robstride [RS03_FRONT_PTS RS03_OUT_PTS RS04_BACK_PTS RS04_OUT_PTS RS04_PIN_PTS]]
 [let D2R 0.017453292519943295]
 [let Z_P 928.3] [let T_O 63.5]            ; pelvis tube, along y
 [let Z_F 1046.8]                          ; turn motor's front face
 [let Z_C 1090.0]                          ; cross
-[let X_L 3.7] [let Z_L 1196.9] [let Y_R 15.2]  ; lean motors' axis; their rear rings
+[let X_L -27.5] [let Z_L 1194.9] [let Y_R 15.2]  ; lean motors' axis; their rear rings
+[let H_S 18.0]                            ; underside of the stop, above the cross
 [let fold-u [fn [v] [fold [nth v 0] [fn [a b] [union a b]] [slice v 1 [len v]]]]]
 [let bx [fn [x0 y0 z0 x1 y1 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
 [let cz [fn [r z0 z1] [translate 0.0 0.0 z0 [cylinder-n r [- z1 z0] 128]]]]
@@ -64,15 +70,41 @@
 [let waist-sheet [up [pipe [cz 39.6 5.0 5.2] [difference [cz 7.0 4.0 6.0]] [difference [at-z RS03_OUT_PTS 2.2 4.0 6.0]] [difference [at-z [polar 12 35.5 15.0] 1.65 4.0 6.0]]]]]
 [let waist-clamp [up [pipe [union [cz 42.8 2.9 4.0] [cz 39.6 2.9 5.0]] [difference [cz 31.0 2.0 6.0]] [difference [at-z [polar 12 35.5 15.0] 1.25 2.0 6.0]]]]]
 
-; ---- hub: 6 to 14 in the bearing, land on its inner ring, floor, ears left and right, horns behind for the rods
-[let ear-y [fn [y0 y1] [ext-y [flatten #[[arc 0.0 [- Z_C Z_F] 10.5 0.0 180.0 24] #[#[-13.0 17.0] #[13.0 17.0]]]] y0 y1]]]
-[let BALL_X -32.0] [let BALL_Y 27.0] [let BALL_Z [- 1069.2 Z_F]]
+; ---- hub: 6 to 14 in the bearing, land on its inner ring, floor, ears left and right, horns in front for the rods, posts for the stop
+[let Z_H [- Z_C Z_F]]
+[let ear-y [fn [y0 y1] [ext-y [flatten #[[arc 0.0 Z_H 10.5 0.0 180.0 24] #[#[-13.0 17.0] #[13.0 17.0]]]] y0 y1]]]
+; a rod's lower joint: middle, and its screw's direction, 20 degrees down to the outside
+[let BALL #[30.2 28.1 1073.2]]
+[let at-ball [fn [o] [translate [nth BALL 0] [nth BALL 1] [- [nth BALL 2] Z_F] [rotate -110.0 0.0 0.0 o]]]]   ; z -> out and down
+; what has to stay free round a rod's eye, and for the rod above it
+[let eye-room [union [translate 0.0 0.0 -6.5 [cylinder-n 11.0 31.5 48]] [bx -11.0 -40.0 -6.5 11.0 0.0 25.0]]]
+[let horn [bx 23.5 12.5 15.0 37.0 30.0 [- 1084.0 Z_F]]]
+[let left-right [fn [o] [union o [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]]
+[let post [fn [x0 x1 y0 y1] [intersection [cz 43.0 17.0 60.0] [bx x0 y0 17.0 x1 y1 [+ Z_H 12.0]]]]]
+; the stop's underside, held at a lean 2 % outside the oval, cuts the posts and ears. So they touch flat, all round
+[let up2 [fn [o] [translate 0.0 0.0 Z_H o]]]
+[let rad [fn [a] [* a 0.0174532925]]]
+[let stop-at [fn [a] [up2 [rotate 0.0 [* [cos [rad a]] [if [> [cos [rad a]] 0.0] 30.6 15.3]] 0.0 [rotate [* 20.4 [sin [rad a]]] 0.0 0.0 [bx -70.0 -70.0 H_S 70.0 70.0 [+ H_S 40.0]]]]]]]
 [let waist-hub [up [pipe [fold-u #[[cz 39.98 6.0 14.0] [cz 43.0 14.0 20.0] [ear-y 19.0 29.0] [ear-y -29.0 -19.0]]]
+  [union [left-right horn]]
+  [difference [left-right [at-ball eye-room]]]
+  [union [post 34.0 44.0 -7.0 7.0]] [union [post -44.0 -33.0 -5.0 5.0]]
+  [union [left-right [post -36.0 -22.0 22.0 34.0]]] [union [left-right [post 9.0 17.0 19.0 29.0]]]
+  [difference [stop-at 0.0]]
+  [difference [stop-at 22.5]] [difference [stop-at -22.5]]
+  [difference [stop-at 45.0]] [difference [stop-at -45.0]]
+  [difference [stop-at 67.5]] [difference [stop-at -67.5]]
+  [difference [stop-at 90.0]] [difference [stop-at -90.0]]
+  [difference [stop-at 112.5]] [difference [stop-at -112.5]]
+  [difference [stop-at 135.0]] [difference [stop-at -135.0]]
+  [difference [stop-at 157.5]] [difference [stop-at -157.5]]
+  [difference [stop-at 180.0]]
   [difference [cz 31.0 5.0 14.5]]
   [difference [at-z RS03_OUT_PTS 3.8 10.0 30.0]]
   [difference [cz 5.0 10.0 21.0]]
-  [difference [at-z [polar 12 35.5 15.0] 1.7 5.0 21.0]]
-  [difference [ky 0.0 [- Z_C Z_F] 7.0 -40.0 40.0 48]]]]]
+  [difference [at-z [polar 12 35.5 15.0] 1.7 5.0 60.0]]
+  [difference [left-right [at-ball [translate 0.0 0.0 -20.0 [cylinder-n 2.5 30.0 24]]]]]
+  [difference [ky 0.0 Z_H 7.0 -40.0 40.0 48]]]]]
 
 ; ---- cross
 [let waist-cross [fold-u #[[bx -9.5 -9.5 [- Z_C 9.5] 9.5 9.5 [+ Z_C 9.5]] [ky 0.0 Z_C 7.5 -18.6 18.6 48] [ky 0.0 Z_C 5.0 -29.0 29.0 48] [kx 0.0 Z_C 7.5 -12.6 12.6 48] [kx 0.0 Z_C 5.0 -23.0 23.0 48]]]]
@@ -80,13 +112,31 @@
 ; ---- chest side: yoke between two flat plates
 [let yoke-spots #[#[-24.0 1118.0] #[-24.0 1132.0] #[0.0 1132.0] #[24.0 1118.0] #[24.0 1132.0]]]
 [let Y_IN [- Y_R 4.0]]
-[let chest-yoke [pipe [ext-y #[#[-23.0 1079.5] #[23.0 1079.5] #[23.0 1106.0] #[31.0 1112.0] #[31.0 1140.0] #[-31.0 1140.0] #[-31.0 1112.0] #[-23.0 1106.0]] [- 0.0 Y_IN] Y_IN]
+[let chest-yoke [pipe [union [bx -23.0 -9.0 1079.5 23.0 9.0 1114.0] [bx -31.0 [- 0.0 Y_IN] 1113.0 31.0 Y_IN 1140.0]]
   [difference [bx -13.0 -20.0 1070.0 13.0 20.0 1106.0]]
   [difference [kx 0.0 Z_C 7.0 -40.0 40.0 48]]
   [difference [difference [kx 0.0 Z_C 10.5 -40.0 40.0 48] [bx -40.0 -20.0 1070.0 40.0 20.0 Z_C]]]
+  [difference [at-z #[#[-27.0 0.0] #[27.0 0.0]] 1.65 1110.0 1124.0]]
   [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.1 -20.0 20.0 24]] yoke-spots]]]]]
-[let lean-plate-left [pipe [ext-y #[#[-31.0 1112.0] #[31.0 1112.0] #[66.0 1165.0] #[66.0 1257.5] #[-83.0 1257.5] #[-83.0 1172.0]] Y_IN Y_R]
+[let lean-stop [pipe [cz 42.0 [+ Z_C H_S] [+ Z_C H_S 5.0]]
+  [difference [bx -23.1 -9.1 1100.0 23.1 9.1 1120.0]]
+  [difference [left-right [bx 17.0 26.0 1100.0 50.0 50.0 1120.0]]]   ; the rods pass here
+  [difference [at-z #[#[-27.0 0.0] #[27.0 0.0]] 2.25 1100.0 1120.0]]]]
+[let lean-plate-left [pipe [ext-y #[#[-31.0 1113.1] #[31.0 1113.1] #[39.0 1150.0] #[66.0 1200.0] #[66.0 1257.5] #[-88.0 1257.5] #[-88.0 1165.0]] Y_IN Y_R]
   [difference [ky X_L Z_L 47.5 0.0 20.0 128]]
   [difference [fold-u [map [fn [p] [ky [+ X_L [nth p 0]] [+ Z_L [nth p 1]] 2.25 0.0 20.0 24]] RS04_BACK_PTS]]]
   [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.75 0.0 20.0 24]] yoke-spots]]]]]
 [let lean-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-plate-left]]
+
+; ---- crank, own frame: y = 0 on the motor's output, x along the crank. Its end is tilted for the rod, 18 degrees
+[let L_K 62.1] [let A_K 15.1]             ; length; it stands this far below straight ahead
+[let Y_O 54.7]                            ; output's face
+[let at-end [fn [o] [translate L_K 9.7 0.0 [rotate -108.0 9.8 0.0 o]]]]     ; z -> along the rod end's screw, outward
+[let crank-0 [pipe [fold-u #[[ext-y #[#[6.0 -23.0] #[62.0 -8.3] #[62.0 8.3] #[6.0 23.0]] 0.0 5.0] [ky 0.0 0.0 25.0 0.0 5.0 64] [ky L_K 0.0 9.0 0.0 8.5 48]]]
+  [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 2.75 -1.0 9.0 24]] RS04_OUT_PTS]]]
+  [difference [fold-u [map [fn [p] [ky [nth p 0] [nth p 1] 3.02 -1.0 3.4 32]] RS04_PIN_PTS]]]
+  [difference [at-end [translate 0.0 0.0 -4.5 [cylinder-n 14.0 14.0 48]]]]
+  [difference [at-end [translate 0.0 0.0 -25.0 [cylinder-n 2.5 30.0 24]]]]]]
+[let lean-crank-left [translate X_L Y_O Z_L [rotate 0.0 A_K 0.0 crank-0]]]
+[let lean-crank-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 lean-crank-left]]
+[let lean-washer [difference [cylinder-n 3.05 6.0 48] [union [cylinder-n 5.5 0.9 48] [cylinder-n 3.7 2.0 48]]]]
