@@ -94,18 +94,18 @@
 
 ; ---- shoulder: own frame, u forward, v up along the plate, w out along the motor's axis, 0 at the motor's face. Leans 10 degrees
 [let at-shoulder [fn [o] [translate 0.0 131.8 1440.2 [rotate -100.0 0.0 0.0 [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]]]   ; own z = w, own y = v
-[let plate-outline #[#[-62.0 -24.0] #[-66.0 -8.0] #[-65.0 12.0] #[-60.0 25.0] #[-49.0 41.0] #[-36.0 50.5] #[-27.0 51.8] #[27.0 51.8] #[36.0 50.5] #[47.0 41.0] #[58.3 25.0] #[63.3 12.0] #[64.0 -8.0] #[60.3 -32.0] #[51.0 -51.0] #[38.0 -58.0] #[-38.0 -58.0] #[-52.0 -51.0]]]
-[let sh-spots #[#[57.0 -12.0] #[57.0 12.0] #[-56.0 -17.0] #[-56.0 17.0]]]
+[let plate-outline #[#[-62.0 -24.0] #[-66.0 -8.0] #[-65.4 12.0] #[-60.6 25.0] #[-49.0 41.0] #[-36.0 50.5] #[-27.0 51.8] #[27.0 51.8] #[36.0 50.5] #[47.0 41.0] #[58.3 25.0] #[63.3 12.0] #[64.0 -8.0] #[60.3 -32.0] #[51.0 -51.0] #[38.0 -58.0] #[-38.0 -58.0] #[-52.0 -51.0]]]
+[let sh-spots #[#[55.6 -12.0] #[55.6 12.0] #[-56.0 -17.0] #[-56.0 17.0]]]      ; M5, two into each brace
 [let ext-v [fn [pts v0 v1] [extrude 0.0 [- v1 v0] 0.0 [sketch 0.0 v0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [flatten pts]]]]]]]   ; outline in u, w
 [let y-of [fn [v w] [+ 131.8 [+ [* w 0.98481] [* v 0.17365]]]]] [let z-of [fn [v w] [+ 1440.2 [- [* v 0.98481] [* w 0.17365]]]]]
 [let sheet-front-spots [flatten [map [fn [v] [map [fn [w] #[[y-of v w] [z-of v w]]] #[-26.0 -42.0]]] #[-12.0 12.0]]]]
 [let tie-back-spots [map [fn [v] #[[y-of v -61.5] [z-of v -61.5]]] #[-16.0 16.0]]]                ; long ones, through shoulder-back into tie-back
 [let sheet-back-spots [concat [map [fn [v] #[[y-of v -52.0] [z-of v -52.0]]] #[-8.0 8.0]] tie-back-spots]]
 [let shoulder-front-own [pipe [ext-v #[#[52.0 -0.05] #[61.0 -0.05] #[67.95 -9.0] #[67.95 -48.0] #[61.5 -48.0] #[61.5 -16.0] #[52.0 -9.0]] -18.0 18.0]
-  [holes [fold-u [map [fn [v] [hz 57.0 v 1.65 -20.0 5.0]] #[-12.0 12.0]]]]]]
+  [holes [fold-u [map [fn [v] [hz 55.6 v 2.1 -20.0 5.0]] #[-12.0 12.0]]]]]]
 [let shoulder-back-own [pipe [ext-v #[#[-52.0 -0.05] #[-62.5 -0.05] #[-84.95 -42.0] #[-84.95 -66.0] #[-78.5 -66.0] #[-78.5 -40.0] #[-60.0 -10.0] #[-52.0 -10.0]] -22.0 22.0]
   [holes [bx -62.0 -11.0 -12.0 -45.0 11.0 5.0]]
-  [holes [fold-u [map [fn [v] [hz -56.0 v 1.65 -20.0 5.0]] #[-17.0 17.0]]]]]]
+  [holes [fold-u [map [fn [v] [hz -56.0 v 2.1 -20.0 5.0]] #[-17.0 17.0]]]]]]
 [let taps [fn [pts x0 x1] [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 1.65 x0 x1 24]] pts]]]]
 [let shoulder-front [pipe [at-shoulder shoulder-front-own] [holes [taps sheet-front-spots 58.0 75.0]]]]
 [let shoulder-back [pipe [at-shoulder shoulder-back-own] [holes [taps sheet-back-spots -90.0 -72.0]]
@@ -115,8 +115,8 @@
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 -5.0 20.0]] RS03_FRONT_PTS]]]
   [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 3.65 [cone 2.0 5.0 3.0]]] RS03_FRONT_PTS]]]
   [holes [fold-u #[[bx -60.0 -10.0 -5.0 -54.0 10.0 20.0] [bx -62.0 -8.0 -5.0 -52.0 8.0 20.0] [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.0 -5.0 20.0]] #[#[-60.0 -8.0] #[-60.0 8.0] #[-54.0 -8.0] #[-54.0 8.0]]]]]]]   ; the arm's wires, toward the back. Round its edges 1 on both faces
-  [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 -5.0 20.0]] sh-spots]]]
-  [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 3.65 [cone 2.0 5.0 3.0]]] sh-spots]]]]]
+  [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.75 -5.0 20.0]] sh-spots]]]
+  [holes [fold-u [map [fn [p] [translate [nth p 0] [nth p 1] 3.0 [cone 2.3 6.3 4.0]]] sh-spots]]]]]
 [let shoulder-plate-left [at-shoulder shoulder-plate-own]] [let shoulder-plate-right [mirror 0.0 0.0 0.0 0.0 1.0 0.0 shoulder-plate-left]]
 
 ; ---- front and back sheet, inside the approved outside
