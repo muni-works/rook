@@ -17,14 +17,14 @@
 [let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
 [let both [fn [f] [union [f 1.0] [f -1.0]]]]
 [let ky [fn [r y0 y1] [translate 0.0 0.0 K [cyy r y0 y1]]]]
-; ---- the wall. Soft edges: seven skins, the deepest first, each cut t deeper: round top, slanted lower edge, a step on each side for the thigh's discs
+; ---- the wall. Soft edges: seven skins, the deepest last, each cut t deeper: round top, slanted lower edge, a step on each side for the thigh's discs
 [let T #[2.1 1.2 0.88 0.6 0.38 0.2 0.0]] [let SKINS #[SHIN-210 SHIN-120 SHIN-088 SHIN-060 SHIN-038 SHIN-020 SHIN-OUT]] [let TOPS #[TOP6 TOP5 TOP4 TOP3 TOP2 TOP1 TOP0]]
 [let round-top [fn [t] [extrude 0.0 160.0 0.0 [sketch 0.0 -80.0 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon [nth [nth t 0] 1]]]]]]]
 ; higher than 108 + 0.3 x, t away from it
 [let slope [fn [t] [slab #[#[-90.0 [+ 81.0 [* 1.044 t]]] #[90.0 [+ 135.0 [* 1.044 t]]] #[90.0 600.0] #[-90.0 600.0]] -80.0 80.0]]]
 [let steps [fn [r y] [union [ky r y 90.0] [ky r -90.0 [- 0.0 y]]]]]
 [let level [fn [i] [let t [nth T i]] [difference [steps [+ 68.4 t] [- 54.8 t]] [intersection [slope t] [intersection [round-top [nth TOPS i]] [skin-of [nth SKINS i]]]]]]]
-[let soft [fold-u [map level #[0 1 2 3 4 5 6]]]]
+[let soft [fold-u [map level #[6 5 4 3 2 1 0]]]]
 ; hollow: the walls beside and under the steps stay 1.8, the knee tube's ends stick out through them
 [let hollow [union [ky 64.7 -70.0 70.0] [difference [steps 70.22 53.02] [intersection [round-top TOP7] [skin-of SHIN-IN]]]]]
 ; groove for the bead of the soft sleeve (sleeve.loon), 0.6 deep, 4 to 8 above the lower edge
@@ -42,7 +42,7 @@
 [let post [fn [r y0 y1] [translate -40.5 0.0 122.0 [cyy r y0 y1]]]]
 [let fin [fn [y0 y1] [bx -70.0 -40.5 y0 y1 121.0 123.0]]]
 ; ribs on the knee tube, all above the block's wings
-[let ribs [difference [ky 63.75 -80.0 80.0] [intersection [intersection [round-top TOP7] T16] [fold-u [map [fn [p] [translate 0.0 0.0 K [rotate 0.0 [nth p 0] 0.0 [bx -0.8 0.8 [nth p 1] [nth p 2] 60.0 80.0]]]] #[#[-115.0 -46.5 46.5] #[-97.0 -46.5 46.5] #[-55.0 45.6 48.4] #[-18.0 45.6 48.4] #[18.0 45.6 48.4] #[55.0 45.6 48.4] #[97.0 -46.5 46.5] #[115.0 -46.5 46.5]]]]]]]
+[let ribs [difference [ky 63.75 -80.0 80.0] [intersection [intersection [round-top TOP7] T16] [fold-u [map [fn [p] [translate 0.0 0.0 K [rotate 0.0 [nth p 0] 0.0 [bx -0.8 0.8 [nth p 1] [nth p 2] 60.0 80.0]]]] #[#[-115.0 -46.5 46.5] #[-97.0 -46.5 46.5] #[-55.0 45.6 47.8] #[-18.0 45.6 47.8] #[18.0 45.6 47.8] #[55.0 45.6 47.8] #[97.0 -46.5 46.5] #[115.0 -46.5 46.5]]]]]]]
 ; on the sheets' front and rear edges
 [let rests [fold-u [map [fn [y] [union [bx 41.6 60.0 [- y 3.0] [+ y 3.0] 281.0 283.0] [bx -70.0 -47.7 [- y 3.0] [+ y 3.0] 281.0 283.0]]] #[-25.0 27.0]]]]
 ; beside the wings

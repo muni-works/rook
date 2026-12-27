@@ -24,7 +24,7 @@ The pieces are drawn for the left leg, the right one is the mirror image. Run wi
 1. Shin shell from outside over the knee tube, before the knee's side plates and the thigh.
 2. Sleeve like a sock over the ankle, its bead into the groove in the shell's lower edge.
 3. Shin lid from the other leg's side, 7 too low, then up. Two hooks catch behind the shell. One screw.
-4. Thigh shell straight from outside, lid 5 too high, then down. One screw, then the hip's cover over it.
+4. Thigh shell from outside, 6 forward of its place, back in line for the last 12. Lid 5 too high, then down. One screw, then the hip's cover over it.
 5. Shoe's rear piece from behind with its front end 6 degrees up: the two heel lips go under the pad, then swing it down.
 6. Shoe's front piece from above, 10 ahead of its place, then push it back. Two screws from below through the foot plate, x 20, y 43.5 each side.
 7. Sole last, six M4. It covers the screws and the lips.
@@ -37,7 +37,7 @@ The pieces are drawn for the left leg, the right one is the mirror image. Run wi
 | Thigh to the turning knee tube | 0.70 |
 | Shin cover to thigh cover, knee 0 to 110 | 0.64 |
 | Shin cover to the thigh's metal, knee 0 to 110 | 1.0 |
-| Ankle rods to the shin cover, foot's whole range | 1.2 |
+| Ankle rods to the shin cover, foot's whole range | 1.1 |
 | Ankle rods to the sleeve | 3.7 |
 | Shoe to shin cover and shin's metal, foot's whole range | over 3 |
 
