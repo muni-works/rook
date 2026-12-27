@@ -10,6 +10,7 @@
 
 | Date | Decision | Who | Why |
 |---|---|---|---|
+| 2026-12-27 | **Rook full: the waist lean motors stay held at their rear only,** no front support. RobStride publishes no allowed load for their housings, and that unknown is accepted for the first build: [full/SIZE.md](full/SIZE.md) | Cam | "Yes, we'll leave it." |
 | 2026-12-27 | **Rook full gets one small fan in each thigh, and thermal gel from the metal to the cover.** Air in through the seams at waist and hips, out at knee and ankle. No new slots outside. In rain the fans stay off. Nothing gets ordered. Why: [full/SIZE.md](full/SIZE.md), "Can rook walk and charge all day?" | Cam | "Yes" to version 3 |
 | 2026-12-27 | **Rook full's waist turns 45 degrees to each side,** like the mini's. Software limit in the motor, no extra stop part | coordinator | the cable loop |
 | 2026-12-27 | **Rook full chest frame: flat plates and bars, nothing bent.** Battery screwed to two rails from the sides, no strap. nerv pro's plate carries the neck, tied to the front and back sheet with four flat cut braces | coordinator | light, laser cut, and nothing presses on nerv pro. See [SIZE.md](full/SIZE.md) |
