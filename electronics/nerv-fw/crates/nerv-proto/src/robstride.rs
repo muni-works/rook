@@ -85,7 +85,8 @@ pub struct ModelSpec {
     /// MIT velocity gain range 0..kd_max.
     pub kd_max: f32,
     /// Winding copper-loss coefficient `k_w` (W / (N·m)²), so `P_cu = k_w * tau^2`.
-    /// Values for RS06/RS02/RS00 taken directly from `electronics/nerv/PEAKS.md`.
+    /// Formula from `full/size.ts:16` & `mini/power/split.ts:3`:
+    /// `k_w = 1.5 * R_phase / Kt^2 * 1.3` (hot winding ×1.3).
     pub winding_loss_w_per_nm2: f32,
     /// Approximate idle electronics power per motor (W), from RobStride 18 mA standby spec (~0.9 W).
     pub idle_power_w: f32,
@@ -99,7 +100,9 @@ impl MotorModel {
                 v_max: 33.0,
                 kp_max: 500.0,
                 kd_max: 5.0,
-                winding_loss_w_per_nm2: 1.335,
+                // Source: `full/size.ts:19` & `mini/power/split.ts:3` (`R = 1.5 Ω, Kt = 1.48` -> 1.33537);
+                // rounded to `1.335` in `electronics/nerv/PEAKS.md:107`.
+                winding_loss_w_per_nm2: 1.33537,
                 idle_power_w: 0.9,
             },
             Self::Rs02 => ModelSpec {
@@ -107,7 +110,9 @@ impl MotorModel {
                 v_max: 44.0,
                 kp_max: 500.0,
                 kd_max: 5.0,
-                winding_loss_w_per_nm2: 0.721,
+                // Source: `mini/power/split.ts:3` (`R = 0.55 Ω, Kt = 1.22` -> 0.72057);
+                // rounded to `0.721` in `electronics/nerv/PEAKS.md:107`.
+                winding_loss_w_per_nm2: 0.72057,
                 idle_power_w: 0.9,
             },
             Self::Rs03 => ModelSpec {
@@ -115,7 +120,8 @@ impl MotorModel {
                 v_max: 20.0,
                 kp_max: 5000.0,
                 kd_max: 100.0,
-                winding_loss_w_per_nm2: 0.22,
+                // Source: `full/size.ts:18` & `mini/power/split.ts:3` (`R = 0.39 Ω, Kt = 2.36` -> 0.13654).
+                winding_loss_w_per_nm2: 0.13654,
                 idle_power_w: 1.2,
             },
             Self::Rs04 => ModelSpec {
@@ -123,7 +129,9 @@ impl MotorModel {
                 v_max: 15.0,
                 kp_max: 5000.0,
                 kd_max: 100.0,
-                winding_loss_w_per_nm2: 0.14,
+                // Source: `full/size.ts:18` & `mini/power/split.ts:3` (`R = 0.16 Ω, Kt = 2.1` -> 0.07075);
+                // matches `0.0708` in `full/heat/pelvis.ts:2` & `full/heat/cycle.ts:6`.
+                winding_loss_w_per_nm2: 0.07075,
                 idle_power_w: 1.5,
             },
             Self::Rs05 => ModelSpec {
@@ -131,7 +139,10 @@ impl MotorModel {
                 v_max: 50.0,
                 kp_max: 500.0,
                 kd_max: 5.0,
-                winding_loss_w_per_nm2: 2.2,
+                // Source: `mini/head/neck/PLUS-WIRE.md:86,105,107` (`R_LL = 2.72 Ω` EL05 proxy ->
+                // `R_phase = 1.36 Ω`, `Kt ≈ 0.67` from 1.5 A phase ≈ 1.0 N·m -> 5.908; unconfirmed,
+                // neck motors run on head USB-CAN rather than nerv CAN).
+                winding_loss_w_per_nm2: 5.908,
                 idle_power_w: 0.8,
             },
             Self::Rs06 => ModelSpec {
@@ -139,7 +150,9 @@ impl MotorModel {
                 v_max: 50.0,
                 kp_max: 500.0,
                 kd_max: 5.0,
-                winding_loss_w_per_nm2: 0.377,
+                // Source: `full/size.ts:19` & `mini/power/split.ts:3` (`R = 0.23 Ω, Kt = 1.09` -> 0.37749);
+                // rounded to `0.377` in `electronics/nerv/PEAKS.md:107`.
+                winding_loss_w_per_nm2: 0.37749,
                 idle_power_w: 1.0,
             },
             Self::El05 => ModelSpec {
@@ -147,7 +160,9 @@ impl MotorModel {
                 v_max: 50.0,
                 kp_max: 500.0,
                 kd_max: 5.0,
-                winding_loss_w_per_nm2: 2.1,
+                // Source: `mini/arm/study/layout/SHEET.md:720` & `mini/head/neck/PLUS-WIRE.md:86,107`
+                // (`R_LL = 2.72 Ω` -> `R_phase = 1.36 Ω`, `Kt = 0.94` -> 3.0007; unmeasured).
+                winding_loss_w_per_nm2: 3.0007,
                 idle_power_w: 0.8,
             },
         }
@@ -424,5 +439,27 @@ mod tests {
         let err_frame = CanFrame::extended(0x1101_05FD, ok_frame.data);
         let rep_err = decode_param_reply(&err_frame).unwrap();
         assert!(!rep_err.ok);
+    }
+
+    #[test]
+    fn winding_loss_constants_match_repo_specs() {
+        // Formula from `full/size.ts:16` & `mini/power/split.ts:3`: k = 1.5 * R_phase / Kt^2 * 1.3
+        let k = |r_phase: f32, kt: f32| 1.5 * r_phase / (kt * kt) * 1.3;
+        let cases = [
+            (MotorModel::Rs00, k(1.5, 1.48)),
+            (MotorModel::Rs02, k(0.55, 1.22)),
+            (MotorModel::Rs03, k(0.39, 2.36)),
+            (MotorModel::Rs04, k(0.16, 2.1)),
+            (MotorModel::Rs06, k(0.23, 1.09)),
+            (MotorModel::El05, k(1.36, 0.94)),
+            (MotorModel::Rs05, k(1.36, 0.67)),
+        ];
+        for (model, expected) in cases {
+            let got = model.spec().winding_loss_w_per_nm2;
+            assert!(
+                (got - expected).abs() < 1e-3,
+                "{model:?}: got {got}, expected {expected}"
+            );
+        }
     }
 }
