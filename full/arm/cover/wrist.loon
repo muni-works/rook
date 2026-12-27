@@ -1,0 +1,87 @@
+; rook full arm: covers of the forearm and the wrist. Forearm (shell, lid), middle piece between the two wrist joints (shell, lid), end at the hand (one piece), sleeve on each wrist motor. DRAWING, do not print yet.
+; FRAME   left arm hanging straight, as in lib.loon: x forward, y away from the body, z up, 0 = middle of the shoulder. First wrist axis along y at z -426.5, second along x at z -484.5
+; SAME PARTS left and right: on the right arm everything is turned 180 degrees about z, like the metal a1 to a4
+; OUTSIDE the agreed shape, cut into rings by full/look/src/bin/arm_rings.rs, see skins.sh. Wall 1.8. The end stops at z -528.8 where the lock would make it thinner than 0.8
+; BENDS   30 each way side to side, 70 each way at the palm. Lips stand 1 degree clear per side, round cheeks 0.9
+; LINE    y -22, shell and lid stand 0.2 apart. On the middle piece the line follows the second joint's round cheek
+; GOES ON forearm and middle: shell from outside, lid from the body's side; the middle lid is two small pieces, the forearm's round cheek stands between them. End: from below, before the lock's arm half is screwed on. Its two hooks snap over the edge of a4's floor, the lock's rim holds it from below
+; HOLDS   two M3x12 screws for plastic each on forearm (x 27.5 and -27.5, z -401) and middle (x 30.5 and -30.5, z -448), from the body's side
+; SITS    ribs on the motors' sleeves, small pads on the angles a2 and a3
+; BUTTON  4.6 hole in the end, on the side facing the body: a pin through it presses the lock's release button
+; PRINT   PETG or ASA. Sleeve standing, wall 0.65: that is all the room there is between the motors and a3, a4
+[use full.arm.cover.skin.wrist_out [WRIST-OUT]] [use full.arm.cover.skin.wrist_in [WRIST-IN]] [use full.arm.cover.skin.wrist_t16 [WRIST-T16]]
+[use full.arm.lib [arc flat slab bar cyx cyy cyz]]
+[let W6 -426.5] [let W7 -484.5] [let T16 0.28675] [let T36 0.72654]   ; tan 16, tan 36
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [- 0.0 [nth r 0]] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+; the same, running on 1 past the upper end
+[let more [fn [rs] [skin-of [flatten #[#[#[[- [nth [nth rs 0] 0] 1.0] [nth [nth rs 0] 1]]] rs]]]]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let both [fn [f] [union [f 1.0] [f -1.0]]]]
+[let c6 [fn [r y0 y1] [translate 0.0 0.0 W6 [cyy r y0 y1]]]] [let c7 [fn [r x0 x1] [translate 0.0 0.0 W7 [cyx r x0 x1]]]]
+[let OUT [skin-of WRIST-OUT]] [let IN [more WRIST-IN]] [let T16S [skin-of WRIST-T16]]
+; above (s 1) or below (s -1) the lip of a joint, k = tangent of the lip's angle
+[let vee [fn [w k s] #[#[0.0 w] #[60.0 [+ w [* s [* 60.0 k]]]] #[60.0 [+ w [* s 120.0]]] #[-60.0 [+ w [* s 120.0]]] #[-60.0 [+ w [* s [* 60.0 k]]]]]]]
+; what belongs to a joint's upper and lower side: beyond the lip, minus the other side's round cheek, plus its own cheek
+[let up6 [union [difference [c6 33.9 -31.3 60.0] [slab [vee W6 T16 1.0] -60.0 60.0]] [c6 33.0 -60.0 -31.3]]]
+[let dn6 [union [difference [c6 33.9 -60.0 31.3] [slab [vee W6 T16 -1.0] -60.0 60.0]] [c6 33.0 31.3 60.0]]]
+[let up7 [union [difference [c7 33.9 -31.3 60.0] [bar [vee W7 T36 1.0] -60.0 60.0]] [c7 33.0 -60.0 -31.3]]]
+[let dn7 [union [difference [c7 33.9 -60.0 31.3] [bar [vee W7 T36 -1.0] -60.0 60.0]] [c7 33.0 31.3 60.0]]]
+[let wall [difference IN OUT]]
+[let shellside [bx -60.0 60.0 -21.9 60.0 -600.0 -300.0]] [let lidside [bx -60.0 60.0 -60.0 -22.1 -600.0 -300.0]]
+[let rod [fn [x z r y0 y1] [translate x 0.0 z [cyy r y0 y1]]]]
+
+; ---- forearm ----
+[let fore [intersection up6 wall]]
+; ribs on J6's sleeve, beside it, above the lip
+[let rib6 [fn [y0 y1] [intersection T16S [difference [c6 29.35 -60.0 60.0] [intersection [slab [vee [- W6 -1.0] T16 1.0] -60.0 60.0] [union [bx 21.5 60.0 y0 y1 -431.0 -407.0] [bx -60.0 -21.5 y0 y1 -431.0 -407.0]]]]]]]
+[let fposts [fn [r y0 y1] [intersection T16S [both [fn [s] [union [rod [* s 27.5] -401.0 r y0 y1] [scale s 1.0 1.0 [bx 27.5 50.0 y0 y1 -402.5 -399.5]]]]]]]]
+[let fholes [fn [r y0 y1] [both [fn [s] [rod [* s 27.5] -401.0 r y0 y1]]]]]
+[pub let fore-shell [difference [fholes 1.25 -30.0 -11.5] [union [intersection shellside fore] [union [fposts 4.2 -21.9 -10.0] [union [rib6 -10.0 -8.2] [rib6 12.0 13.8]]]]]]
+; one pad on a2, beside the wires: they lie flat in this 3.4 slot on the other half
+[let fpads [intersection T16S [bx 20.0 23.5 -40.0 -30.85 -430.0 -418.0]]]
+[pub let fore-lid [difference [union [fholes 1.7 -60.0 -15.0] [fholes 3.3 -60.0 -26.2]] [union [intersection lidside fore] [union fpads [intersection lidside [union [fposts 4.6 -40.0 -22.1] [rib6 -25.0 -23.2]]]]]]]
+
+; ---- middle ----
+[let mid [intersection dn6 [intersection up7 wall]]]
+[let disc7 [fn [r] [c7 r -60.0 -30.0]]]
+[let mside [union shellside [disc7 33.3]]] [let mlid [difference [disc7 33.5] lidside]]
+; the head outside the forearm's round cheek. The rear one springs 4 over a3's corner when the shell goes on
+[let mposts [fn [r y0 y1] [intersection T16S [both [fn [s] [union [rod [* s 30.5] -448.0 r y0 y1] [scale s 1.0 1.0 [bx 30.5 50.0 y0 y1 -449.5 -446.5]]]]]]]]
+[let mholes [fn [r y0 y1] [both [fn [s] [rod [* s 30.5] -448.0 r y0 y1]]]]]
+; ribs on J7's sleeve
+[let rib7 [fn [x0 x1 y0 y1] [intersection T16S [difference [c6 34.5 -60.0 60.0] [difference [c7 29.35 -60.0 60.0] [intersection [bar [vee [+ W7 1.0] T36 1.0] -60.0 60.0] [bx x0 x1 y0 y1 -475.0 -455.0]]]]]]]
+; pads on a3, the one at the back outside the circle the wires sweep
+[let mpads [intersection T16S [union [bx -9.0 -5.0 30.35 40.0 -440.0 -436.0] [bx -40.0 -30.85 21.5 25.0 -466.0 -460.0]]]]
+; the wires pass 1.8 thick between a3 and the wall: wall 1.25 there
+[let wirepocket [bx -32.85 -30.0 -14.0 14.0 -508.0 -492.0]]
+[pub let mid-shell [difference [union wirepocket [mholes 1.25 -30.0 -14.8]] [union [intersection mside mid] [union [mposts 3.6 -21.9 -14.0] [union mpads [rib7 19.6 21.4 21.0 60.0]]]]]]
+[pub let mid-lid [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [intersection mlid mid] [intersection mlid [union [intersection dn6 [mposts 4.0 -40.0 -22.1]] [union [rib7 19.6 21.4 -60.0 -22.1] [rib7 -21.4 -19.6 -60.0 -22.1]]]]]]]
+
+; ---- end ----
+[let LK 31.15]
+[let low [bx -60.0 60.0 -60.0 60.0 -560.0 -518.65]]
+[let hollow [union [difference low IN] [cyz LK -560.0 -518.3]]]
+[let ewall [intersection dn7 [difference [bx -60.0 60.0 -60.0 60.0 -560.0 -528.8] [difference hollow OUT]]]]
+; flange between a4's floor and the lock's rim
+; part of a ring, r0 to r1, from angle a0 to a1 (from the front toward the outside)
+[let ring [fn [r0 r1 a0 a1 z0 z1] [flat [flatten #[[arc 0.0 0.0 r1 a0 a1 24] [arc 0.0 0.0 r0 a1 a0 24]]] z0 z1]]]
+; a4's floor with 0.3 of air
+[let floor4 [flat [flatten #[[arc 0.0 0.0 24.3 60.0 300.0 60] #[#[30.1 -17.8] #[30.1 17.8]]]] -530.0 -500.0]]
+; the lock's wires come up here
+[let notch [rotate 0.0 0.0 60.0 [bx 20.0 32.0 -4.8 4.8 -518.45 -510.0]]]
+; room for the two spring arms
+[let armroom [union [ring 20.0 26.4 80.0 126.0 -518.45 -510.0] [ring 20.0 26.4 234.0 280.0 -518.45 -510.0]]]
+[let flange [difference [union floor4 [union notch armroom]] [intersection T16S [cyz 50.0 -518.4 -516.8]]]]
+; a spring arm: fixed at a0, free at a1, a hook over the floor's edge there, sloped on top so it snaps on from below
+[let hookslope [translate 0.0 0.0 -513.4 [cone 23.3 25.0 1.7]]]
+[let arm [fn [a0 a1 h] [union [ring 24.4 26.0 a0 a1 -518.4 -511.8] [difference hookslope [ring 23.3 24.6 a1 h -513.9 -511.8]]]]]
+[let root4 [fn [a b] [intersection T16S [ring 24.4 50.0 a b -518.4 -511.8]]]]
+[let button [fn [r x0 x1] [translate 0.0 0.0 -523.73 [rotate 0.0 0.0 260.0 [cyx r x0 x1]]]]]
+; the middle piece's cheek swings through there
+[let cheek7 [c7 33.9 -60.0 -30.9]]
+[pub let end [difference [button 2.3 25.0 60.0] [union ewall [difference cheek7 [union flange [union [union [arm 134.0 82.0 90.0] [root4 126.0 134.0]] [union [arm 226.0 278.0 270.0] [root4 226.0 234.0]]]]]]]]
+
+; ---- sleeve of a wrist motor: open toward the other joint, where nobody sees it, so it springs on. Drawn on J6, four alike
+[let gap6 [slab #[#[0.0 W6] #[-40.0 [- W6 57.1]] #[40.0 [- W6 57.1]]] -60.0 60.0]]
+[pub let sleeve [difference gap6 [difference [c6 28.55 -60.0 60.0] [c6 29.2 -26.0 24.5]]]]
+[root fore-shell "print"] [root [translate 0.0 -40.0 0.0 fore-lid] "print"] [root mid-shell "print"] [root [translate 0.0 -40.0 0.0 mid-lid] "print"] [root [translate 0.0 0.0 -30.0 end] "print"] [root [translate 90.0 0.0 0.0 sleeve] "print"]

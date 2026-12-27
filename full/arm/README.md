@@ -4,7 +4,7 @@
 
 ![metal of the whole arm](arm.jpg)
 
-Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. The first two covers are drawn, see [Covers](#covers).
+Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. All arm covers are drawn, see [Covers](#covers).
 
 | Part | File | Per arm | Made from | Weight, all |
 | --- | --- | --- | --- | --- |
@@ -90,19 +90,36 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 
 ## Open
 
-- **Elbow covers:** the shape is approved: a soft hollow in the front of the upper arm, so the elbow bends the full 120 degrees with 2 mm or more between the covers. It is in `../look`. The covers themselves aren't drawn yet.
+- **Elbow covers:** the shape is approved: a soft hollow in the front of the upper arm, so the elbow bends the full 120 degrees with 2 mm or more between the covers. It is in `../look`.
 - **Wires:** see [WIRES.md](WIRES.md). By the numbers they fit through every joint. Drawn from the shoulder to the elbow (`wires.loon`), nothing tried with real wire.
-- **Wrist cover:** version C is agreed (palm 70 degrees each way, 30 side to side), but not drawn as parts yet.
 - The motor sizes come from the maker's drawings. Measure a real one first.
 
 ## Covers
 
 ![elbow cover, closed and pulled apart](cover/elbow.jpg)
 
-**Drawings, do not print yet.** In `cover/`: `upper.loon` (upper arm below the ring seam, shell and lid) and `elbow.loon` (shell, lid and the strip over the top). Still missing: the piece above the ring seam, which comes with the shoulder caps, and the forearm, which comes with the wrist.
+![shoulder and wrist covers, the exported parts](cover/shoulder-wrist.jpg)
 
-- Drawn for the left arm, the right one is the mirror image. Wall 1.8 mm. All five pieces together about 160 cm³ of plastic.
-- One screw holds the upper arm's lid, two hold the elbow's. All three are on the side facing the body.
+**Drawings, do not print yet.** In `cover/`, from the top down:
+
+| File | Pieces |
+| --- | --- |
+| `shoulder.loon` | front half, rear half: the collar and the two round caps |
+| `top.loon` | upper arm above the ring seam: shell, lid |
+| `upper.loon` | upper arm below the ring seam: shell, lid |
+| `elbow.loon` | shell, lid, strip over the top |
+| `wrist.loon` | forearm: shell, lid. Middle piece: shell, lid (two small pieces). End at the hand: one piece. Two motor sleeves, alike |
+
+- Shoulder, upper arm and elbow are drawn for the left arm, the right one is the mirror image. **Everything in `wrist.loon` is the same part on both arms,** turned 180 degrees like the metal a1 to a4.
+- Wall 1.8 mm, the motor sleeves 0.65: there is no more room beside a3 and a4. All pieces of one arm together about 380 cm³ of plastic.
+- **Screws, for plastic:** 3 M3x16 (upper arm 1, elbow 2), 4 M3x12 (forearm 2, middle 2), 3 M3x10 (top 2, shoulder 1). All on the side facing the body. The shoulder's sits inside the collar and is reached from the armpit with the arm raised.
+- **Putting it on:** the middle lid before the forearm's lid. The end goes on from below before the hand's lock is screwed to a4 and snaps over the edge of a4's floor. The top shell comes from outside and a little from above, its lower sides spring open by up to 9.5 mm each. The shoulder halves come last, from front and rear.
+- **The button hole** in the end, 4.6 mm, faces the body. A straight 4 mm pin goes 4.5 mm in and presses the lock's release button all the way, on both arms.
+- **Room for the wires:** in both flat slots at the wrist nothing stands in their way. Where they pass between a3 and the middle shell the wall is 1.25 to leave them 2.1 mm.
+- **The chest needs a round opening** of at least 53 mm radius around the first shoulder axis: the bracket turns there, and a finger of the shoulder's cover reaches 5 mm in, inside that circle.
 - The elbow motor's body belongs to the upper arm and turns inside the elbow cover, so that cover only touches a1 and the forearm motor.
 - The wires have to lie flat, side by side, in the elbow's 3 mm slot. A round bundle doesn't fit.
-- `skin/` holds the approved shape as rings, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.
+- **Checked on the exported files:** every piece closed and in one body, no overlap with metal, motors or each other. Shoulder from 12 inward to 145 out: 0.5 mm or more. Wrist 30 side to side and 70 at the palm: covers 0.4 mm or more, metal to motor sleeve 0.29.
+- **Not checked:** the motors' plugs inside the wrist, see [WIRES.md](WIRES.md).
+- a3's corner shows in the open band of the second wrist joint, on the outer side. It gets the color of the covers.
+- `skin/` holds the approved shape as rings and slices, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.

@@ -1,0 +1,42 @@
+; rook full arm: cover of the upper arm above the ring seam, two printed pieces: outer shell and lid. DRAWING, do not print yet.
+; FRAME   left arm hanging straight, as in lib.loon: x forward, y away from the body, z up, 0 = middle of the shoulder. The right one is the mirror image
+; OUTSIDE the agreed shape, cut into flat slices by full/look/src/bin/shoulder_rings.rs, see skins.sh. Wall 1.8
+; LINE    y -20 at the top, easing to -26 at the ring seam, as on the piece below. Shell and lid stand 0.2 apart
+; SIDES   open inside radius 47.5, the shoulder's caps (radius 49) hide that: pivots and the wires' loop are there
+; GOES ON arm raised sideways, the shoulder's cover off: shell from outside and a little from above (15 to 45 degrees, the dome has to pass over the arm plates' upper corners), its lower sides spring open by up to 9.5 each, then the lid from the body's side
+; HOLDS   two M3x10 screws for plastic, x 40 and -40, z -60, from the body's side. Two tongues keep the line even
+; SITS    ribs beside the widest place of both arm plates, 0.2 of air: they stop it up, down and sideways
+; PRINT   PETG or ASA, standing on the ring end
+[use full.arm.cover.skin.top_out [TOP-OUT]] [use full.arm.cover.skin.top_in [TOP-IN]]
+[use full.arm.lib [slab bar flat cyx cyy cyz]]
+[let skin-of [fn [rs] [loft [map [fn [r] [sketch 0.0 0.0 [nth r 0] 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [nth r 1]]]]] rs]]]]
+[let bx [fn [x0 x1 y0 y1 z0 z1] [translate x0 y0 z0 [cube [- x1 x0] [- y1 y0] [- z1 z0]]]]]
+[let OUT [skin-of TOP-OUT]] [let IN [skin-of TOP-IN]]
+; the step beside the shoulder's caps: x beyond 38.9 nothing inside radius 50.6
+[let step [fn [r x] [union [cyx r x 70.0] [cyx r -70.0 [- 0.0 x]]]]]
+[let below [bx -90.0 90.0 -90.0 90.0 -130.0 -114.2]]
+; cut the outside out of what is drawn as "keep" and the wall
+[let piece [fn [cut keep] [difference [union [union below cut] [union [step 50.6 38.9] [difference keep [union [difference [step 51.9 37.1] IN] [cyx 47.5 -60.0 60.0]]]]] OUT]]]
+; the opening line, g = half the gap: everything on the body's side of it
+[let lineat [fn [z] [let t [/ [- -30.0 z] 70.0]] [- -20.0 [* 6.0 [* [* t t] [- 3.0 [* 2.0 t]]]]]]]
+[let side [fn [g] [bar [flatten #[#[#[-90.0 80.0] #[[+ -20.0 g] 80.0]] [map [fn [k] [let z [- -30.0 [* 5.0 k]]] #[[+ [lineat z] g] z]] [range 0 15]] #[#[[+ -26.0 g] -130.0] #[-90.0 -130.0]]]] -90.0 90.0]]]
+; the arm plates with 0.25 of air, so 1.2 of wall stays at their bend
+; following their slope up to the drum
+[let plate [fn [s] [scale s 1.0 1.0 [intersection [flat #[#[30.0 -20.3] #[43.7 -20.3] #[45.75 -14.1] #[45.75 14.1] #[43.7 20.3] #[30.0 20.3]] -116.0 -48.0]
+  [slab #[#[30.0 -49.0] #[36.6 -49.0] #[37.9 -51.5] #[38.8 -54.0] #[39.9 -57.0] #[41.1 -60.0] #[42.3 -63.0] #[43.6 -66.0] #[44.85 -69.0] #[45.4 -72.0] #[45.8 -75.0] #[45.8 -117.0] #[30.0 -117.0]] -30.0 30.0]]]]]
+; beside the plates' strips: their outline a wider
+[let strip [fn [a] [bar #[#[[- -16.4 a] -61.0] #[[- -19.0 a] -67.0] #[[- -19.0 a] -77.0] #[[- -15.5 a] -85.0] #[[- -13.5 a] -88.0] #[[+ 13.5 a] -88.0] #[[+ 15.5 a] -85.0] #[[+ 19.0 a] -77.0] #[[+ 19.0 a] -67.0] #[[+ 16.4 a] -61.0]] -60.0 60.0]]]
+[let near [union [bx 42.8 60.0 -30.0 30.0 -86.5 -63.5] [bx -60.0 -42.8 -30.0 30.0 -86.5 -63.5]]]
+[let ribs [intersection near [difference [strip 0.2] [strip 1.8]]]]
+[let rod [fn [r y0 y1] [union [translate 40.0 0.0 -60.0 [cyy r y0 y1]] [translate -40.0 0.0 -60.0 [cyy r y0 y1]]]]]
+; the turning motor below, radius 42
+[let j3 [cyz 42.4 -116.0 -56.0]]
+; ---- shell ----
+[let post [difference j3 [union [rod 4.0 -22.3 -16.8] [union [bx 40.0 60.0 -22.3 -16.8 -62.0 -58.0] [bx -60.0 -40.0 -22.3 -16.8 -62.0 -58.0]]]]]
+[pub let shell [piece [union [union [plate 1.0] [plate -1.0]] [union [side 0.1] [rod 1.25 -30.0 -10.0]]] [union post [intersection ribs [bx -90.0 90.0 0.0 90.0 -120.0 0.0]]]]]
+; ---- lid ----
+[let tongue [fn [s] [scale s 1.0 1.0 [bx 38.4 39.8 -27.5 -22.2 -94.0 -82.0]]]]
+[let keep [difference j3 [union [union [bx 38.4 39.8 -29.5 -26.0 -94.0 -82.0] [bx -39.8 -38.4 -29.5 -26.0 -94.0 -82.0]] [union [rod 4.6 -60.0 -21.0] [intersection ribs [bx -90.0 90.0 -90.0 0.0 -120.0 0.0]]]]]]
+[let other [bx -90.0 90.0 -90.0 90.0 -140.0 90.0]]
+[pub let lid [union [difference j3 [union [tongue 1.0] [tongue -1.0]]] [piece [union [difference [side -0.1] other] [union [rod 1.7 -60.0 -15.0] [rod 3.3 -60.0 -27.0]]] keep]]]
+[root shell "print"] [root [translate 0.0 -40.0 0.0 lid] "print"]
