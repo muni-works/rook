@@ -16,7 +16,10 @@
 ;        lean-crank    2x  left and mirrored, 7075, milled. 62.1 long, on the lean motor's output
 ;        The two flat plates that hold the lean motors belong to the chest frame
 ; BUY    61816-2RS, 80 x 100 x 10, the hip's: 1x. Plain sleeves 10 x 12 x 10, steel back with a sliding layer, for the cross: 4x
-; RODS   2x, 8 thick, 111.6 between the joints, M6 rod ends 18 across, 9 wide, neck at most 10. Lower ones must swivel 17 degrees, upper ones 3.
+; RODS   2x, plain round steel, 9 thick, 111.6 between the joints, M6 threads inside both ends. M6 rod ends with outside thread, 18 across, 9 wide.
+;        Their neck may be 10 thick only from 9 off the ball's middle outward. Measure the bought ones before the cranks get made.
+;        Locknut at the lower end only: at the upper one it would touch the lean motor, so that thread is glued.
+;        Lower ones must swivel 17 degrees, upper ones 3.
 ;        A rod end does 13 on a full seat, so the lower ones sit on lean-washer
 ; RANGE  forward 30, back 15, sideways 20, oval: (pitch/30 or 15)^2 + (roll/20)^2 = 1
 ; MOTORS turn RS03, face up, plugs to the sides. Lean 2x RS04, outputs outward
