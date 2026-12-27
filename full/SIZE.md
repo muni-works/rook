@@ -527,7 +527,7 @@ Together about 1.4 kg in PETG.
 - **Waist sleeve:** stretch fabric in the robot's color, needs to stretch by at least 100 % along its length. A cord in each hem, below in the ring, above in the collar. 95 to 103 mm long standing, 65 to 145 with full lean and turn. At the very end of lean and turn together it touches the lean rods lightly.
 - **Charging plug:** XT60E-F between the shoulders at z 1537, behind a flush 26 x 16 cap, on a bent 2 mm holder on nerv pro's plate. Lower down, nerv pro's battery plug is in the way. Measure a real plug before the holder is made, its hole distance of 25 comes from one shop.
 - **Neck lock:** a 3.4 mm pinhole on the back, 3 below the neck's seam, pressed with a 2.5 mm hex key. For that lock, turn motor and stop screw sit turned round by 180 degrees, and the cable coil's moving end is tied on the other side of the neck.
-- **Hip:** the turn motor's cable has to leave forward or backward. The lower edge over the thigh ends 0.8 thick, before it ran out to a knife edge. In a picture the seam looks the same.
+- **Hip:** the turn motor's cable has to leave forward or backward. The lower edge over the thigh ends 0.7 to 0.8 thick, 0.4 at the thinnest spot, before it ran out to a knife edge. In a picture the seam looks the same.
 - **Waist ring:** 1.7 thick in front and behind, 1.0 at the sides, where the legs' wires pass inside.
 - **Open:** the lean motors' plugs have only about 14 mm to the chest's cover, the cable's bend there isn't checked.
 
