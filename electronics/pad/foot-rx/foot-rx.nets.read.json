@@ -1,0 +1,7 @@
+{
+  "U3": {
+    "ends": "without a net: 2 (PC14), 3 (PC15), 11 (PA4), 12 (PA5), 15 (PB0), 16 (PB1), 19 (NC/PA9), 21 (NC/PA10), 22 (PA9/PA11), 23 (PA10/PA12), 27 (PB3), 28 (PB4), 30 (PB6), 31 (PB7), 32 (PB8)",
+    "by": "pad",
+    "why": "unused STM32G030K8Tx GPIO pins (configured analog input in firmware) and dual-bonded NC pins 19/21"
+  }
+}

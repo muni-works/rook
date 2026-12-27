@@ -1,0 +1,189 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "connection_width": "error",
+        "copper_edge_clearance": "error",
+        "hole_clearance": "error",
+        "hole_to_hole": "error",
+        "holes_co_located": "error"
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_connection": 0.18,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.15,
+        "min_hole_to_hole": 0.25,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.18,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.45
+      },
+      "track_widths": [],
+      "via_dimensions": []
+    },
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "pad-tx.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "line_style": 0,
+        "microvia_diameter": 0.45,
+        "microvia_drill": 0.25,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.18,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "line_style": 0,
+        "microvia_diameter": 0.5,
+        "microvia_drill": 0.25,
+        "name": "HV",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "line_style": 0,
+        "microvia_diameter": 0.55,
+        "microvia_drill": 0.28,
+        "name": "PWR",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.35,
+        "via_diameter": 0.55,
+        "via_drill": 0.28,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "HV",
+        "pattern": "AUX_SW"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "AUX_VIN"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_COIL_P"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_SWA"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_SWB"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_TANK_IN"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_VBUS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "A_VINF"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_COIL_P"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_SWA"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_SWB"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_TANK_IN"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_VBUS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "B_VINF"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "VIN48"
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "pos_files": "",
+      "specctra_dsn": "",
+      "step": "",
+      "svg": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "00000000-0000-0000-0000-000000000000",
+      "Root"
+    ]
+  ],
+  "text_variables": {
+    "VCAD_PROJECT_DIGEST": "06900336a9de0b91",
+    "VCAD_BUILD": "0.11.0 (4d699c353e44)"
+  }
+}
