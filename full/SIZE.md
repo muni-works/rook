@@ -272,6 +272,7 @@ Drawing: [frame/waist.loon](frame/waist.loon), from the pelvis tube up to the yo
 - **Stops:** a flat plate on the chest meets posts on the hub. They touch at 99 to 105 % of the oval, in every direction. Up to there the least air is 1.0 (rod to lean motor), 0.6 at the rod ends' own seats.
 - **Room to the outside,** cover included: 4.1 at the saddles, 2.2 in front of the motor holder, where the cover is 1.2 thick. The rest has more than 5.
 - **The motor holder is one turned and milled part,** not bent straps: the straps' upper screws, M3, would each have to hold about 3 kN, and the bearing's seat has to run true to the motor.
+- **The saddles' faces are round behind the holder's fingers,** 0.15 of air before the screws pull them together. Flat ones, as drawn before, overlapped the fingers by 2.2 mm.
 - **The lower rod ends must swivel 17 degrees,** a rod end does 13 on a full seat. So they sit on a small stepped steel washer.
 
 Strength, yield over highest stress, on four grids. Loads: both lean motors at their limit (105 forward or 108 sideways, half of each together), 60 turning, 880 N down, 300 N level. Against the stops: 2.8 kN in front and behind, 4.4 at the side, 2.2 at the corners. Goal 1.5.
@@ -329,7 +330,7 @@ About 1.15 kg without motor, bearing and screws. Price each for 2 pieces and for
 
 **The waist turns 45 degrees to each side,** like the mini's. The turn motor's software limit does that, for the cable loop. No stop in the metal.
 
-**Every turning joint was checked through its whole range,** metal against metal, least air in mm: hub to keeper 0.60, clamp to motor holder 0.40, cross to hub and yoke 0.40, hip arm to its ring 0.60, thigh head to the bracket's tube 0.54, knee tube to the side plates 0.50. The waist was turned all the way round. The lean stop touches only at its end. Without cables, screws' heads and rods.
+**Every turning joint was checked through its whole range,** metal against metal, least air in mm: hub to keeper 0.60, clamp to motor holder 0.40, cross to hub and yoke 0.40, lean rods, 8 thick with a rod end's neck of 10, to hub 1.07 and to crank 0.36 over the whole oval, hip arm to its ring 0.60, thigh head to the bracket's tube 0.54, knee tube to the side plates 0.50. The waist was turned all the way round. The lean stop touches only at its end. Without cables and screws' heads. **The rod ends' necks may be at most 10 thick,** to be measured on the bought ones.
 
 **Open:** the cover that gives way, cables.
 
