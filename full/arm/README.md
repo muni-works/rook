@@ -4,7 +4,7 @@
 
 ![metal of the whole arm](arm.jpg)
 
-Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. The first two covers are drawn, see [Covers](#covers).
+Parts list with rough prices: [PARTS.md](PARTS.md). Loon is the source. Run with `VCAD_LOON_PATH` set to the repo root. `arm.loon` shows the whole arm with plain motors, `upper_arm.loon` the shoulder and upper arm alone. The covers from the shoulder to the elbow are drawn, see [Covers](#covers).
 
 | Part | File | Per arm | Made from | Weight, all |
 | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 
 ## Open
 
-- **Elbow covers:** the shape is approved: a soft hollow in the front of the upper arm, so the elbow bends the full 120 degrees with 2 mm or more between the covers. It is in `../look`. The covers themselves aren't drawn yet.
+- **Elbow covers:** the shape is approved: a soft hollow in the front of the upper arm, so the elbow bends the full 120 degrees with 2 mm or more between the covers. It is in `../look`.
 - **Wires:** see [WIRES.md](WIRES.md). By the numbers they fit through every joint. Drawn from the shoulder to the elbow (`wires.loon`), nothing tried with real wire.
 - **Wrist cover:** version C is agreed (palm 70 degrees each way, 30 side to side), but not drawn as parts yet.
 - The motor sizes come from the maker's drawings. Measure a real one first.
@@ -99,10 +99,22 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 
 ![elbow cover, closed and pulled apart](cover/elbow.jpg)
 
-**Drawings, do not print yet.** In `cover/`: `upper.loon` (upper arm below the ring seam, shell and lid) and `elbow.loon` (shell, lid and the strip over the top). Still missing: the piece above the ring seam, which comes with the shoulder caps, and the forearm, which comes with the wrist.
+![shoulder and top covers, the exported parts](cover/shoulder.jpg)
 
-- Drawn for the left arm, the right one is the mirror image. Wall 1.8 mm. All five pieces together about 160 cm³ of plastic.
-- One screw holds the upper arm's lid, two hold the elbow's. All three are on the side facing the body.
+**Drawings, do not print yet.** In `cover/`, from the top down. Still missing: forearm and wrist.
+
+| File | Pieces |
+| --- | --- |
+| `shoulder.loon` | front half, rear half: the collar and the two round caps |
+| `top.loon` | upper arm above the ring seam: shell, lid |
+| `upper.loon` | upper arm below the ring seam: shell, lid |
+| `elbow.loon` | shell, lid, strip over the top |
+
+- Drawn for the left arm, the right one is the mirror image. Wall 1.8 mm. All nine pieces together about 312 cm³ of plastic.
+- **Screws, for plastic:** 3 M3x16 (upper arm 1, elbow 2), 3 M3x10 (top 2, shoulder 1). All on the side facing the body. The shoulder's sits inside the collar and is reached from the armpit with the arm raised.
+- **Putting it on:** the top shell comes from outside and a little from above, its lower sides spring open by up to 9.5 mm each. The shoulder halves come last, from front and rear.
+- **The chest needs a round opening** of at least 53 mm radius around the first shoulder axis: the bracket turns there, and a finger of the shoulder's cover reaches 5 mm in, inside that circle.
+- **Checked on the exported files:** every piece closed and in one body, no overlap with metal, motors or each other. Shoulder from 12 inward to 145 out: 0.5 mm or more.
 - The elbow motor's body belongs to the upper arm and turns inside the elbow cover, so that cover only touches a1 and the forearm motor.
 - The wires have to lie flat, side by side, in the elbow's 3 mm slot. A round bundle doesn't fit.
-- `skin/` holds the approved shape as rings, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.
+- `skin/` holds the approved shape as rings and slices, written by `skins.sh`. The skins have too many faces for an exact STEP, so these pieces go out as STL.
