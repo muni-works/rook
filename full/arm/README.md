@@ -115,7 +115,7 @@ The arm rests 7 degrees out. Against the body shapes of 2026-12-26 the straight 
 | `wrist.loon` | forearm: shell, lid. Middle piece: shell, lid. End at the hand: one piece. |
 
 - Shoulder, upper arm and elbow are drawn for the left arm, the right one is the mirror image. **Everything in `wrist.loon` is the same part on both arms,** turned 180 degrees like the metal a1 to a4.
-- Wall 1.8 mm, 1.25 where the wires and the corner of a3 pass inside the middle piece. All pieces of one arm together about 425 cm³ of plastic.
+- Wall 1.8 mm, 1.25 where the wires and the corner of a3 pass inside the middle piece. All pieces of one arm together about 430 cm³ of plastic.
 - **Screws, for plastic:** 3 M3x16 (upper arm 1, elbow 2), 3 M3x12 (forearm 2, middle 1), 3 M3x10 (top 2, shoulder 1). All on the side facing the body. The middle lid's rear edge snaps in, a3 leaves no room for a second screw there. The shoulder's sits inside the collar and is reached from the armpit with the arm raised.
 - **Putting it on:** the forearm shell before a3 is screwed on, the middle shell before a4 is. Then the middle lid, then the forearm's lid. The end goes on from below before the hand's lock is screwed to a4 and snaps over the edge of a4's floor. The top shell comes from outside and a little from above, its lower sides spring open by up to 9.5 mm each. The shoulder halves come last, from front and rear.
 - **The button hole** in the end, 4.6 mm, faces the body. A straight 4 mm pin goes 4.5 mm in and presses the lock's release button all the way, on both arms.
