@@ -17,14 +17,16 @@ function read(file: string): V[][] {
 type Hole = { c: V; n: V; r: number };
 // round openings: corners of a flat face's rim that lie on one circle, at least half of it, with air in the middle
 function openings(t: V[][]): Hole[] {
-  const key = (p: V) => p.map(x => Math.round(x * 500)).join(), faces = new Map<string, V[][]>();
-  for (const q of t) {
-    const w = cross(sub(q[1], q[0]), sub(q[2], q[0])); if (Math.hypot(...w) < 1e-7) continue;
-    const n = unit(w), k = n.map(x => Math.round(x * 300)).join() + "|" + Math.round(dot(n, q[0]) * 25); (faces.get(k) ?? faces.set(k, []).get(k)!).push(q);
+  // flat faces, tilted ones too: big triangles first, then every one whose three corners lie in the face. Slivers have no direction of their own
+  const key = (p: V) => p.map(x => Math.round(x * 500)).join(), faces: { n: V; d: number; f: V[][] }[] = [];
+  const sized = t.map(q => { const w = cross(sub(q[1], q[0]), sub(q[2], q[0])); return { q, w, a: Math.hypot(...w) }; }).sort((x, y) => y.a - x.a);
+  for (const { q, w, a } of sized) {
+    const n = unit(w), face = faces.find(e => Math.abs(dot(e.n, q[0]) - e.d) < 0.004 && Math.abs(dot(e.n, q[1]) - e.d) < 0.004 && Math.abs(dot(e.n, q[2]) - e.d) < 0.004 && (a < 1e-3 || dot(e.n, n) > 0.999));
+    if (face) face.f.push(q); else if (a > 1e-5) faces.push({ n, d: dot(n, q[0]), f: [q] });
   }
   const out: Hole[] = [];
-  for (const f of faces.values()) {
-    const n = unit(cross(sub(f[0][1], f[0][0]), sub(f[0][2], f[0][0]))), e = new Map<string, [V, V]>();
+  for (const { n, f } of faces) {
+    const e = new Map<string, [V, V]>();
     for (const q of f) for (let k = 0; k < 3; k++) { const a = q[k], b = q[(k + 1) % 3], back = key(b) + ">" + key(a); if (!e.delete(back)) e.set(key(a) + ">" + key(b), [a, b]); }
     const next = new Map<string, [V, V]>(); for (const s of e.values()) next.set(key(s[0]), s);
     const seen = new Set<string>();
