@@ -149,7 +149,48 @@ From the exported parts at the hardest moments of both walks, shoves included, e
 
 **The head has to be milled.** Between the sideways motor and the thigh's cover are only 28 mm. The thigh tube itself, cut open there, had a margin of 0.3.
 
-**Open:** the head's screws into the tube, end stops, cables, foot and ankle joint, the rods' ends.
+**Open:** the head's screws into the tube, end stops, cables, the rods' ends.
+
+## Foot and ankle metal
+![Foot without its cover, from above and from below. Orange: the coil's place](look/foot.jpg)
+
+Left leg, drawn in [`frame/foot.loon`](frame/foot.loon), all parts fit right too. **Draft, not for making.** The outside, the shin and the walk stay as they are.
+
+| Part, per leg | From | Weight | Price each for 2 / 100, my guess |
+|---|---|---:|---:|
+| Foot plate | 7075 sheet, 7, laser cut | 466 g | 45 / 15 |
+| Heel pad, toe pad | 7075 sheet, 9, laser cut | 153, 110 g | 30 / 9, 25 / 8 |
+| Front block, rear block | 7075, milled | 222, 130 g | 160 / 45, 140 / 40 |
+| Cross | 42CrMo4, turned and milled | 140 g | 150 / 40 |
+| Pin, 14 x 59.2 | 42CrMo4, turned | 67 g | 40 / 10 |
+| Sole, ribbed, 6 thick | TPU, printed | 116 g | 15 / 8 |
+| **All** | | **1.40 kg** | |
+
+- **Joint:** the pin sits in the shin sheets, the cross turns on it for toes up and down. Its two stubs carry the blocks for tilting sideways. Bought sleeves with a flange, no ball bearings.
+- **Range:** 30 toes up, 26 down, 20 sideways, then metal meets metal, at 31, 26 and 21. The rods' limits are narrower at both together:
+
+| Toes up | Sideways, each way |
+|---:|---|
+| 30 | 5, one side only |
+| 25 | 10 |
+| 20 | 15, 20 to one side |
+| 15 to 25 down | 20 |
+
+- **Least air over the whole range:** 1.0 between a rod and the rear block, 0.5 between front block and shin sheets right before the sideways stop. Metal to the foot's outside at least 3.9.
+- **Rods' lower joints** swivel up to 20.5 degrees with their pins tipped 8 down. The mini's cones allow 24.
+- **Coil's place:** 112 across, 9 high, for a coil of 8, open to the sole. The sole there is a skin 3 thick, 3 above the floor. The two wires go up through a hole of 9 in the plate, over the front block and up the shin's front, with a loop at the ankle.
+- **Sole:** ribs across under heel and toes. Six M4 from below, comes off for a new one.
+
+**Strength,** yield over highest stress, at the hardest steps of both walks, shoves included, all parts together, joined only round their screws. Goal 1.5.
+
+| | 1.5 mm | 1.2 | 1.0 | 0.8 |
+|---|---:|---:|---:|---:|
+@FT@
+
+- With a plate of 6 the hole for the wires fell to 1.46 on the finest grid. So the plate is 7 and the pads 9 instead of 10.
+- By hand: cross's stubs 2.2, pin 2.6, against 650 MPa.
+
+**Open:** rods and their ends, screws' lengths, the sole's grip and wear, the cover's fixing.
 
 ## Knee: two RS04 on one axis
 **Decided: (b).** 

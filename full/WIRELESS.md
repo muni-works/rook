@@ -96,7 +96,7 @@ Walking simulation with heavier feet, 8 runs each, scaled to 70 kg. No shoves tr
 All runs stayed up. With 0.5 kg that's about 40 W of 690, or 6 to 7 minutes less out of 2 hours. At 0.55 m/s it's about +4 %.
 
 ## Conditions
-1. The bay is firm, Cam, 2026-12-27. The foot is drawn with a flat one 112 across and 8 high between heel and toes, the outside as approved.
+1. The bay is firm, Cam, 2026-12-27. The foot is drawn with room 112 across and 9 high between heel and toes, for a coil of 8, the outside as approved.
 2. A floor pad with two coils, marks and a low rim, see above. Not started.
 3. One coil pair measured first: power, heat in the sole, effect of the ankle's metal.
 4. Charge control in the robot for both feet, 50.4 V. Not chosen yet.
