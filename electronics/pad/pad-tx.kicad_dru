@@ -1,0 +1,18 @@
+(version 1)
+
+# pad-tx: clearance rules for 48 V DC bus and 100 kHz resonant tank nodes (~135 Vpk on C1/COIL_P).
+# Follows electronics/nerv-pro/nerv-pro.kicad_dru conventions.
+
+(rule "PWR outer clearance"
+  (layer outer)
+  (condition "(A.NetClass == 'PWR' || B.NetClass == 'PWR') && A.NetName != B.NetName")
+  (constraint clearance (min 0.25mm)))
+
+(rule "PWR inner clearance"
+  (layer inner)
+  (condition "(A.NetClass == 'PWR' || B.NetClass == 'PWR') && A.NetName != B.NetName")
+  (constraint clearance (min 0.20mm)))
+
+(rule "HV clearance"
+  (condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.NetName != B.NetName")
+  (constraint clearance (min 0.25mm)))

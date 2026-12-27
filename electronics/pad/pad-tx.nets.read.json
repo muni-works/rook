@@ -1,0 +1,12 @@
+{
+  "J1": {
+    "ends": "without a net: MP",
+    "by": "pad",
+    "why": "mechanical mounting feet of Amass XT90PW-M, soldered for mechanical retention only"
+  },
+  "U3": {
+    "ends": "without a net: 19 (NC/PA9), 21 (NC/PA10)",
+    "by": "pad",
+    "why": "STM32G030K8Tx LQFP-32 pin-bonded dual pads (PA9/PA10 bonded on pins 22/23; pins 19/21 unused NC)"
+  }
+}

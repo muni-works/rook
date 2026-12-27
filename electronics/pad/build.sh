@@ -1,0 +1,33 @@
+#!/bin/bash
+# pad-tx: Loon -> KiCad schematic and board, then all checks (polarity, nets, pads, ERC, DRC).
+# Follows electronics/nerv-pro/build.sh conventions.
+#   VCAD       vcad program
+#   KICAD_LIB  folder with symbols/ and footprints/ out of the kicad/kicad:10.0.9 image
+#   OUT        where the files go (default: a new temporary folder). Nothing in the repo is changed
+set -euo pipefail
+cd "$(dirname "$0")"
+here=$PWD; nerv=$here/../nerv; nervpro=$here/../nerv-pro; shared=$here/../../shared
+VCAD=${VCAD:-vcad}; : "${KICAD_LIB:?folder with the KiCad 10.0.9 symbols/ and footprints/}"
+OUT=${OUT:-$(mktemp -d)}; mkdir -p "$OUT/fp" "$OUT/sym" "$OUT/sch"
+ln -sfn "$KICAD_LIB"/footprints/*.pretty "$nerv/nerv.pretty" "$nervpro/nerv-pro.pretty" "$OUT/fp/"
+ln -sfn "$KICAD_LIB"/symbols/*.kicad_sym "$nerv/lib/nerv.kicad_sym" "$here/lib/pad.kicad_sym" "$OUT/sym/"
+export VCAD_KICAD_SYMBOLS=$OUT/sym VCAD_KICAD_FOOTPRINTS=$OUT/fp
+for f in pad-tx.vcad pad-tx.kicad_pcb sch/pad-tx.kicad_sch; do
+  "$VCAD" export pad-tx.loon "$OUT/$f" --no-cache | tail -n 1
+done
+
+echo "== diodes and polarised parts"
+node "$shared/polarity-check/polarity.ts" "$OUT/pad-tx.vcad" > "$OUT/polarity.txt" 2>&1 || true
+grep -m1 'parts:' "$OUT/polarity.txt"; grep -q ' 0 backwards, 0 on the wrong symbol' "$OUT/polarity.txt"
+echo "== every pin has its net on the board"
+node "$shared/net-check/nets.ts" "$OUT/pad-tx.vcad" "$OUT/pad-tx.kicad_pcb" --read pad-tx.nets.read.json | tail -n 5
+echo "== every pad is the one of its footprint"
+node "$shared/pad-check/pads.ts" "$OUT/pad-tx.kicad_pcb" --footprints "$nerv" --footprints "$nervpro" --footprints "$KICAD_LIB/footprints" --loon "$OUT/pad-tx.vcad" > "$OUT/pads.txt" || true
+grep "^Findings: 0 wrong" "$OUT/pads.txt"
+echo "== KiCad 10.0.9: electrical rules"
+cp pad-tx.kicad_pro "$OUT/sch/"
+docker run --rm -u "$(id -u)" -e HOME=/tmp -m 4g -v "$OUT/sch:/w" kicad/kicad:10.0.9 \
+  kicad-cli sch erc --severity-error --exit-code-violations -o /w/erc.rpt /w/pad-tx.kicad_sch | grep Found
+echo "== KiCad 10.0.9: design rules of the routed board (drc.sh)"
+./drc.sh "$OUT/pad-tx.kicad_pcb" "$OUT/drc"
+echo "ok. Files in $OUT"
