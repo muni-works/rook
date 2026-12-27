@@ -80,7 +80,7 @@ Each motor takes 0.3 ms per exchange. The hand adds 20 to 25 % (coordinator's fi
 
 - **Drawn: a fifth bus for waist and neck.** nerv's fourth-bus circuit once more, about $3.40 of parts per board and one pin of the controller.
 - Free instead: waist on a leg's bus, neck on the other's. The arms get the same 62 to 67 %, the legs 60 and 54 %. Not taken: a broken waist cable would then stop a leg.
-- **The neck's CAN pair joins the waist's plug,** its power stays on the right arm's.
+- **Rook full's neck motors get their CAN from the USB-CAN adapter in the head,** as on the mini: the neck's contact ring has no CAN contact. The neck's CAN pair on the waist's plug stays unused. The neck's power stays on the right arm's plug.
 
 ## Charging the motors' capacitors, whatever size they have
 A converter (TI LM5013, 100 V) works as a current source behind the closed breaker. It fills one branch after the other through a diode and a small transistor each. The main transistors may close only once the plug has 83 % of the bus (79 to 86), nerv's hardware lock.
