@@ -59,8 +59,8 @@
 ; the order of the cuts matters for a clean STEP file
 [pub let a3 [difference a3-cuts [difference a3-edge [difference [at W7 [cyx 31.8 -23.25 12.0]] [difference [at W6 a3-room6] [difference a3-off [difference a3-run [difference a3-cheek [difference a3-knuckle [union a3-pad2 [union a3-pad [union a3-rib [union a3-fill [union a3-side a3-back]]]]]]]]]]]]]]
 
-; ---- a4: side x 25.75 to 29.75 on J7, floor z -522.5 to -527.0 for the lock
-[let a4-side [bar [flatten #[[arc 0.0 W7 17.5 0.0 180.0 40] #[#[-17.5 -527.0] #[17.5 -527.0]]]] 25.75 29.75]]
+; ---- a4: side x 25.75 to 29.75 on J7, its round head (radius 32.6) fills the opening in the end cover's cheek, floor z -522.5 to -527.0 for the lock
+[let a4-side [bar [flatten #[[arc 0.0 W7 32.6 57.533 122.467 24] #[#[-17.5 -527.0] #[17.5 -527.0]]]] 25.75 29.75]]
 [let a4-floor [flat [flatten #[[arc 0.0 0.0 24.0 60.0 300.0 60] #[#[29.75 -17.5] #[29.75 17.5]]]] -527.0 -522.5]]
 [let a4-cuts [union [at W7 [union [union [hx RS00_OUT_PTS 3.4 20.0 40.0] [hx RS00_PIN_PTS 3.0 20.0 40.0]] [kx RS00_OUT_PTS 3.4 6.4 28.15 40.0]]] [hz RS00_OUT_PTS 2.5 -540.0 -510.0]]]
 ; inner corner rounded, radius 4, the knuckle's room cut out of it again
