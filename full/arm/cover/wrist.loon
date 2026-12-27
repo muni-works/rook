@@ -62,12 +62,12 @@
 ; the second motor's front end. At the rear the knuckle is an open ring, the hand's cheek lies flat over it: in between the wires swing with the palm. They come in at the top on the body's side, through the ring and leave with the hand, 77 degrees to each side
 [let wire-out [intersection [sec7 193.0 347.0] [c7 36.0 -33.7 -30.9]]]
 [let loc [fn [b] [translate 0.02 0.0 0.03 [intersection UNDER7 [intersection IN12 b]]]]]
-[let mid-open7 #[wire-out [c7 29.2 20.0 26.0] [intersection [sec7 110.0 141.0] [intersection IN12 [c7 38.0 -36.0 -30.88]]] [loc [bx -30.9 4.1 -34.6 -24.1 -474.7 -455.2]]]]
+[let mid-open7 #[wire-out [c7 29.2 20.0 26.0] [intersection [sec7 110.0 141.0] [intersection IN12 [bx -36.0 -30.88 -40.0 0.0 -480.0 -461.6]]] [loc [bx -30.9 4.1 -34.6 -24.1 -474.7 -455.2]]]]
 ; free for the cheek: everything behind the ring. Beside the cheek's edges the ring is closed by two flat pieces, down to where the wires pass with the palm at 70, on the outside up to a3's corner
 [let rear-free [difference [loft [map ring-x REAR-OWN]] [bx -50.0 -32.5 -45.0 45.0 -540.0 -440.0]]]
 [let ring-fill [fn [x1] [intersection [nth SKINS 5] [difference [union [bx -40.0 -20.0 0.0 60.0 -477.8 -440.0] [union [bx -40.0 -20.0 -60.0 60.0 -560.0 -493.5] [bx -40.0 -20.0 -27.6 27.6 -540.0 -440.0]]] [c7 32.6 -32.5 x1]]]]]
 ; a wall right behind the wires, so nobody looks into the wrist beside the cheek: x -30.93 to -29.37, round a3's hub, on the outside only below a3. Open where the wires come round the corner from the body's side
-[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.7 -440.0] #[-13.7 -452.4] #[-21.5 -478.0] #[-21.5 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -440.0]]] [c7 32.3 -30.93 -29.37]]]
+[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.75 -440.0] #[-13.75 -452.4] #[-21.6 -478.0] #[-21.6 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -461.4]]] [union [c7 32.3 -30.93 -29.37] [intersection [nth SKINS 4] [bx -30.93 -29.37 -40.0 0.0 -473.0 -450.0]]]]]
 ; inside, the strip above the knuckle goes with the lid too: the motor passes there when the shell goes on
 [let knuckle [fn [g] [union [intersection [c7 [+ 34.0 g] [- -33.0 g] [+ 25.0 g]] [bx -60.0 60.0 -60.0 60.0 -560.0 [+ -458.2 g]]] [bx [- -30.9 g] [+ 25.0 g] -22.0 0.0 -490.0 [+ -458.2 g]]]]]
 [let mshell [union [difference [knuckle 0.15] shellside] [bx -60.0 60.0 0.1 60.0 -600.0 -300.0]]]
