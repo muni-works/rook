@@ -90,6 +90,7 @@ pub const BALL: f64 = 71.5;
 fn ball_hip(q: &Q) -> f64 { hyp(q.x, hyp(q.y - HIP[1], q.z - HIP[2])) - BALL }
 pub fn thigh0(q: &Q) -> f64 { let y = q.y - HIP[1]; smax(leg0(q), if q.z > HIP[2] { ball_hip(q) } else { hyp(q.x, y) - BALL - 0.22 * (HIP[2] - q.z) }, 3.0) }
 /// the shin without its round top and lower edge, for the covers' rings
+#[allow(dead_code)] pub fn sock(p: V) -> f64 { loft(SOCK, p[2], p[0], p[1] - HIP[1], 3.0) }
 #[allow(dead_code)] pub fn shin_side(p: V) -> f64 { loft(SHIN, p[2], p[0], p[1] - HIP[1], 4.0) }
 fn shin0(q: &Q) -> f64 { smax(loft(SHIN, q.z, q.x, q.y - HIP[1], 4.0), if q.z > KNEE_Z { end(q.x, q.z - KNEE_Z, 68.0) } else { q.x.abs() - 68.0 - 0.3 * (KNEE_Z - q.z) }, 2.0) }
 /// the leg's outside above the shin, no cuts
@@ -101,7 +102,7 @@ fn knee_r(p: V) -> f64 { hyp(p[0], p[2] - KNEE_Z) }
 pub fn knee_turn(p: V, deg: f64) -> V { let (s, c) = deg.to_radians().sin_cos(); let (x, z) = (p[0], p[2] - KNEE_Z); [x * c + z * s, p[1], KNEE_Z - x * s + z * c] }
 pub fn shin_full(p: V) -> f64 { let q = &q(p); smax(shin0(q), 108.0 + 0.30 * q.x - q.z, 3.0) }
 /// round room for the side pieces
-pub fn side_room(p: V) -> f64 { (knee_r(p) - KNEE_R - KNEE_GAP).max(KNEE_IN - KNEE_GAP - (p[1] - HIP[1]).abs()) }
+fn side_room(p: V) -> f64 { (knee_r(p) - KNEE_R - KNEE_GAP).max(KNEE_IN - KNEE_GAP - (p[1] - HIP[1]).abs()) }
 /// the shin's skin less that room. The end of the tube round the motors stands in the seam and closes it
 fn shin1(p: V) -> f64 { let y = (p[1] - HIP[1]).abs(); smax(shin_full(p), -side_room(p), 1.2).min((knee_r(p) - 63.5).max(y - 56.2).max(20.0 - y)) }
 /// how near the shin comes over the whole bend

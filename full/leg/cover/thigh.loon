@@ -24,7 +24,8 @@
 [let BODIES #[BODY6 BODY5 BODY4 BODY3 BODY2 BODY1 BODY0]] [let DISCS #[DISC6 DISC5 DISC4 DISC3 DISC2 DISC1 DISC0]] [let SKINS #[THIGH-210 THIGH-120 THIGH-088 THIGH-060 THIGH-038 THIGH-020 THIGH-OUT]]
 [let keep [fn [b d] [let o [across d]] [union [across b] [union o [flip o]]]]]
 [let soft [fold-u [map [fn [i] [intersection [skin-of [nth SKINS i]] [keep [nth BODIES i] [nth DISCS i]]]] #[0 1 2 3 4 5 6]]]]
-[let hollow [intersection [skin-of THIGH-IN] [union [keep BODY7 DISC7] [union [union [bx -90.0 90.0 -56.5 56.5 360.0 860.0] [bx -37.0 44.0 -70.0 70.0 440.0 540.0]] [ky 64.97 -59.0 59.0]]]]]
+; the turning knee tube comes closest at its rim: the discs' inner edge stands 0.7 back from it
+[let hollow [union [ky 64.97 -56.9 56.9] [intersection [skin-of THIGH-IN] [union [keep BODY7 DISC7] [union [union [bx -90.0 90.0 -56.5 56.5 360.0 860.0] [bx -37.0 44.0 -70.0 70.0 440.0 540.0]] [union [ky 64.97 -59.0 59.0] [ky 67.3 -57.2 57.2]]]]]]]
 ; the hip's bracket, its hub r 43 with 1.2 of air
 [let hub [fn [a] [translate 0.0 0.0 S [rotate a 0.0 0.0 [translate 0.0 0.0 30.0 [cylinder-n 44.2 70.0 96]]]]]]
 [let swing [union [union [hub -38.0] [hub 25.0]] [intersection [bx -44.2 44.2 -90.0 90.0 [- S 5.0] 880.0] [translate 0.0 0.0 S [extrude 88.6 0.0 0.0 [sketch -44.3 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 #[[polygon #[0.0 0.0 73.9 94.6 0.0 120.0 -50.7 108.8]]]]]]]]]

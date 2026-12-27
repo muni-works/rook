@@ -89,7 +89,9 @@
 [let foot-sole0 [pipe [whole Z_FLOOR Z_SOLE]
   [difference [bx 3.0 -80.0 -70.0 119.5 80.0 -57.0]]
   [difference [ribs #[-62.0 -54.0 -46.0 -38.0 -30.0 -22.0 -14.0 -6.0]]]
-  [difference [ribs #[126.0 134.0 142.0 150.0 158.0 166.0 174.0]]]
+  [difference [ribs #[126.0 134.0 142.0 150.0 158.0 174.0]]]
+  ; pockets for the shoe's four lips (full/leg/cover/foot.loon), 0.3 of air
+  [difference [fold-u [map [fn [k] [union [bx -80.0 [- [* k 16.5] 7.8] -56.2 -63.2 [+ [* k 16.5] 7.8] -50.0] [scale 1.0 k 1.0 [ext-z #[#[159.4 36.2] #[165.2 31.6] #[171.2 23.6] #[173.6 16.4] #[173.6 70.0] #[159.4 70.0]] -56.2 -50.0]]]] #[-1.0 1.0]]]]
   [difference [holes sole-spots 2.2 -70.0 -50.0]] [difference [holes sole-spots 4.5 -70.0 -56.5]]]]
 
 [let place [fn [o] [translate 0.0 130.0 60.0 o]]]

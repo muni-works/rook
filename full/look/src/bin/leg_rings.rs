@@ -13,10 +13,8 @@ fn dist(w: &str, p: P) -> f64 {
 }
 /// thigh's lower edge between the side discs (minus = thigh), as in shape.rs thigh1
 fn above(p: P) -> f64 { let e = KNEE_Z + (62.0 - 0.53 * p[0] + 0.004 * p[1].abs().min(KNEE_IN).powi(2)).min(52.0) - p[2]; if e > 6.0 { e } else { sm(e * 0.88, KNEE_GAP - shape::near_shin([p[0], p[1] + 130.0, p[2]]), 3.0) } }
-/// how near the shin's sides come to a point beside the disc while the knee bends
-fn bent(p: P) -> f64 { (0..=55).map(|d| shape::knee_turn([p[0], p[1] + 130.0, p[2]], -2.0 * d as f64)).filter(|q| q[2] < KNEE_Z - 12.0).map(|q| shape::shin_full(q).max(-shape::side_room(q))).fold(9.0, f64::min) }
-/// the same with the round side disc. The body counts 0.1 less here, so the two shapes never share a surface. The round corner stops 1.0 before the bending shin
-fn keep(p: P) -> f64 { let r = hy(p[0], p[2] - KNEE_Z); sm(-sm(-above(p) - 0.1, -sm(r - KNEE_R, KNEE_IN - p[1].abs(), 1.0), 4.0), 1.0 - bent(p), 1.0) }
+/// the same with the round side disc. The body counts 0.1 less here, so the two shapes never share a surface.
+fn keep(p: P) -> f64 { let r = hy(p[0], p[2] - KNEE_Z); -sm(-above(p) - 0.1, -sm(r - KNEE_R, KNEE_IN - p[1].abs(), 1.0), 4.0) }
 type Ring = (f64, Vec<(f64, f64)>);
 fn rings(o: &mut String, n: &str, v: &[Ring]) { *o += &format!("[pub let {n} #[\n"); for (d, v) in v { *o += &format!("#[{:.3} #[{}]]\n", d, v.iter().map(|p| format!("{:.2} {:.2}", p.0, p.1)).collect::<Vec<_>>().join(" ")); } *o += "]]\n"; }
 /// g < 0 at p, > 0 at q
@@ -25,15 +23,18 @@ fn root(g: &dyn Fn(f64) -> f64, mut p: f64, mut q: f64) -> f64 { for _ in 0..18 
 fn cut(i: usize, t: f64) -> String {
     let mut o = String::new(); let mut v = vec![];
     // body: everything above the lower edge, layers across the leg
-    for y in [-70.0f64, -60.0, -56.4, -52.0, -46.0, -38.0, -28.0, -15.0, 0.0, 15.0, 28.0, 38.0, 46.0, 52.0, 56.4, 60.0, 70.0] {
+    for y in [-70.0f64, -63.3, -61.0, -58.5, -57.2, -56.4, -52.0, -46.0, -38.0, -28.0, -15.0, 0.0, 15.0, 28.0, 38.0, 46.0, 52.0, 56.4, 57.2, 58.5, 61.0, 63.3, 70.0] {
         let mut l = vec![(-78.0, 860.0)];
-        for k in 0..=78 { let x = -78.0 + 2.0 * k as f64; let g = |z: f64| -(above([x, y, z]) + t); let mut z = 540.0; while g(z) < 0.0 { z += 5.0; } while g(z) > 0.0 && z > 380.0 { z -= 1.0; } l.push((x, root(&g, z, z + 1.0))); }
+        for k in 0..=78 { let x = -78.0 + 2.0 * k as f64; let g = |z: f64| -(above([x, y.clamp(-63.3, 63.3), z]) + t); let mut z = 540.0; while g(z) < 0.0 { z += 5.0; } while g(z) > 0.0 && z > 380.0 { z -= 1.0; } l.push((x, root(&g, z, z + 1.0))); }
         l.push((78.0, 860.0)); v.push((y, l));
     }
     rings(&mut o, &format!("BODY{i}"), &v); v.clear();
-    // disc with the round corner toward the body. Outer side, the inner one is its mirror image
-    for y in [KNEE_IN + t + 0.02, KNEE_IN + t + 0.25, KNEE_IN + t + 0.9, 70.0] {
-        v.push((y, (0..180).map(|k| { let (s, c) = (k as f64 * 2.0).to_radians().sin_cos(); let g = |r: f64| keep([r * c, y, KNEE_Z + r * s]) + t; let mut r = 40.0; while g(r) < 0.0 && r < 104.0 { r += 0.5; } let r = if r >= 104.0 { 104.0 } else { root(&g, r - 0.5, r) }; (r * c, KNEE_Z + r * s) }).collect()));
+    // disc with the round corners toward the body, thin layers where the bending shin passes beside it. Outer side, the inner one is its mirror image.
+    // Rays from a point 76 over the knee: from there both seams' ends can be seen along their whole length, finer steps there.
+    // The thin slit between disc and body in the innermost layers is bridged where no shin passes, the hollow takes that away again
+    let mut w = vec![]; let mut d = 0.0f64; while d < 360.0 { w.push(d); d += if (140.0..168.0).contains(&d) || (12.0..42.0).contains(&d) { 0.5 } else { 2.0 }; }
+    let y0 = KNEE_IN + t; for y in [y0 + 0.02, y0 + 0.25, y0 + 0.9].into_iter().chain((0..12).map(|k| 57.7 + 0.4 * k as f64).filter(|y| *y > y0 + 1.1)).chain([63.3, 70.0]) {
+        v.push((y, w.iter().map(|d| { let (s, c) = (-d).to_radians().sin_cos(); let g = |r: f64| { let (x, z) = (r * c, KNEE_Z + 76.0 + r * s); let bridge = (-27.0 - x).max(x - 42.0).max((z - KNEE_Z - 60.0).abs() - 32.0); (keep([x, y.min(63.3), z]).max(x.abs() - 80.0).max(z - KNEE_Z - 104.0) + t).min(bridge) }; let mut r = 0.5; while g(r) < 0.0 { r += 0.5; } let r = root(&g, r - 0.5, r); (r * c, KNEE_Z + 76.0 + r * s) }).collect()));
     }
     rings(&mut o, &format!("DISC{i}"), &v); o
 }
