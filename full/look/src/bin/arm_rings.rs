@@ -1,14 +1,14 @@
-// the approved arm shape as polygon rings for the Loon covers in full/arm/cover. args: piece(low|lip|elbow) inset points out.loon NAME. All files: bash full/arm/cover/skins.sh
+// the approved arm shape as polygon rings for the Loon covers in full/arm/cover. args: piece(low|lip|elbow|wrist) inset points out.loon NAME. All files: bash full/arm/cover/skins.sh
 #[allow(dead_code)] #[path = "../shape.rs"] mod shape;
 fn hy(a: f64, b: f64) -> f64 { (a * a + b * b).sqrt() }
 fn sm(a: f64, b: f64, k: f64) -> f64 { let h = (k - (a - b).abs()).max(0.0) / k; a.max(b) + h * h * k * 0.25 }
 const E: f64 = 291.0;
 /// distance to the outside, no seams, no slots. minus = inside
-fn f(w: &str, x: f64, u: f64, d: f64) -> f64 { match w { "lip" => shape::upper_at(x, u, d), "low" => sm(sm(shape::upper_at(x, u, d), 52.0 - hy(x, d - E), 7.0), d - E + 20.0 - 0.18 * x, 7.0), _ => shape::fore_at(x, u, d) } }
+fn f(w: &str, x: f64, u: f64, d: f64) -> f64 { match w { "lip" => shape::upper_at(x, u, d), "low" => sm(sm(shape::upper_at(x, u, d), 52.0 - hy(x, d - E), 7.0), d - E + 20.0 - 0.18 * x, 7.0), "wrist" => shape::wrist_at(x, u, d), _ => shape::fore_at(x, u, d) } }
 fn dist(w: &str, x: f64, u: f64, d: f64) -> f64 { let e = 0.05; let v = f(w, x, u, d); let g = hy(hy(f(w, x + e, u, d) - f(w, x - e, u, d), f(w, x, u + e, d) - f(w, x, u - e, d)), f(w, x, u, d + e) - f(w, x, u, d - e)) / (2.0 * e); v / g.max(0.3) }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let (w, inset, n) = (a[1].as_str(), a[2].parse::<f64>().unwrap(), a[3].parse::<usize>().unwrap()); 
-    let (d0, d1) = match w { "low" => (115.8, 285.0), "lip" => (212.0, 275.0), "elbow" => (238.0, 387.2), _ => panic!("piece?") };
+    let (d0, d1) = match w { "low" => (115.8, 285.0), "lip" => (212.0, 275.0), "elbow" => (238.0, 387.2), "wrist" => (388.8, 540.2), _ => panic!("piece?") };
     // middle of the section: scan the grid
     let sect = |d: f64| -> Option<Vec<(f64, f64)>> { let mut c = (0.0, 0.0, 1e9); for i in -50..=50 { for j in -2..=2 { let (x, u) = (i as f64, j as f64 * 4.0); let v = dist(w, x, u, d) + inset; if v < c.2 - 1e-6 || (v < c.2 + 1e-6 && u.abs() < f64::abs(c.1)) { c = (x, u, v); } } }
         if c.2 > -0.15 { return None; } let mut lo = c.0; let mut hi = c.0; while dist(w, lo, 0.0, d) + inset < 0.0 { lo -= 0.25; } while dist(w, hi, 0.0, d) + inset < 0.0 { hi += 0.25; } let cx = (lo + hi) / 2.0;

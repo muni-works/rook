@@ -22,7 +22,7 @@ pub fn list() -> Vec<M> {
         c("waist turn RS03", [0., 0., 1021.], z, 53.6, 56.6, Y), big("waist lean RS04 (moved)", [-27.5, 28.1, 1194.9], y),
         c("shoulder 1 RS03", [0., SH[1] - face * ct, SH[2] + face * st], [0., ct, -st], 53.6, 2.0 * j1, Y), c("shoulder 2 RS03", SH, x, 53.6, 56.6, Y),
         c("upper arm turn RS06 (moved)", arm(85.), dn, 44., 50.5, G), c("elbow RS06", arm(291.), ou, 44., 50.5, G),
-        c("forearm turn RS00", arm(367.), fdn, 28.5, 52., B), c("wrist 1 RS00", arm(426.5), ou, 28.5, 52., B), c("wrist 2 RS00", arm(484.5), fx, 28.5, 52., B),
+        c("forearm turn RS00", arm(367.), fdn, 28.5, 52., B), c("wrist 1 RS00", arm(426.5), ou, 28.5, 52., B), c("wrist 2 RS00", arm(488.5), fx, 28.5, 52., B),
         // two pieces each, bent outward so they pass outside the shin's sheets. Down to z 113, below that they are in the ankle's sleeve. Lower joints: x -33, 19 and 20 to the side, z 62
         rod([-22., 38.5, 320.], [-27.5, 35.55, 190.], 3.75), rod([-27.5, 35.55, 190.], [-30.8, 25.6, 113.], 3.75),
         rod([-22., -38., 230.], [-24.9, -36.4, 185.], 3.5), rod([-24.9, -36.4, 185.], [-29.6, -26.8, 113.], 3.5),
