@@ -87,9 +87,13 @@
   [difference [at-side [cz T_O 11.0 100.0]]]
   [difference [bx -80.0 40.0 600.0 80.0 220.0 [+ Z_S 20.0]]]]]
 
-; ---- pelvis tube, open on top for the cables
+; ---- pelvis tube, open on top for the cables. Ten M5 to the waist's saddles, countersunk from inside: true 90 degree cones, 9.4 across at the inner face
+[let saddle-spots #[#[32.0 -20.0] #[32.0 20.0] #[44.0 0.0] #[56.0 -20.0] #[56.0 20.0] #[-32.0 -20.0] #[-32.0 20.0] #[-44.0 0.0] #[-56.0 -20.0] #[-56.0 20.0]]]   ; degrees from straight up, y
+[let at-spot [fn [p o] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 o]]]]
+[let sinks [fn [o] [fold o [fn [o p] [difference [at-spot p [translate 0.0 0.0 [- T_I 0.8] [cone 5.5 2.78 2.72]]] o]] saddle-spots]]]
+[let bores [fn [o] [fold o [fn [o p] [difference [at-spot p [translate 0.0 0.0 61.5 [cylinder-n 2.75 10.0 24]]] o]] saddle-spots]]]
 [let pelvis-tube [pipe [translate 0.0 -64.3 Z_P [rotate -90.0 0.0 0.0 [cz T_O 0.0 128.6]]]
-  [difference [translate 0.0 -65.3 Z_P [rotate -90.0 0.0 0.0 [cz T_I 0.0 130.6]]]]
+  [difference [translate 0.0 -65.3 Z_P [rotate -90.0 0.0 0.0 [cz T_I 0.0 130.6]]]] sinks bores
   [difference [bx -20.0 -18.0 Z_P 20.0 18.0 1010.0]]
   [difference [fold-u [map [fn [y] [fold-u [map [fn [k] [translate 0.0 y Z_P [rotate 0.0 [* 36.0 k] 0.0 [rotate 0.0 90.0 0.0 [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]]]]]] [range 0 10]]]] #[-58.7 58.7]]]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4] [material "al7" 0.93 0.52 0.16 0.9 0.4] [material "blue" 0.36 0.62 0.80 0.9 0.4]

@@ -19,15 +19,15 @@ pub fn list() -> Vec<M> {
         big("hip forward/back RS04 (moved)", [0., 27.1, PITCH_Z], y), big("hip sideways RS04", [-6., 130., HIP[2]], x), big("hip turn RS04 (moved)", [0., 130., 886.1], [0., 0., -1.]),
         big("knee RS04 outer", [0., 156.1, KNEE_Z], y), big("knee RS04 inner", [0., 103.9, KNEE_Z], [0., -1., 0.]),
         c("ankle RS06 upper (moved)", [-3., 130., 320.], y, 44., 50.5, G), c("ankle RS06 lower (moved)", [-3., 130., 230.], y, 44., 50.5, G),
-        c("waist turn RS03", [0., 0., 1021.], z, 53.6, 56.6, Y), big("waist lean RS04 (moved)", [3.7, 28.1, 1196.9], y),
+        c("waist turn RS03", [0., 0., 1021.], z, 53.6, 56.6, Y), big("waist lean RS04 (moved)", [-27.5, 28.1, 1194.9], y),
         c("shoulder 1 RS03", [0., SH[1] - face * ct, SH[2] + face * st], [0., ct, -st], 53.6, 2.0 * j1, Y), c("shoulder 2 RS03", SH, x, 53.6, 56.6, Y),
         c("upper arm turn RS06 (moved)", arm(85.), dn, 44., 50.5, G), c("elbow RS06", arm(291.), ou, 44., 50.5, G),
         c("forearm turn RS00", arm(367.), fdn, 28.5, 52., B), c("wrist 1 RS00", arm(426.5), ou, 28.5, 52., B), c("wrist 2 RS00", arm(484.5), fx, 28.5, 52., B),
         // two pieces each, bent outward so they pass outside the shin's sheets. Down to z 113, below that they are in the ankle's sleeve. Lower joints: x -33, 19 and 20 to the side, z 62
         rod([-22., 38.5, 320.], [-27.5, 35.55, 190.], 3.75), rod([-27.5, 35.55, 190.], [-30.8, 25.6, 113.], 3.75),
         rod([-22., -38., 230.], [-24.9, -36.4, 185.], 3.5), rod([-24.9, -36.4, 185.], [-29.6, -26.8, 113.], 3.5),
-        // crank 64.9 long, standing 25.5 degrees below straight back. Lower joint fixed to the waist turn motor's output
-        M { n: "waist lean rod", ..rod([-54.9, -68.6, 1169.], [-32., -103., 1069.2], 4.) },
+        // crank 62.1 long, standing 15.1 degrees below straight ahead. Lower joint fixed to the waist turn motor's output
+        M { n: "waist lean rod", ..rod([32.5, -65.6, 1178.7], [30.2, -101.9, 1073.2], 4.) },
         // 3 layers of 32 cells, 21 x 70, with 5 mm case
         M { n: "battery (moved)", c: [-10., 0., 1374.], ax: z, k: K::Box([70., 62., 113.5]), col: D },
     ]
