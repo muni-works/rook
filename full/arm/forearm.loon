@@ -1,7 +1,7 @@
 ; rook full arm: the four angles of the forearm and wrist. Each joins one motor's output to the next motor's back.
 ;   a1  elbow output (J4) to the forearm motor J5      a2  J5's output to J6, the first wrist motor      a3  J6's output to J7      a4  J7's output to the hand's lock (chuk arm half)
 ; One of each per arm, SAME PARTS left and right: the arm below J3 is turned 180 degrees about z on the right.
-; FRAME     arm frame, see lib.loon, elbow and wrist straight. J4's axis z -291, J5 z -341 to -393, J6's axis z -426.5 along y, J7's axis z -484.5 along x, the lock sits at z -518.5
+; FRAME     arm frame, see lib.loon, elbow and wrist straight. J4's axis z -291, J5 z -341 to -393, J6's axis z -426.5 along y, J7's axis z -488.5 along x, a4's floor z -522.5 to -527.0, the lock sits against its underside at z -527.0
 ; METAL     7075-T651, milled from bar, two set-ups each. WHY MILLED: every angle carries its load on one side only and starts 1 mm beside a round motor, no room for a fold's radius or a screwed corner; folded 5083 fails there.
 ; DO NOT MAKE, NOT RELEASED: calculated only.
 ; SCREWS    a1: 6x M4x14 countersunk + 3 pins 4 mm through 6 mm of spacer into J4, 4 go in (4.7 is all there is, LONGER ONES BLOCK THE MOTOR). 4x M3x8 countersunk into J5's back, 3.5 go in (4 there)
@@ -14,7 +14,7 @@
 [let rim [fn [r c l] [union [cylinder-n r [- l c] 96] [union [translate 0.0 0.0 [- l c] [cone r [- r [* 0.293 c]] [* 0.707 c]]] [translate 0.0 0.0 [- l [* 0.293 c]] [cone [- r [* 0.293 c]] [- r c] [* 0.293 c]]]]]]]
 [let rim-y [fn [r c y0 y1] [translate 0.0 y0 0.0 [rotate -90.0 0.0 0.0 [rim r c [- y1 y0]]]]]]
 [let rim-x [fn [r c x0 x1] [translate x0 0.0 0.0 [rotate 0.0 90.0 0.0 [rim r c [- x1 x0]]]]]]
-[let E -291.0] [let W6 -426.5] [let W7 -484.5]
+[let E -291.0] [let W6 -426.5] [let W7 -488.5]
 
 ; ---- a1: hub y 27 to 31, floor z -336.5 to -341, inside corner radius 2.5. Heads only 8.0 here: 8.4 would leave no wall to the pin holes
 [let a1-side [slab [flatten #[[arc 0.0 E 20.0 -20.0 200.0 48] #[#[-22.0 -326.0] #[-22.0 -341.0] #[22.0 -341.0] #[22.0 -326.0]]]] 27.0 31.0]]
@@ -31,30 +31,38 @@
 [let a2-cuts [union [out3z -400.0 -390.0 -395.4 -400.0] [at W6 [union [hy RS00_BACK_PTS 3.4 -40.0 -20.0] [ky RS00_BACK_PTS 3.4 6.4 -29.15 -40.0]]]]]
 [pub let a2 [difference a2-cuts [union a2-roof a2-side]]]
 
-; ---- a3: side y 25.75 to 30.25 on J6, plate x -30.75 to -26.25 on J7's back. The corner between them is 32 high and filled as far as both motors allow: 1 off both, y 19 leaves room for a2's roof. The motors' rooms are cut last
-[let a3-side [slab [flatten #[[arc 0.0 W6 17.5 0.0 180.0 40] #[#[-26.0 -422.0] #[-30.75 -428.0] #[-30.75 -488.0] #[-26.0 -484.0] #[-26.0 -480.0]] [arc -18.25 -480.0 8.0 180.0 90.0 12] #[#[6.0 -472.0] #[17.0 -436.0]]]] 25.75 30.25]]
-[let a3-back [bar [flatten #[[arc 0.0 W7 24.0 140.0 330.0 48] #[#[30.25 -488.0] #[30.25 -432.0] #[25.75 -432.0] #[19.0 -441.0]]]] -30.75 -26.25]]
+; ---- a3: side y 25.75 to 30.25 on J6, plate x -30.75 to -26.25 on J7's back, the corner between them filled as far as both round knuckles of the covers allow
+[let a3-side [slab [flatten #[[arc 0.0 W6 17.5 0.0 180.0 40] #[#[-26.0 -422.0] #[-30.75 -428.0] #[-30.75 -492.0] #[-26.25 -488.0]] [arc -18.25 -484.0 8.0 180.0 90.0 12] #[#[6.0 -476.0] #[17.0 -436.0]]]] 25.75 30.25]]
+[let a3-back [bar [flatten #[[arc 0.0 W7 24.0 150.0 330.0 48] #[#[30.25 -492.0] #[30.25 -432.0] #[25.75 -432.0] #[19.0 -443.0] #[-12.0 -443.0] #[-18.0 -449.0]]]] -30.75 -26.25]]
+; outside 2.25 thicker round the corner, above the way of the wires when the palm bends
+[let a3-pad [union [bar #[#[4.0 -443.0] #[4.0 -466.5] #[14.0 -468.5] #[18.0 -477.5] #[23.0 -477.5] #[30.25 -470.5] #[30.25 -432.0] #[25.75 -432.0] #[19.0 -443.0]] -33.0 -29.0] [union [bar #[#[2.0 -443.0] #[2.0 -468.1] #[12.8 -470.3] #[16.4 -478.7] #[23.0 -479.1] #[30.25 -472.1] #[30.25 -432.0] #[25.75 -432.0] #[19.0 -443.0]] -32.25 -29.0] [bar #[#[0.0 -443.0] #[0.0 -469.7] #[11.6 -472.1] #[14.8 -479.9] #[23.0 -480.7] #[30.25 -473.7] #[30.25 -432.0] #[25.75 -432.0] #[19.0 -443.0]] -31.5 -29.0]]]]
+; outside 1.5 thicker at the corner to the side plate, away from J6's screws
+[let a3-pad2 [slab #[#[-32.0 -425.0] #[-17.5 -429.0] #[-17.5 -445.0] #[-12.0 -456.0] #[-12.0 -466.0] #[-32.0 -466.0]] 29.0 31.75]]
+; rib over J7's motor: spreads the corner's load over the whole plate. Both rooms are cut out of it
+[let a3-rib [bar #[#[-12.0 -443.0] #[20.0 -443.0] #[20.0 -468.5] #[-12.0 -468.5]] -29.0 -14.0]]
 [let a3-cuts [union [at W6 [union [union [hy RS00_OUT_PTS 3.4 20.0 40.0] [hy RS00_PIN_PTS 3.0 20.0 40.0]] [ky RS00_OUT_PTS 3.4 6.4 28.65 40.0]]] [at W7 [union [hx RS00_BACK_PTS 3.4 -40.0 -20.0] [kx RS00_BACK_PTS 3.4 6.4 -29.15 -40.0]]]]]
-; inner corner rounded, radius 7.5, only below z -453 so a2 swings past
-[let a3-bev [flat [flatten #[#[#[-18.75 19.5] #[-27.0 19.5] #[-27.0 11.5]] [arc -18.75 11.5 7.5 180.0 90.0 6]]] -472.0 -453.0]]
-[let a3-fill [union [bar #[#[19.0 -472.0] #[29.0 -472.0] #[29.0 -432.0] #[25.75 -432.0] #[19.0 -441.0]] -30.0 6.0] a3-bev]]
-; J6's room stops 0.05 before the side plate. J7's is 30.8 at the foot and runs into the plate in a round, radius 2, drawn in five steps: the most loaded place of a3. It ends 0.3 outside the motor, never sharper
-; outer corner 3 off, for the cover, 4.7 off below z -446: the hand's cover passes there at the full palm bend; the side reaches below J7's top only beside its back face
-[let a3-off [union [flat #[#[-27.75 30.25] #[-27.75 32.0] #[-32.0 32.0] #[-32.0 26.0]] -500.0 -400.0] [flat #[#[-26.05 30.25] #[-26.05 32.0] #[-32.0 32.0] #[-32.0 24.3]] -500.0 -446.0]]]
-[let a3-edge [translate -25.0 0.0 W7 [rotate 0.0 -90.0 0.0 [union [union [union [union [union [cylinder-n 28.800 1.25 96] [translate 0.0 0.0 -0.750 [cone 30.800 30.702 0.618]]] [translate 0.0 0.0 -0.132 [cone 30.702 30.418 0.558]]] [translate 0.0 0.0 0.426 [cone 30.418 29.976 0.442]]] [translate 0.0 0.0 0.868 [cone 29.976 29.418 0.284]]] [translate 0.0 0.0 1.152 [cone 29.418 28.800 0.098]]]]]]
+; inner corner rounded, radius 7.5
+[let a3-bev [flat [flatten #[#[#[-18.75 19.5] #[-27.0 19.5] #[-27.0 11.5]] [arc -18.75 11.5 7.5 180.0 90.0 6]]] -476.0 -453.0]]
+[let a3-fill [union [bar #[#[19.0 -476.0] #[29.0 -476.0] #[29.0 -432.0] #[25.75 -432.0] #[19.0 -441.0]] -30.0 6.0] a3-bev]]
+; outer corner 3 off, for the cover
+[let a3-off [flat #[#[-26.0 31.75] #[-26.0 34.0] #[-34.0 34.0] #[-34.0 22.3] #[-30.75 27.0]] -510.0 -400.0]]
+; J7's room is 30.8 at the foot and runs into the plate in a round, radius 3, drawn in six steps
+[let a3-edge [translate -25.0 0.0 W7 [rotate 0.0 -90.0 0.0 [union [union [union [union [union [union [cylinder-n 28.800 1.25 96] [translate 0.0 0.0 -1.750 [cone 31.800 31.698 0.776]]] [translate 0.0 0.0 -0.974 [cone 31.698 31.398 0.724]]] [translate 0.0 0.0 -0.250 [cone 31.398 30.921 0.621]]] [translate 0.0 0.0 0.371 [cone 30.921 30.300 0.477]]] [translate 0.0 0.0 0.848 [cone 30.300 29.576 0.300]]] [translate 0.0 0.0 1.148 [cone 29.576 28.800 0.102]]]]]]
 ; the filled part runs out in a slope, not in a step
-[let a3-run [flat #[#[-4.0 18.0] #[-4.0 19.0] #[6.0 25.75] #[7.0 25.75] #[7.0 18.0]] -480.0 -440.0]]
-; the order of the cuts matters for a clean STEP file. Seen in the open bands: at the second one the corner runs out in a curve, radius 20, and the back plate ends round like the motor; at the first one the corner stays under the sleeve
-[let a3-curve [slab [flatten #[#[#[-26.25 -520.0]] [arc -6.25 -483.00 20.0 180.0 90.0 32] #[#[40.0 -463.0] #[40.0 -520.0]]]] 10.0 40.0]]
-[let a3-end [difference [at W7 [cyx 30.2 -60.0 60.0]] [translate -40.0 20.0 -520.0 [cube 40.0 20.0 38.0]]]]
-[let a3-proud [difference [at W6 [cyy 27.0 -60.0 60.0]] [slab #[#[-20.0 -433.3] #[-40.0 -439.0] #[-40.0 -400.0] #[-20.0 -400.0]] 10.0 40.0]]]
-[pub let a3 [difference a3-cuts [difference a3-off [difference a3-run [difference a3-proud [difference a3-end [difference a3-edge [difference a3-curve [difference [at W6 [rim-y 29.5 1.0 -40.0 25.70]] [difference [at W7 [cyx 30.800 -24.250 12.0]] [union a3-fill [union a3-side a3-back]]]]]]]]]]]]
+[let a3-run [flat #[#[-4.0 18.0] #[-4.0 19.0] #[6.0 25.75] #[7.0 25.75] #[7.0 18.0]] -484.0 -440.0]]
+; under the round knuckle of the cover at J7: circle 30.5, then a line rising at 38.5 degrees, a round of 8 between them
+[let a3-knuckle [bar [flatten #[[arc 0.0 W7 30.5 -90.0 31.82 40] [arc 32.714 -468.201 8.0 211.82 128.5 8] #[#[51.212 -443.264] #[51.212 -533.5] #[0.0 -533.5]]]] -40.0 40.0]]
+; under the round cheek at J6
+[let a3-cheek [difference [at W6 [cyy 31.0 -60.0 60.0]] [slab #[#[-18.0 -434.4] #[-40.0 -441.5] #[-40.0 -400.0] #[-18.0 -400.0]] 10.0 40.0]]]
+; the order of the cuts matters for a clean STEP file
+[pub let a3 [difference a3-cuts [difference a3-edge [difference [at W7 [cyx 31.8 -23.25 12.0]] [difference [at W6 [rim-y 34.0 2.5 -40.0 25.70]] [difference a3-off [difference a3-run [difference a3-cheek [difference a3-knuckle [union a3-pad2 [union a3-pad [union a3-rib [union a3-fill [union a3-side a3-back]]]]]]]]]]]]]]
 
-; ---- a4: side x 25.75 to 29.75 on J7, floor z -514 to -518.5 for the lock
-[let a4-side [bar [flatten #[[arc 0.0 W7 17.5 0.0 180.0 40] #[#[-17.5 -518.5] #[17.5 -518.5]]]] 25.75 29.75]]
-[let a4-floor [flat [flatten #[[arc 0.0 0.0 24.0 60.0 300.0 60] #[#[29.75 -17.5] #[29.75 17.5]]]] -518.5 -514.0]]
-[let a4-cuts [union [at W7 [union [union [hx RS00_OUT_PTS 3.4 20.0 40.0] [hx RS00_PIN_PTS 3.0 20.0 40.0]] [kx RS00_OUT_PTS 3.4 6.4 28.15 40.0]]] [hz RS00_OUT_PTS 2.5 -530.0 -500.0]]]
-; inner corner rounded, radius 4, J7's room cut out of it again
-[let a4-fil [slab [flatten #[[arc 21.75 -510.0 4.0 0.0 -90.0 6] #[#[21.75 -514.5] #[26.25 -514.5] #[26.25 -510.0]]]] -17.4 17.4]]
-[pub let a4 [difference a4-cuts [difference [at W7 [rim-x 29.45 1.0 0.0 25.70]] [union a4-fil [union a4-side a4-floor]]]]]
+; ---- a4: side x 25.75 to 29.75 on J7, floor z -522.5 to -527.0 for the lock
+[let a4-side [bar [flatten #[[arc 0.0 W7 17.5 0.0 180.0 40] #[#[-17.5 -527.0] #[17.5 -527.0]]]] 25.75 29.75]]
+[let a4-floor [flat [flatten #[[arc 0.0 0.0 24.0 60.0 300.0 60] #[#[29.75 -17.5] #[29.75 17.5]]]] -527.0 -522.5]]
+[let a4-cuts [union [at W7 [union [union [hx RS00_OUT_PTS 3.4 20.0 40.0] [hx RS00_PIN_PTS 3.0 20.0 40.0]] [kx RS00_OUT_PTS 3.4 6.4 28.15 40.0]]] [hz RS00_OUT_PTS 2.5 -540.0 -510.0]]]
+; inner corner rounded, radius 4, the knuckle's room cut out of it again
+[let a4-fil [slab [flatten #[[arc 21.75 -518.5 4.0 0.0 -90.0 6] #[#[21.75 -523.0] #[26.25 -523.0] #[26.25 -518.5]]]] -17.4 17.4]]
+[pub let a4 [difference a4-cuts [difference [at W7 [rim-x 33.95 2.5 0.0 25.70]] [union a4-fil [union a4-side a4-floor]]]]]
+
 [root a1 "al7075"] [root a2 "al7075"] [root a3 "al7075"] [root a4 "al7075"]
