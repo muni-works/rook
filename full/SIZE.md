@@ -242,8 +242,8 @@ Strength, yield over highest stress, on four grids. Loads: both lean motors at t
 | Motor holder | 2.55 | 2.02 | 2.08 | 1.89 |
 | Hub, rods and cross | 4.15 | 3.71 | 3.93 | 3.52 |
 | Hub, against the stops | 2.24 | 2.23 | 2.03 | 1.91 |
-| Yoke | 4.05 | 4.21 | 3.80 | 3.50 |
-| Stop plate, 10 thick | 2.83 | 2.27 | 2.35 | 2.42 |
+| Yoke | 6.16 | 6.42 | 5.56 | 4.84 |
+| Stop plate, 10 thick | 3.55 | 3.25 | 3.21 | 3.74 |
 | Crank | 2.46 | 1.70 | 1.67 | 1.65 |
 
 The last millimetre beside a screw's pressed circle is left out. Falls and hits are not in it. The tube also carries the hardest moment of one hip over to the other one, both highest stresses added.
@@ -261,11 +261,11 @@ The stop plate too, 10 thick. The yoke's block presses on it like an elastic bed
 
 | | 0.8 mm | 0.6 | 0.5 |
 |---|---:|---:|---:|
-| Side | 2.42 | 2.19 | 2.15 |
-| Rear corner | 3.12 | 2.98 | 2.69 |
-| Front corner | 5.36 | 4.22 | 4.31 |
-| Front | 6.46 | 4.63 | 4.46 |
-| Rear | 5.26 | 4.69 | 4.54 |
+| Side | 3.74 | 3.19 | 3.21 |
+| Rear corner | 4.51 | 4.04 | 3.66 |
+| Front corner | 8.88 | 6.07 | 6.46 |
+| Front | 6.75 | 4.82 | 4.65 |
+| Rear | 5.46 | 4.88 | 4.73 |
 
 **The cross by hand.** Four pins of 10, bending 98 mm3 each, 5.4 from the shoulder to the sleeve's middle. 42CrMo4 hardened and tempered, yield 650.
 
@@ -310,7 +310,41 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 - **Kept free:** the fan's place, and two places of 100 x 60 x 18 for chargers, one outside each resistor plate (x -6, y +-91, z 1362). No charger is drawn. A single thicker one, 100 x 60 x 25, would only fit in the fan's place.
 - **Feet:** [charging through the soles, on paper](WIRELESS.md).
 
-**Strength:** the runs on four grids are not finished yet, the table follows. The arms push with their shoulder motors' full torque, 100 N level and 150 N up or down at the shoulder plates. That doesn't depend on the arm's length.
+**Strength,** yield over highest stress. All parts together, joined only round their screws, on three grids lined up with the 3 mm sheets. Goal 1.5.
+- **Waist:** both lean motors at their limit (105 forward or 108 sideways, half of each together), 60 turning, 880 N down, 300 N level.
+- **Arms:** both shoulder motors' full 60 N.m, 43 across it, 100 N level, 150 N up or down, all at the shoulder plates. That doesn't depend on the arm's length.
+
+| | Waist, 1.5 mm | 1.0 | 0.75 | Arms, 1.5 mm | 1.0 | 0.75 |
+|---|---:|---:|---:|---:|---:|---:|
+| Lean motors' plates | 3.12 | 2.62 | 2.21 | 4.09 | 3.39 | 3.00 |
+| Beam between them | 2.04 | 1.90 | 2.60 | 3.65 | 2.55 | 2.90 |
+| Front crossbar | 4.69 | 5.02 | 4.09 | 4.07 | 4.35 | 3.62 |
+| Rear crossbar | 5.32 | 4.82 | 4.25 | 4.42 | 4.18 | 3.53 |
+| Floor | 5.04 | 6.91 | 5.93 | 3.84 | 5.55 | 5.14 |
+| Front sheet | 4.31 | 3.67 | 3.44 | 3.55 | 3.25 | 3.23 |
+| Back sheet | 3.79 | 3.37 | 3.28 | 3.64 | 3.47 | 3.34 |
+| Shoulder plates | 5.85 | 4.88 | 4.91 | 4.09 | 3.95 | 3.57 |
+| Shoulder to front | 9.89 | 7.95 | 9.30 | 3.62 | 3.94 | 3.75 |
+| Shoulder to back | 5.06 | 4.71 | 3.67 | 5.02 | 4.24 | 3.55 |
+| Rails | 7.45 | 5.77 | 6.71 | 4.38 | 3.42 | 3.66 |
+| nerv pro's plate | 13.84 | 12.62 | 11.84 | 5.41 | 4.25 | 4.53 |
+| Its ties and the riser | 15.27 | 10.60 | 11.15 | 5.86 | 4.34 | 4.16 |
+
+- The lean motors' plates were still falling at a sharp inner corner. It has a radius of 2.5 now, the table is from before. With the radius, in a smaller calculation of only the lower frame at the waist loads: 3.80, 3.20, 2.79 and 2.47 at 1.5, 1.0, 0.75 and 0.5 mm. The beam there: 2.03, 1.99, 2.36 and 3.01.
+- The last millimetre beside each screw's pressed circle is left out. **The highest there is at the beam's end screws, over the yield in the calculation.** So by hand: the tipping of 150 N.m puts about 2.3 kN on each of the 8 M5, a 12.9 screw shears at four times that. Friction holds about 1.6 kN, so in the hardest push these screws may slip until they touch their holes.
+- The lean motors' housings are in the calculation as plain aluminum rings, 60 outside, 47.5 inside, 15 deep. The real housing isn't known.
+- Falls, hits and the heat aren't in it.
+
+**The neck,** with 63 N level at the head's middle, 60 N up or down and the neck motors' 5.5 N.m:
+
+| | 1.5 mm | 1.0 | 0.75 |
+|---|---:|---:|---:|
+| Lowest margin, nerv pro's plate | 7.58 | 6.82 | 5.90 |
+| Wobble forward, Hz | 26 | 24 | 24 |
+| Wobble sideways, Hz | 37 | 37 | 36 |
+| Turning, Hz | 129 | 128 | 127 |
+
+Goal 15 Hz. With 2 kg moving at the head's middle, more than the 1.5 kg assumed for the head. The neck's own softness isn't in it, only the chest up to the lock. The push moves the head's middle 1.8 mm forward or 0.8 sideways.
 
 ## Weight, kg
 | | | Range | From |
