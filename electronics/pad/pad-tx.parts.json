@@ -1,0 +1,338 @@
+[
+ {
+  "value": "XT90PW-M 48V DC IN",
+  "footprint": "AMASS_XT90PW_M_2026",
+  "maker": "Amass",
+  "mpn": "XT90PW-M.G.Y",
+  "lcsc": "C3040689"
+ },
+ {
+  "value": "8.0SMDJ54CA",
+  "footprint": "D_SMC",
+  "maker": "Littelfuse",
+  "mpn": "8.0SMDJ54CA",
+  "lcsc": "C1983700"
+ },
+ {
+  "value": "47u 100V polymer 35mR",
+  "footprint": "CP_Elec_10x12.6",
+  "maker": "APAQ",
+  "mpn": "101AVHA470M1012",
+  "lcsc": "C20415677"
+ },
+ {
+  "value": "2.2u 100V X7R",
+  "footprint": "C_1210_3225Metric",
+  "maker": "YAGEO",
+  "mpn": "CC1210KKX7R0BB225",
+  "lcsc": "C577271"
+ },
+ {
+  "value": "22u 25V X7R",
+  "footprint": "C_1210_3225Metric",
+  "maker": "Murata",
+  "mpn": "GRM32ER71E226KE15L",
+  "lcsc": "C107152"
+ },
+ {
+  "value": "187k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-07187KL",
+  "lcsc": "C165762"
+ },
+ {
+  "value": "11k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-0711KL",
+  "lcsc": "C105884"
+ },
+ {
+  "value": "100k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-07100KL",
+  "lcsc": "C14675"
+ },
+ {
+  "value": "10k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-0710KL",
+  "lcsc": "C98220"
+ },
+ {
+  "value": "90.9k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-0790K9L",
+  "lcsc": "C131157"
+ },
+ {
+  "value": "17.4k 1%",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-0717K4L",
+  "lcsc": "C131080"
+ },
+ {
+  "value": "10k",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-0710KL",
+  "lcsc": "C98220"
+ },
+ {
+  "value": "4.7k",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-074K7L",
+  "lcsc": "C23162"
+ },
+ {
+  "value": "1k",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-071KL",
+  "lcsc": "C21190"
+ },
+ {
+  "value": "4.7",
+  "footprint": "R_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "RC0603FR-074R7L",
+  "lcsc": "C23165"
+ },
+ {
+  "value": "10n 50V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GRM188R71H103KA01D",
+  "lcsc": "C1589"
+ },
+ {
+  "value": "22n 50V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GRM188R71H223KA01D",
+  "lcsc": "C1592"
+ },
+ {
+  "value": "22p 50V C0G",
+  "footprint": "C_0603_1608Metric",
+  "maker": "YAGEO",
+  "mpn": "CC0603JRNPO9BN220",
+  "lcsc": "C1653"
+ },
+ {
+  "value": "100n 25V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GRM188R71E104KA01D",
+  "lcsc": "C14663"
+ },
+ {
+  "value": "1u 16V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GRM188R71C105KA12D",
+  "lcsc": "C15849"
+ },
+ {
+  "value": "1u 25V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GCM188R71E105KA64D",
+  "lcsc": "C85862"
+ },
+ {
+  "value": "220n 50V X7R",
+  "footprint": "C_0603_1608Metric",
+  "maker": "Murata",
+  "mpn": "GRM188R71H224KAC4D",
+  "lcsc": "C669503"
+ },
+ {
+  "value": "10u 16V X7R",
+  "footprint": "C_0805_2012Metric",
+  "maker": "Murata",
+  "mpn": "GRM21BR61C106KE15L",
+  "lcsc": "C77075"
+ },
+ {
+  "value": "1A slow 125VDC 2410",
+  "footprint": "Fuse_Bel_0680L_2410",
+  "maker": "Bel Fuse",
+  "mpn": "0680L1000-05",
+  "lcsc": "C3167045"
+ },
+ {
+  "value": "15A slow 125VDC 2410",
+  "footprint": "Fuse_Bel_0680L_2410",
+  "maker": "Bel Fuse",
+  "mpn": "0680L9150-05",
+  "lcsc": "C3167054"
+ },
+ {
+  "value": "LM5164DDA",
+  "footprint": "TI_SO-PowerPAD-8_ThermalVias",
+  "maker": "Texas Instruments",
+  "mpn": "LM5164DDAR",
+  "lcsc": "C477928"
+ },
+ {
+  "value": "47uH 3A",
+  "footprint": "L_Bourns_SRP1245A",
+  "maker": "Bourns",
+  "mpn": "SRP1245A-470M",
+  "lcsc": "C190377"
+ },
+ {
+  "value": "AMS1117-3.3",
+  "footprint": "SOT-223-3_TabPin2",
+  "maker": "AMS",
+  "mpn": "AMS1117-3.3",
+  "lcsc": "C6186"
+ },
+ {
+  "value": "LM4050AIM3-5.0 0.1%",
+  "footprint": "SOT-23",
+  "maker": "Texas Instruments",
+  "mpn": "LM4050AIM3-5.0/NOPB",
+  "lcsc": "C140336"
+ },
+ {
+  "value": "STM32G030K8Tx",
+  "footprint": "LQFP-32_7x7mm_P0.8mm",
+  "maker": "STMicroelectronics",
+  "mpn": "STM32G030K8T6",
+  "lcsc": "C529332"
+ },
+ {
+  "value": "LED green",
+  "footprint": "LED_0603_1608Metric",
+  "maker": "Everlight",
+  "mpn": "19-217/GHC-YR1S2/3T",
+  "lcsc": "C72043"
+ },
+ {
+  "value": "LED amber",
+  "footprint": "LED_0603_1608Metric",
+  "maker": "Everlight",
+  "mpn": "19-217/Y2C-CP1Q2/3T",
+  "lcsc": "C72038"
+ },
+ {
+  "value": "SWD",
+  "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+  "maker": "Generic",
+  "mpn": "PH1x4-2.54",
+  "lcsc": "C124378"
+ },
+ {
+  "value": "UART",
+  "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+  "maker": "Generic",
+  "mpn": "PH1x4-2.54",
+  "lcsc": "C124378"
+ },
+ {
+  "value": "Console LED Bar",
+  "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+  "maker": "Generic",
+  "mpn": "PH1x2-2.54",
+  "lcsc": "C124375"
+ },
+ {
+  "value": "NTC Coil A",
+  "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+  "maker": "Generic",
+  "mpn": "PH1x2-2.54",
+  "lcsc": "C124375"
+ },
+ {
+  "value": "NTC Coil B",
+  "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+  "maker": "Generic",
+  "mpn": "PH1x2-2.54",
+  "lcsc": "C124375"
+ },
+ {
+  "value": "5m 4-term",
+  "footprint": "R_Shunt_Vishay_WSK2512_T2.21mm_S1.70",
+  "maker": "Vishay Dale",
+  "mpn": "WSK25125L000FEA",
+  "lcsc": "C2899035"
+ },
+ {
+  "value": "INA240A2D",
+  "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "maker": "Texas Instruments",
+  "mpn": "INA240A2DR",
+  "lcsc": "C129150"
+ },
+ {
+  "value": "INA240A1D",
+  "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "maker": "Texas Instruments",
+  "mpn": "INA240A1DR",
+  "lcsc": "C110996"
+ },
+ {
+  "value": "BSC035N10NS5 100V 3.5mR",
+  "footprint": "TDSON-8-1",
+  "maker": "Infineon",
+  "mpn": "BSC035N10NS5",
+  "lcsc": "C489578"
+ },
+ {
+  "value": "UCC27211D",
+  "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "maker": "Texas Instruments",
+  "mpn": "UCC27211DR",
+  "lcsc": "C133478"
+ },
+ {
+  "value": "TLV1805DBVR",
+  "footprint": "SOT-23-6",
+  "maker": "Texas Instruments",
+  "mpn": "TLV1805DBVR",
+  "lcsc": "C702104"
+ },
+ {
+  "value": "2N7002",
+  "footprint": "SOT-23",
+  "maker": "Nexperia",
+  "mpn": "2N7002,215",
+  "lcsc": "C65189"
+ },
+ {
+  "value": "22n 630V C0G",
+  "footprint": "C_1812_4532Metric",
+  "maker": "TDK",
+  "mpn": "C4532C0G2J223J",
+  "lcsc": "C345658"
+ },
+ {
+  "value": "12n 630V C0G",
+  "footprint": "C_1812_4532Metric",
+  "maker": "TDK",
+  "mpn": "C4532C0G2J123J",
+  "lcsc": "C506923"
+ },
+ {
+  "value": "TX Coil A",
+  "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "maker": "Phoenix Contact",
+  "mpn": "1715721",
+  "lcsc": "C8465"
+ },
+ {
+  "value": "TX Coil B",
+  "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  "maker": "Phoenix Contact",
+  "mpn": "1715721",
+  "lcsc": "C8465"
+ }
+]

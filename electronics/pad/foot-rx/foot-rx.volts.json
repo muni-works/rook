@@ -1,0 +1,265 @@
+{
+ "by": "foot-rx",
+ "nets": {
+  "+12V": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "+3V3": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "AC_A": {
+   "high": 75,
+   "fault": 110,
+   "why": "100 kHz RX resonant coil/tank (~69 Vpk nominal)"
+  },
+  "AC_B": {
+   "high": 75,
+   "fault": 110,
+   "why": "100 kHz RX resonant coil/tank (~69 Vpk nominal)"
+  },
+  "AC_IN1": {
+   "high": 75,
+   "fault": 110,
+   "why": "100 kHz RX resonant coil/tank (~69 Vpk nominal)"
+  },
+  "ASK_CTRL": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "ASK_D": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "AUX_BST": {
+   "high": 70,
+   "fault": 78,
+   "why": "high-side bootstrap/gate (bus + 12 V)"
+  },
+  "AUX_EN": {
+   "high": 5,
+   "fault": 58,
+   "why": "LM5164 EN/RON divider from VRECT"
+  },
+  "AUX_FB": {
+   "high": 1.3,
+   "fault": 12.6,
+   "why": "LM5164 feedback"
+  },
+  "AUX_PG": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "AUX_RON": {
+   "high": 5,
+   "fault": 58,
+   "why": "LM5164 EN/RON divider from VRECT"
+  },
+  "AUX_SW": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "BK_HB": {
+   "high": 70,
+   "fault": 78,
+   "why": "high-side bootstrap/gate (bus + 12 V)"
+  },
+  "BK_HI": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "BK_HO": {
+   "high": 70,
+   "fault": 78,
+   "why": "high-side bootstrap/gate (bus + 12 V)"
+  },
+  "BK_LI": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "BK_LO": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "BK_SW": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "BOOT0_GND": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "CHG_POS": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "D10_K": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "D11_K": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "FAULT_BKIN": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "FLT_OCP": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "FLT_OTP": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "FLT_OVP": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "HW_FAULT": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "ICHG_V": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "ID_VS": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "ISN_N": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "ISN_P": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "LED_CHG": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "LED_FLT": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "NRST": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "NTC_V": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "OVP_S": {
+   "high": 5.1,
+   "fault": 12.6,
+   "why": "5 V reference / OVP-OCP-OTP thresholds"
+  },
+  "Q1_G": {
+   "high": 70,
+   "fault": 78,
+   "why": "high-side bootstrap/gate (bus + 12 V)"
+  },
+  "Q2_G": {
+   "high": 12.6,
+   "fault": 16,
+   "why": "12 V gate-drive / comparator fault logic"
+  },
+  "Q3_G": {
+   "high": 70,
+   "fault": 78,
+   "why": "high-side bootstrap/gate (bus + 12 V)"
+  },
+  "RX_GND": {
+   "high": 0,
+   "fault": 0,
+   "why": "isolated foot charging return"
+  },
+  "SWCLK": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "SWDIO": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "VBK_OUT": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "VCHG_OUT": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "VCHG_SW": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "VOUT_ADC": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "VRECT": {
+   "high": 58,
+   "fault": 66,
+   "why": "58 V rectified / 50.4 V battery bus (TVS clamped < 65 V)"
+  },
+  "VRECT_ADC": {
+   "high": 3.4,
+   "fault": 5.1,
+   "why": "3.3 V logic/ADC"
+  },
+  "VREF5": {
+   "high": 5.1,
+   "fault": 12.6,
+   "why": "5 V reference / OVP-OCP-OTP thresholds"
+  },
+  "VREF_OCP": {
+   "high": 5.1,
+   "fault": 12.6,
+   "why": "5 V reference / OVP-OCP-OTP thresholds"
+  },
+  "VREF_OTP": {
+   "high": 5.1,
+   "fault": 12.6,
+   "why": "5 V reference / OVP-OCP-OTP thresholds"
+  }
+ }
+}

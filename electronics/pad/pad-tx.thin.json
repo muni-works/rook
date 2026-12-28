@@ -1,0 +1,86 @@
+{
+ "by": "pad-tx, 2026-12-27",
+ "wide": 1,
+ "nets": [
+  "VIN48",
+  "A_VINF",
+  "A_VBUS",
+  "A_SWA",
+  "A_SWB",
+  "A_TANK_IN",
+  "A_COIL_P",
+  "B_VINF",
+  "B_VBUS",
+  "B_SWA",
+  "B_SWB",
+  "B_TANK_IN",
+  "B_COIL_P"
+ ],
+ "partly": [
+  {
+   "net": "GND",
+   "parts": [
+    "J1",
+    "D1",
+    "C1",
+    "C2",
+    "A_CB1",
+    "A_CB2",
+    "A_CD1",
+    "A_CD2",
+    "Q2",
+    "Q4",
+    "B_CB1",
+    "B_CB2",
+    "B_CD1",
+    "B_CD2",
+    "Q6",
+    "Q8"
+   ],
+   "why": "Input connector, TVS, bulk/decoupling caps, and full-bridge low-side FETs"
+  }
+ ],
+ "thin": [
+  {
+   "net": "VIN48",
+   "pads": [
+    "F3.1"
+   ],
+   "why": "1 A auxiliary buck input fuse (< 150 mA)"
+  },
+  {
+   "net": "A_SWA",
+   "pads": [
+    "U11.4",
+    "A_CBSTA.2"
+   ],
+   "why": "UCC27211D HS pin (1.27 mm pitch) and 220 nF bootstrap cap"
+  },
+  {
+   "net": "A_SWB",
+   "pads": [
+    "U12.4",
+    "A_CBSTB.2",
+    "A_RPDB1.2"
+   ],
+   "why": "UCC27211D HS pin (1.27 mm pitch), bootstrap cap, and 10k gate pull-down"
+  },
+  {
+   "net": "B_SWA",
+   "pads": [
+    "U21.4",
+    "B_CBSTA.2"
+   ],
+   "why": "UCC27211D HS pin (1.27 mm pitch) and 220 nF bootstrap cap"
+  },
+  {
+   "net": "B_SWB",
+   "pads": [
+    "U22.4",
+    "B_CBSTB.2",
+    "B_RPDB1.2"
+   ],
+   "why": "UCC27211D HS pin (1.27 mm pitch), bootstrap cap, and 10k gate pull-down"
+  }
+ ]
+}
