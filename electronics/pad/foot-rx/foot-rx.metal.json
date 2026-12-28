@@ -1,0 +1,705 @@
+{
+ "by": "foot-rx, 2026-12-27: foot-rx physical metal boxes from makers' drawings, matching nerv-pro.metal.json.",
+ "misplaced": 0.15,
+ "ground": "RX_GND",
+ "danger": {
+  "apart": 0.3,
+  "from": 5.5,
+  "fault": 10,
+  "nets": [
+   "AC_IN1",
+   "AC_A",
+   "AC_B",
+   "VRECT",
+   "BK_SW",
+   "VBK_OUT",
+   "VCHG_SW",
+   "VCHG_OUT",
+   "CHG_POS",
+   "AUX_SW",
+   "AUX_BST",
+   "HW_FAULT"
+  ],
+  "parts": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "F1",
+   "L1",
+   "L2"
+  ],
+  "why": "100 kHz RX tank (~70 Vpk), 58 V rectified bus, 50.4 V battery charge path, and HW_FAULT safety line"
+ },
+ "other": {
+  "apart": 0.15,
+  "why": "both nets at 5 V or below"
+ },
+ "light": {
+  "misplaced": 0.1,
+  "danger": 0.13,
+  "other": 0.01,
+  "why": "0603 to 1206, SOD, SOT, SOIC, LQFP-32 without bottom pad: solder pulls them straight",
+  "metals": [
+   "0603 resistor",
+   "0603 capacitor",
+   "0805 capacitor",
+   "1206 resistor",
+   "SOD-323",
+   "SOT-23",
+   "SOT-23-6",
+   "SOIC-8",
+   "LQFP-32"
+  ]
+ },
+ "metals": {
+  "0603 resistor": [
+   {
+    "box": [
+     0.35,
+     -0.45,
+     0.85,
+     0.45
+    ]
+   },
+   {
+    "box": [
+     -0.85,
+     -0.45,
+     -0.35,
+     0.45
+    ]
+   }
+  ],
+  "0603 capacitor": [
+   {
+    "box": [
+     0.25,
+     -0.45,
+     0.85,
+     0.45
+    ]
+   },
+   {
+    "box": [
+     -0.85,
+     -0.45,
+     -0.25,
+     0.45
+    ]
+   }
+  ],
+  "0805 capacitor": [
+   {
+    "box": [
+     0.25,
+     -0.725,
+     1.1,
+     0.725
+    ]
+   },
+   {
+    "box": [
+     -1.1,
+     -0.725,
+     -0.25,
+     0.725
+    ]
+   }
+  ],
+  "1206 resistor": [
+   {
+    "box": [
+     0.85,
+     -0.88,
+     1.68,
+     0.88
+    ]
+   },
+   {
+    "box": [
+     -1.68,
+     -0.88,
+     -0.85,
+     0.88
+    ]
+   }
+  ],
+  "1210 capacitor": [
+   {
+    "box": [
+     0.65,
+     -1.4,
+     1.8,
+     1.4
+    ]
+   },
+   {
+    "box": [
+     -1.8,
+     -1.4,
+     -0.65,
+     1.4
+    ]
+   }
+  ],
+  "1812 capacitor": [
+   {
+    "box": [
+     1,
+     -1.8,
+     2.45,
+     1.8
+    ]
+   },
+   {
+    "box": [
+     -2.45,
+     -1.8,
+     -1,
+     1.8
+    ]
+   }
+  ],
+  "WSK2512, 2.21 mm ends": [
+   {
+    "box": [
+     0.584,
+     -1.717,
+     3.302,
+     1.717
+    ]
+   },
+   {
+    "box": [
+     -3.302,
+     -1.717,
+     -0.584,
+     1.717
+    ]
+   }
+  ],
+  "SMC": [
+   {
+    "box": [
+     2.355,
+     -1.6,
+     4.065,
+     1.6
+    ]
+   },
+   {
+    "box": [
+     -4.065,
+     -1.6,
+     -2.355,
+     1.6
+    ]
+   }
+  ],
+  "SOD-323": [
+   {
+    "box": [
+     0.75,
+     -0.175,
+     1.35,
+     0.175
+    ]
+   },
+   {
+    "box": [
+     -1.35,
+     -0.175,
+     -0.75,
+     0.175
+    ]
+   }
+  ],
+  "SOT-23": [
+   {
+    "lead": [
+     -1.32,
+     -0.5
+    ],
+    "half": 0.25,
+    "at": [
+     0.95,
+     -0.95
+    ]
+   },
+   {
+    "lead": [
+     0.5,
+     1.32
+    ],
+    "half": 0.25,
+    "at": [
+     0
+    ]
+   }
+  ],
+  "SOT-23-6": [
+   {
+    "lead": [
+     0.7,
+     1.6
+    ],
+    "half": 0.255,
+    "at": [
+     -0.95,
+     0,
+     0.95
+    ],
+    "mirror": true
+   }
+  ],
+  "SOT-223": [
+   {
+    "lead": [
+     -3.65,
+     -1.75
+    ],
+    "half": 0.42,
+    "at": [
+     -2.3,
+     0,
+     2.3
+    ]
+   },
+   {
+    "box": [
+     1.75,
+     -1.55,
+     3.65,
+     1.55
+    ]
+   }
+  ],
+  "SOIC-8": [
+   {
+    "lead": [
+     1.63,
+     3.1
+    ],
+    "half": 0.255,
+    "at": [
+     -1.905,
+     -0.635,
+     0.635,
+     1.905
+    ],
+    "mirror": true
+   }
+  ],
+  "HSOP-8": [
+   {
+    "lead": [
+     1.63,
+     3.1
+    ],
+    "half": 0.255,
+    "at": [
+     -1.905,
+     -0.635,
+     0.635,
+     1.905
+    ],
+    "mirror": true
+   },
+   {
+    "box": [
+     -1.2,
+     -1.55,
+     1.2,
+     1.55
+    ]
+   }
+  ],
+  "LQFP-32": [
+   {
+    "lead": [
+     3.5,
+     4.6
+    ],
+    "half": 0.225,
+    "at": [
+     -2.8,
+     -2,
+     -1.2,
+     -0.4,
+     0.4,
+     1.2,
+     2,
+     2.8
+    ],
+    "mirror": true,
+    "turned": true
+   }
+  ],
+  "0680L": [
+   {
+    "box": [
+     1.275,
+     -1.395,
+     3.175,
+     1.395
+    ]
+   },
+   {
+    "box": [
+     -3.175,
+     -1.395,
+     -1.275,
+     1.395
+    ]
+   }
+  ],
+  "TI Q5B": [
+   {
+    "lead": [
+     -3.05,
+     -2.39
+    ],
+    "half": 0.23,
+    "at": [
+     -1.905,
+     -0.635,
+     0.635,
+     1.905
+    ]
+   },
+   {
+    "box": [
+     -1.19,
+     -2.16,
+     3.05,
+     2.16
+    ]
+   },
+   {
+    "box": [
+     -1.12,
+     -2.55,
+     -0.7,
+     2.55
+    ]
+   }
+  ],
+  "AVHA 1012": [
+   {
+    "box": [
+     2.15,
+     -0.55,
+     5.6,
+     0.55
+    ]
+   },
+   {
+    "box": [
+     -5.6,
+     -0.55,
+     -2.15,
+     0.55
+    ]
+   }
+  ],
+  "SRP1265A": [
+   {
+    "box": [
+     3.4,
+     -2.5,
+     7,
+     2.5
+    ]
+   },
+   {
+    "box": [
+     -7,
+     -2.5,
+     -3.4,
+     2.5
+    ]
+   }
+  ],
+  "SRN6045TA": [
+   {
+    "box": [
+     0.65,
+     -2.55,
+     3.15,
+     2.55
+    ]
+   },
+   {
+    "box": [
+     -3.15,
+     -2.55,
+     -0.65,
+     2.55
+    ]
+   }
+  ],
+  "PowerDI5": [
+   {
+    "box": [
+     -2.6,
+     -1.55,
+     1.3,
+     1.55
+    ]
+   },
+   {
+    "box": [
+     -3.3,
+     -0.94,
+     -2.3,
+     0.94
+    ]
+   },
+   {
+    "lead": [
+     2.35,
+     3.3
+    ],
+    "half": 0.495,
+    "at": [
+     -0.92,
+     0.92
+    ]
+   }
+  ],
+  "in plated holes": []
+ },
+ "types": [
+  {
+   "mpn": [
+    "RC0603FR-07100RL",
+    "RC0603FR-0710KL",
+    "RC0603FR-074R7L",
+    "RC0603FR-074K7L",
+    "RC0603FR-071KL",
+    "RC0603FR-07187KL",
+    "RC0603FR-0711KL",
+    "RT0603BRD07200KL",
+    "RT0603BRD0721K8L",
+    "RC0603FR-0725K5L",
+    "RC0603FR-07220KL",
+    "RC0603FR-07105KL",
+    "RC0603FR-07100KL",
+    "RC0603FR-0790K9L",
+    "NCP18XH103F03RB"
+   ],
+   "footprint": "R_0603_1608Metric",
+   "metal": "0603 resistor",
+   "sheet": "YAGEO RC_L/RT & Murata NCP18 0603, p. 4"
+  },
+  {
+   "mpn": [
+    "19-217/GHC-YR1S2/3T",
+    "19-217/Y2C-CP1Q2/3T"
+   ],
+   "footprint": "LED_0603_1608Metric",
+   "metal": "0603 resistor",
+   "sheet": "Everlight 19-217 0603 LED, p. 6"
+  },
+  {
+   "mpn": [
+    "RC1206FR-07220RL"
+   ],
+   "footprint": "R_1206_3216Metric",
+   "metal": "1206 resistor",
+   "sheet": "YAGEO RC_L 1206, p. 4"
+  },
+  {
+   "mpn": [
+    "GRM188R72A104KA35D",
+    "GRM188R71E104KA01D",
+    "GCM188R71E105KA64D",
+    "GRM188R71C105KA12D",
+    "GRM188R71H224KAC4D",
+    "GRM188R71H223KA01D",
+    "GRM188R71H103KA01D",
+    "CC0603JRNPO9BN101",
+    "CC0603JRNPO9BN220"
+   ],
+   "footprint": "C_0603_1608Metric",
+   "metal": "0603 capacitor",
+   "sheet": "Murata GRM188 / YAGEO CC0603, p. 1"
+  },
+  {
+   "mpn": [
+    "GRM21BR61C106KE15L"
+   ],
+   "footprint": "C_0805_2012Metric",
+   "metal": "0805 capacitor",
+   "sheet": "Murata GRM21B / TDK C2012, p. 3"
+  },
+  {
+   "mpn": [
+    "CC1210KKX7R0BB225",
+    "GRM32ER71E226KE15L"
+   ],
+   "footprint": "C_1210_3225Metric",
+   "metal": "1210 capacitor",
+   "sheet": "YAGEO CC1210 / Murata GRM32E, p. 1-3"
+  },
+  {
+   "mpn": [
+    "C4532C0G2J223J"
+   ],
+   "footprint": "C_1812_4532Metric",
+   "metal": "1812 capacitor",
+   "sheet": "TDK C4532 (1812) C0G 630V, p. 3"
+  },
+  {
+   "mpn": [
+    "8.0SMDJ51CA",
+    "SMDJ58CA"
+   ],
+   "footprint": "D_SMC",
+   "metal": "SMC",
+   "sheet": "Littelfuse 8.0SMDJ/SMDJ, p. 5"
+  },
+  {
+   "mpn": [
+    "BAV21WS-7-F"
+   ],
+   "footprint": "D_SOD-323",
+   "metal": "SOD-323",
+   "sheet": "Diodes BAV21WS, p. 4"
+  },
+  {
+   "mpn": [
+    "SBR10U100P5-13"
+   ],
+   "footprint": "D_PowerDI-5",
+   "metal": "PowerDI5",
+   "sheet": "Diodes PowerDI5 (DS31967 / DS30471), p. 5"
+  },
+  {
+   "mpn": [
+    "101AVHA470M1012"
+   ],
+   "footprint": "CP_Elec_10x12.6",
+   "metal": "AVHA 1012",
+   "sheet": "APAQ AVHA, p. 5"
+  },
+  {
+   "mpn": [
+    "0680L9100-05"
+   ],
+   "footprint": "Fuse_Bel_0680L_2410",
+   "metal": "0680L",
+   "sheet": "Bel 0680L, p. 4"
+  },
+  {
+   "mpn": [
+    "LM5164DDAR"
+   ],
+   "footprint": "TI_SO-PowerPAD-8_ThermalVias",
+   "metal": "HSOP-8",
+   "sheet": "TI DDA0008B, p. 32-33"
+  },
+  {
+   "mpn": [
+    "SRP1265A-100M"
+   ],
+   "footprint": "L_Bourns_SRP1245A",
+   "metal": "SRP1265A",
+   "sheet": "Bourns SRP1265A, p. 1"
+  },
+  {
+   "mpn": [
+    "SRN6045TA-470M"
+   ],
+   "footprint": "L_Bourns_SRN6045TA",
+   "metal": "SRN6045TA",
+   "sheet": "Bourns SRN6045TA, p. 1"
+  },
+  {
+   "mpn": [
+    "AMS1117-3.3"
+   ],
+   "footprint": "SOT-223-3_TabPin2",
+   "metal": "SOT-223",
+   "sheet": "AMS1117 SOT-223, p. 7"
+  },
+  {
+   "mpn": [
+    "LM4050AIM3-5.0/NOPB",
+    "2N7002,215"
+   ],
+   "footprint": "SOT-23",
+   "metal": "SOT-23",
+   "sheet": "TI DBZ0003A / Nexperia SOT23"
+  },
+  {
+   "mpn": [
+    "TLV1805DBVR",
+    "LM5050Q1MK-1/NOPB"
+   ],
+   "footprint": "SOT-23-6",
+   "metal": "SOT-23-6",
+   "sheet": "TI DBV0006A / DDC0006A"
+  },
+  {
+   "mpn": [
+    "INA240A1DR",
+    "UCC27211DR"
+   ],
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "metal": "SOIC-8",
+   "sheet": "TI D0008A (SLUSAT7H p. 48)"
+  },
+  {
+   "mpn": [
+    "STM32G030K8T6"
+   ],
+   "footprint": "LQFP-32_7x7mm_P0.8mm",
+   "metal": "LQFP-32",
+   "sheet": "ST LQFP32"
+  },
+  {
+   "mpn": [
+    "WSK251210L0FEA"
+   ],
+   "footprint": "R_Shunt_Vishay_WSK2512_T2.21mm_S1.70",
+   "metal": "WSK2512, 2.21 mm ends",
+   "sheet": "Vishay 30108, p. 2"
+  },
+  {
+   "mpn": [
+    "CSD19532Q5B"
+   ],
+   "footprint": "TDSON-8-1",
+   "metal": "TI Q5B",
+   "sheet": "TI CSD19532Q5B, p. 8"
+  },
+  {
+   "mpn": [
+    "XT30PW-M30.G.Y"
+   ],
+   "footprint": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
+   "metal": "in plated holes",
+   "sheet": "Amass XT30PW-M, pins in plated holes (5.0 mm pitch, 1.9 mm drill)"
+  },
+  {
+   "mpn": [
+    "1715721"
+   ],
+   "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "metal": "in plated holes",
+   "sheet": "Phoenix MKDS 1,5/2-5,08, pins in plated holes"
+  },
+  {
+   "mpn": [
+    "PH1x4-2.54"
+   ],
+   "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+   "metal": "in plated holes",
+   "sheet": "2.54 mm pin header, pins in plated holes"
+  }
+ ]
+}

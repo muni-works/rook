@@ -1,0 +1,298 @@
+{
+ "by": "pad-tx, 2026-12-27",
+ "each": 3.5,
+ "fewest": 4,
+ "why": "0.28 mm drill with 20 um copper: <= 3.5 A/via (< 7 mW/via); >= 4 vias per transition so one bad via never matters",
+ "paths": [
+  {
+   "net": "VIN48",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "F1"
+   ],
+   "amps": 8,
+   "why": "Ch A 300 W input (~6.7 A nom, 8 A design)"
+  },
+  {
+   "net": "VIN48",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "F2"
+   ],
+   "amps": 8,
+   "why": "Ch B 300 W input (~6.7 A nom, 8 A design)"
+  },
+  {
+   "net": "VIN48",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "F1",
+    "F2"
+   ],
+   "amps": 15,
+   "why": "Combined dual-channel 600 W input (~13.4 A nom, 15 A design)"
+  },
+  {
+   "net": "VIN48",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "D1"
+   ],
+   "amps": 10,
+   "why": "Input TVS clamp"
+  },
+  {
+   "net": "VIN48",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "C1"
+   ],
+   "amps": 10,
+   "why": "Input bulk cap"
+  },
+  {
+   "net": "A_VINF",
+   "from": [
+    "F1"
+   ],
+   "to": [
+    "RS1"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "A_VBUS",
+   "from": [
+    "RS1"
+   ],
+   "to": [
+    "Q1",
+    "Q3"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "A_VBUS",
+   "from": [
+    "A_CB1",
+    "A_CB2"
+   ],
+   "to": [
+    "Q1",
+    "Q3"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "A_SWA",
+   "from": [
+    "Q1",
+    "Q2"
+   ],
+   "to": [
+    "RS2"
+   ],
+   "amps": 10,
+   "why": "Primary tank rms current (9.14 A @ 10 mm offset)"
+  },
+  {
+   "net": "A_TANK_IN",
+   "from": [
+    "RS2"
+   ],
+   "to": [
+    "A_CT1",
+    "A_CT2",
+    "A_CT3",
+    "A_CT4",
+    "A_CT5",
+    "A_CT6",
+    "A_CT7",
+    "A_CT8"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "A_COIL_P",
+   "from": [
+    "A_CT1",
+    "A_CT2",
+    "A_CT3",
+    "A_CT4",
+    "A_CT5",
+    "A_CT6",
+    "A_CT7",
+    "A_CT8"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "A_SWB",
+   "from": [
+    "Q3",
+    "Q4"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "B_VINF",
+   "from": [
+    "F2"
+   ],
+   "to": [
+    "RS3"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "B_VBUS",
+   "from": [
+    "RS3"
+   ],
+   "to": [
+    "Q5",
+    "Q7"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "B_VBUS",
+   "from": [
+    "B_CB1",
+    "B_CB2"
+   ],
+   "to": [
+    "Q5",
+    "Q7"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "B_SWA",
+   "from": [
+    "Q5",
+    "Q6"
+   ],
+   "to": [
+    "RS4"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "B_TANK_IN",
+   "from": [
+    "RS4"
+   ],
+   "to": [
+    "B_CT1",
+    "B_CT2",
+    "B_CT3",
+    "B_CT4",
+    "B_CT5",
+    "B_CT6",
+    "B_CT7",
+    "B_CT8"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "B_COIL_P",
+   "from": [
+    "B_CT1",
+    "B_CT2",
+    "B_CT3",
+    "B_CT4",
+    "B_CT5",
+    "B_CT6",
+    "B_CT7",
+    "B_CT8"
+   ],
+   "to": [
+    "J3"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "B_SWB",
+   "from": [
+    "Q7",
+    "Q8"
+   ],
+   "to": [
+    "J3"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "GND",
+   "from": [
+    "Q2",
+    "Q4"
+   ],
+   "to": [
+    "J1"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "GND",
+   "from": [
+    "Q6",
+    "Q8"
+   ],
+   "to": [
+    "J1"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "GND",
+   "from": [
+    "A_CB1",
+    "A_CB2"
+   ],
+   "to": [
+    "J1"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "GND",
+   "from": [
+    "B_CB1",
+    "B_CB2"
+   ],
+   "to": [
+    "J1"
+   ],
+   "amps": 8
+  },
+  {
+   "net": "GND",
+   "from": [
+    "C1",
+    "D1"
+   ],
+   "to": [
+    "J1"
+   ],
+   "amps": 10
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 #!/bin/bash
 # pad-tx: KiCad 10.0.9 DRC with our own rules, areas refilled, on scratch copies. Same proof pattern as nerv-pro/drc.sh.
 # First proves the rules count: sets PWR clearance to 5 mm and verifies KiCad complains.
+# Then runs Muni's post-fill checks: metal-check, via-check, and thin-check.
 #   drc.sh pad-tx.kicad_pcb OUT
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,4 +26,7 @@ if((proof["error clearance"]??0)<50){console.log("FAILED: the rules do not count
 console.log("real:",count(real.violations),"unconnected:",real.unconnected_items.length)
 const errors=real.violations.filter(v=>v.severity==="error").length+real.unconnected_items.length
 process.exit(errors?1:0)' "$out"
+node ../../shared/metal-check/metal.ts "$out/real/pad-tx.kicad_pcb" pad-tx.metal.json --parts pad-tx.parts.json --volts pad-tx.volts.json --filled
+node ../../shared/via-check/vias.ts "$out/real/pad-tx.kicad_pcb" pad-tx.current.json
+node ../../shared/thin-check/thin.ts "$out/real/pad-tx.kicad_pcb" pad-tx.thin.json
 echo "$sum" > "$out/checked.sha256"

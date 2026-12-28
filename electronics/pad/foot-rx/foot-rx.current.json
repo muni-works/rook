@@ -1,0 +1,215 @@
+{
+ "by": "foot-rx, 2026-12-27",
+ "each": 3.5,
+ "fewest": 4,
+ "why": "0.28 mm drill with 20 um copper: <= 3.5 A/via; >= 4 vias per layer transition on every 7 A foot charging path",
+ "paths": [
+  {
+   "net": "AC_IN1",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+   ],
+   "amps": 7.2,
+   "why": "RX tank rms current @ 10 mm offset"
+  },
+  {
+   "net": "AC_A",
+   "from": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9"
+   ],
+   "to": [
+    "D1",
+    "D2"
+   ],
+   "amps": 7.2
+  },
+  {
+   "net": "AC_B",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "D3",
+    "D4"
+   ],
+   "amps": 7.2
+  },
+  {
+   "net": "VRECT",
+   "from": [
+    "D1",
+    "D3"
+   ],
+   "to": [
+    "Q1"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VRECT",
+   "from": [
+    "C10",
+    "C11"
+   ],
+   "to": [
+    "Q1"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VRECT",
+   "from": [
+    "D1",
+    "D3"
+   ],
+   "to": [
+    "D5"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "BK_SW",
+   "from": [
+    "Q1",
+    "Q2"
+   ],
+   "to": [
+    "L1"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VBK_OUT",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "RS1"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VBK_OUT",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "C17"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VCHG_SW",
+   "from": [
+    "RS1"
+   ],
+   "to": [
+    "Q3"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "VCHG_OUT",
+   "from": [
+    "Q3"
+   ],
+   "to": [
+    "F1"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "CHG_POS",
+   "from": [
+    "F1"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7,
+   "why": "Hard 7.0 A knee-wire limit"
+  },
+  {
+   "net": "CHG_POS",
+   "from": [
+    "D6"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "RX_GND",
+   "from": [
+    "D2",
+    "D4"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "RX_GND",
+   "from": [
+    "Q2"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "RX_GND",
+   "from": [
+    "C10",
+    "C11"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "RX_GND",
+   "from": [
+    "C17"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  },
+  {
+   "net": "RX_GND",
+   "from": [
+    "D5",
+    "D6"
+   ],
+   "to": [
+    "J2"
+   ],
+   "amps": 7
+  }
+ ]
+}

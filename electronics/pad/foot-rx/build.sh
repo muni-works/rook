@@ -1,5 +1,5 @@
 #!/bin/bash
-# foot-rx: Loon -> KiCad schematic and board, then all checks (polarity, nets, pads, ERC, DRC).
+# foot-rx: Loon -> KiCad schematic and board, then all checks (polarity, nets, pads, copper, ERC, DRC, metal, via, thin).
 # Follows electronics/nerv-pro/build.sh conventions.
 #   VCAD       vcad program
 #   KICAD_LIB  folder with symbols/ and footprints/ out of the kicad/kicad:10.0.9 image
@@ -28,6 +28,8 @@ echo "== KiCad 10.0.9: electrical rules"
 cp foot-rx.kicad_pro "$OUT/sch/"
 docker run --rm -u "$(id -u)" -e HOME=/tmp -m 4g -v "$OUT/sch:/w" kicad/kicad:10.0.9 \
   kicad-cli sch erc --severity-error --exit-code-violations -o /w/erc.rpt /w/foot-rx.kicad_sch | grep Found
-echo "== KiCad 10.0.9: design rules of the routed board (drc.sh)"
+echo "== KiCad 10.0.9: design rules + metal/via/thin checks (drc.sh)"
 ./drc.sh "$OUT/foot-rx.kicad_pcb" "$OUT/drc"
+echo "== hand-laid copper kept and no via on foreign copper"
+node "$shared/copper-check/copper.ts" "$OUT/foot-rx.vcad" "$OUT/drc/real/foot-rx.kicad_pcb" | tail -n 6
 echo "ok. Files in $OUT"

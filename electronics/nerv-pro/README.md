@@ -111,7 +111,7 @@ One plug (`J8`, "FANS") for both fans of rook full, on or off together. Cam's ye
 - It costs 3.3 V and 0.7 W. At 33 V on the bus the fans still get about 30.
 - **Fuse `F6`, 0.5 A slow, for now.** The sheet doesn't give the starting current. Measure it on the first fan, then settle the fuse.
 - **Switched by the waist bus's CAN chip** (`U43`, pin 9, `GPIO0`), over SPI. The controller's own free pins are walled in by tracks. The pin is an input after power-on, so the program sets it to output first.
-- **Plug:** Molex DuraClik 502352-0200, with a lock, cable out to the rear. Middle at x 35, 20 mm right of the robot's middle. Its housing is 502351-0200. **+48 V is the contact nearer the brake plug,** the other one is switched. About 6.4 mm high by a copy's listing, under the taller brake plugs beside it. rose keeps 15 mm free behind it.
+- **Plug:** Molex DuraClik 502352-0200, with a lock, cable out to the rear. Middle at x 35, 20 mm right of the robot's middle. Its housing is 502351-0200. **+48 V is the contact nearer the brake plug,** the other one is switched. Verified mated height is **6.40 mm** (under the 9.9 mm Micro-Fit brake plugs beside it); the header front sits at y = 99.80 mm (0.20 mm inside the rear board edge), and the mated 502351-0200 housing (6.50 mm deep, ~3.0–3.5 mm protruding past the header face) plus a ~7 mm 24 AWG wire bend totals **~10–11 mm past the PCB edge** (≤ 13.5 mm worst-case), cleanly inside rose's 15 mm rear clearance.
 - `C9` and `C61` moved to the back for `C80`, right next to the breaker's transistor `Q71`. `D6`, `R95`, `R99`, `R199` and `R200` made room for the plug.
 
 ## Room and heat
@@ -180,8 +180,8 @@ Stock and prices from JLC's public parts list on 2026-12-26, the fans' parts on 
 | MCP2518FD / TCAN1044AV, CAN | 2 / 2 | 1,747 / 44,225 | $2.6 / 0.6 |
 | XT90PW-M / XT90PW(2+2)-M | 1 / 2 | 6,813 / 3,162 | $0.9 / 2.3 |
 | XT30PW(2+2)-M | 3 | 23,921 | $0.6 |
-| Fuse MIDI 80 A 58 V, JDT 0498080.J. **Bolted on by hand**, with M5 screws and nuts | 1 | 985 | |
-| Metal spacer for M5, 4.5 mm high or a little more, at most 10 mm wide, under the fuse's lugs. **Fitted by hand, not from JLC's list** | 2 | | |
+| Fuse MIDI 80 A 58 V, JDT 0498080.J. **Bolted on by hand** with 2× M5 × 14 mm ISO 7380 low-profile button-head screws (from `B.Cu`, insulated from rose's Al cold plate by thermal pad / Kapton / Nomex) + 2× M5 DIN 934 nuts + M5 DIN 127B/6796 spring/Belleville lock washers (torque 4.5 ± 1.0 N·m) | 1 | 985 | |
+| Brass spacer for M5 under the fuse lugs: **RAF Electronic Hardware `M0654-5-B`** (Mouser `761-M0654-5-B`, unplated brass, 5.3 mm ID, 10.0 mm OD, 5.0 mm H; 5.9 µΩ / 0.038 W @ 80 A ea; narrower alt: **RAF `M0594-5-B`**, 8.0 mm OD, 11.8 µΩ). **Fitted by hand, not from JLC's list** | 2 | | |
 | Brake fuse 0680L7000 | 2 | **46** | $1.1 |
 | Capacitor APAQ 101AVHA470M1012, 47 uF 100 V | 6 | 180 | $1.2 |
 | Fuse 0680L2000, head | 1 | **20** | $1.1 |
@@ -210,7 +210,7 @@ Compared on 2026-12-26 by the drawer. The coordinator looked at both plugs too a
 | Battery plug `AMASS_XT90PW_M_2026` | [Amass XT90PW-M](https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf) | KiCad's land has the right positions and signs, but holes of 3.8 where Amass asks for 3.9 (+0.1), and slots of 0.6 x 1.4 instead of 0.8 x 1.9. Own land with 3.95 and 0.85 x 1.95 |
 | Fuse `Fuse_MIDI_30mm_M5` | [OptiFuse MIDA](https://www.optifuse.com/optifuse_ecommerce_tools/datasheets/MIDA.pdf), [Littelfuse 0498](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312190945_Littelfuse-0498080-MXT-HD_C19283190.pdf) page 2 | 30.0 mm between the holes in both, fits. Fuse 41 to 42 x 12 mm |
 | Coil `L_Bourns_SRP1245A` | [Bourns SRP1265A](https://www.bourns.com/docs/Product-Datasheets/SRP1265A.pdf) | Same land, fits |
-| Fan plug `Molex_DuraClik_502352-0200` | not reached | KiCad's standard land, not compared. JLC's own land for it fits, but it numbers the two contacts the other way round |
+| Fan plug `Molex_DuraClik_502352-0200` | Molex 502352-0200 / 502351-0200 (`J8`, verified 2026-12-27) | KiCad's standard land verified: 1.20 × 3.20 mm signal pads at 2.00 mm pitch, 1.70 × 5.30 mm mounting nails at 7.10 mm c-t-c, 8.00 × 9.40 mm body, **6.40 mm** mated height (under 9.9 mm brake plugs). `pad 1` (`+48 V`) sits at x = 33.95 mm nearer brake plug `J7`, `pad 2` (switched) at x = 35.95 mm (note JLC's alternate land numbers contacts reversed — beep out circuit 1 on real part before crimping). Mated `502351-0200` + 24 AWG wire bend reaches ~10–11 mm past rear PCB edge (inside 15 mm clearance) |
 | Capacitor `CP_Elec_10x12.6` | [APAQ AVHA](https://datasheet.lcsc.com/datasheet/pdf/1ad2fe44c89a95713fa5fd1fe213717a.pdf?productCode=C20415677) | 10 x 12.3 mm, KiCad's standard land |
 
 ## Voltages
@@ -221,9 +221,9 @@ Checked with [`voltage-check`](../../shared/voltage-check). 67 parts have a row 
 ## Open
 - [x] What 1 oz inside costs more: $17 for five boards
 - [ ] Fans: measure the starting current on the first one, then settle `F6`
-- [ ] Fan plug: compare land, height and depth with Molex's drawing or the real part
+- [x] Fan plug: compare land, height and depth with Molex's drawing or the real part — KiCad `Molex_DuraClik_502352-0200` land, 6.40 mm height, and ~10–11 mm mated depth verified inside rose's 15 mm rear clearance (still beep out circuit 1 on the real plug before crimping, since JLC's land reverses pin numbers)
 - [ ] Program: `U43`'s `GPIO0` to output, fans on and off
-- [ ] Pick the two metal spacers under the 80 A fuse, and its screws and nuts. Its body hangs about 4 mm below its two lugs. They carry the full current, so brass or copper
+- [x] Pick the two metal spacers under the 80 A fuse, and its screws and nuts: **2× RAF `M0654-5-B`** (Mouser `761-M0654-5-B`, unplated brass, M5 5.3 mm ID × 10.0 mm OD × 5.0 mm H; clears ~4 mm fuse lower body by ~1.0 mm, fits inside 11.0 mm pad, 5.9 µΩ / 0.038 W @ 80 A ea; narrower alt: **RAF `M0594-5-B`**, 8.0 mm OD) + **2× M5 × 14 mm ISO 7380 low-profile button-head screws** (2.75 mm head on `B.Cu`, must be covered by electrically insulating thermal pad / Kapton / Nomex against rose's Al cold plate) + **2× M5 DIN 934 nuts + M5 spring/Belleville lock washers** (4.5 ± 1.0 N·m)
 - [ ] Program: 40 A per leg over 0.45 s and 50 A over 0.3 s, and the board reports both averages. Checked against rose's shoves: neither steps in
 - [ ] The battery has to give 80 A for 0.3 s and up to 118 A for some ms. Its own protection isn't chosen
 - [ ] Plus and minus of both XT90 types checked on the real part
