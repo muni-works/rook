@@ -13,11 +13,11 @@
 |---|---:|
 | Motors still to buy, cheapest shops (the RS06 is on back order there) | $3,609 |
 | The same motors from one shop that has the RS types in stock | $5,634 |
-| Everything else with a dollar price | $613 |
+| Everything else with a dollar price | $605 |
 | Priced in pounds | £103 |
 | Priced in euros | €42 |
 
-**So about $4,220 plus £103 and €42 is known. The big part is missing:** all milled metal, both batteries, the power board and the printed gripper parts need quotes. There's no honest total before that.
+**So about $4,214 plus £103 and €42 is known. The big part is missing:** all milled metal, both batteries, the power board and the printed gripper parts need quotes. There's no honest total before that.
 
 ## Already here
 
@@ -158,8 +158,7 @@ Lengths are the drawings'. **Buy none before the thread depths of the real motor
 
 | What | Number | Price |
 |---|---:|---|
-| Power board nerv, 5 bare, 2 of them assembled | 1 lot | quote needed. Single part prices with links: [ORDER.md](../electronics/nerv/ORDER.md) |
-| Board from 48 to 16.8 V for the head, in the chest | 1 | [$8.16](https://shop.rfid-life.com/products/500w-dc-dc-step-down-constant-voltage-constant-current-adjustable-power-module-dc12-95v-to-1-5-90v-high-power-18a-buck-converter), read 2026-12-25, the page also says out of stock |
+| Power board `nerv-pro` (Mini DNP BOM variant, 6-layer, 0 consigned parts, on-board `LM5013` 16.8 V head buck on `J2`, fits `112 × 105 × 38 mm` chest bay; Cam approved 2026-12-28, superseding 8-layer `nerv`, its 5 consigned parts, the `$8.16` external mini head buck, and the `J2` 48 V vs 16.8 V cross-plug hazard), 5 bare, 2 of them assembled | 1 lot | quote needed. Bare boards $113.30 + $17 (1 oz inside) at JLCPCB; Mini DNP BOM & part list: [nerv-pro/README.md](../electronics/nerv-pro/README.md#mini-dnp-bom-variant) |
 | Contact ring for the neck, contact strips for the grippers, small circuit boards | 1 + 2 | quote needed |
 | Spring pin, Mill-Max 0908-1 | 15 with a wire | quote needed, the only price found is years old |
 | Brake resistor, TE HCF80J4R7J, 4.7 ohm | 2 | [£41.41](https://www.enrgtech.co.uk/category/resistors/chassis-mount-resistors), search 2026-12-25: £82.82 |

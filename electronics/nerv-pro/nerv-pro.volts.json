@@ -444,16 +444,6 @@
    "fault": 105,
    "why": "gate supply, 12 to 14 V above the source"
   },
-  "HS_CSN": {
-   "high": 56,
-   "fault": 91,
-   "why": "12S pack 50.4 V, 56 V while braking; 90 V at most for microseconds when a dead short at a plug is cut (ngspice, approximate models, nerv/PEAKS.md); nerv pro stays lower, 80 V, see README.md",
-   "short": {
-    "seconds": 0.0001,
-    "lasting": 57,
-    "worst": "8.0SMDJ54CA at its full pulse current (92 A), highest tolerance, 87 V (Littelfuse); ngspice 2026-12-23, warm clamps"
-   }
-  },
   "HS_CSP": {
    "high": 56,
    "fault": 91,
@@ -2352,10 +2342,10 @@
   },
   {
    "a": "HS_ISCP",
-   "b": "HS_CSN",
+   "b": "HS_SNSN",
    "high": 0.1,
    "fault": 8,
-   "why": "both hang on RS1 through ohms; 542 A in 0.3 mohm is 0.16 V"
+   "why": "both hang on RS1/RS2; 542 A in 0.5 mohm is 0.27 V"
   },
   {
    "a": "BK1_BST",
@@ -2449,7 +2439,7 @@
    "why": "the bootstrap diode in the chip conducts"
   },
   {
-   "a": "HS_CSN",
+   "a": "HS_SNSN",
    "b": "HS_ISCP",
    "high": 0.1,
    "fault": 8,

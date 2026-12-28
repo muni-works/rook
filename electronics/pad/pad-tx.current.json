@@ -5,60 +5,70 @@
  "why": "0.28 mm drill with 20 um copper: <= 3.5 A/via (< 7 mW/via); >= 4 vias per transition so one bad via never matters",
  "paths": [
   {
-   "net": "VIN48",
+   "net": "VIN48_A",
    "from": [
-    "J1"
+    "J1A"
    ],
    "to": [
     "F1"
    ],
    "amps": 8,
-   "why": "Ch A 300 W input (~6.7 A nom, 8 A design)"
+   "why": "Ch A independent 300 W PSU input (~6.7 A nom, 8 A design)"
   },
   {
-   "net": "VIN48",
+   "net": "VIN48_A",
    "from": [
-    "J1"
+    "J1A"
+   ],
+   "to": [
+    "D1A"
+   ],
+   "amps": 10,
+   "why": "Ch A input TVS clamp"
+  },
+  {
+   "net": "VIN48_A",
+   "from": [
+    "J1A"
+   ],
+   "to": [
+    "C1A"
+   ],
+   "amps": 10,
+   "why": "Ch A input bulk cap"
+  },
+  {
+   "net": "VIN48_B",
+   "from": [
+    "J1B"
    ],
    "to": [
     "F2"
    ],
    "amps": 8,
-   "why": "Ch B 300 W input (~6.7 A nom, 8 A design)"
+   "why": "Ch B independent 300 W PSU input (~6.7 A nom, 8 A design)"
   },
   {
-   "net": "VIN48",
+   "net": "VIN48_B",
    "from": [
-    "J1"
+    "J1B"
    ],
    "to": [
-    "F1",
-    "F2"
-   ],
-   "amps": 15,
-   "why": "Combined dual-channel 600 W input (~13.4 A nom, 15 A design)"
-  },
-  {
-   "net": "VIN48",
-   "from": [
-    "J1"
-   ],
-   "to": [
-    "D1"
+    "D1B"
    ],
    "amps": 10,
-   "why": "Input TVS clamp"
+   "why": "Ch B input TVS clamp"
   },
   {
-   "net": "VIN48",
+   "net": "VIN48_B",
    "from": [
-    "J1"
+    "J1B"
    ],
    "to": [
-    "C1"
+    "C1B"
    ],
    "amps": 10,
-   "why": "Input bulk cap"
+   "why": "Ch B input bulk cap"
   },
   {
    "net": "A_VINF",
@@ -246,7 +256,7 @@
     "Q4"
    ],
    "to": [
-    "J1"
+    "J1A"
    ],
    "amps": 8
   },
@@ -257,7 +267,7 @@
     "Q8"
    ],
    "to": [
-    "J1"
+    "J1B"
    ],
    "amps": 8
   },
@@ -268,7 +278,7 @@
     "A_CB2"
    ],
    "to": [
-    "J1"
+    "J1A"
    ],
    "amps": 8
   },
@@ -279,18 +289,29 @@
     "B_CB2"
    ],
    "to": [
-    "J1"
+    "J1B"
    ],
    "amps": 8
   },
   {
    "net": "GND",
    "from": [
-    "C1",
-    "D1"
+    "C1A",
+    "D1A"
    ],
    "to": [
-    "J1"
+    "J1A"
+   ],
+   "amps": 10
+  },
+  {
+   "net": "GND",
+   "from": [
+    "C1B",
+    "D1B"
+   ],
+   "to": [
+    "J1B"
    ],
    "amps": 10
   }

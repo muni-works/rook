@@ -14,8 +14,11 @@
    "BK_SW",
    "VBK_OUT",
    "VCHG_SW",
+   "ID_SRC",
    "VCHG_OUT",
    "CHG_POS",
+   "U6_G",
+   "Q3_G",
    "AUX_SW",
    "AUX_BST",
    "HW_FAULT"
@@ -48,6 +51,7 @@
    "0805 capacitor",
    "1206 resistor",
    "SOD-323",
+   "SOD-123",
    "SOT-23",
    "SOT-23-6",
    "SOIC-8",
@@ -214,6 +218,24 @@
      -0.175,
      -0.75,
      0.175
+    ]
+   }
+  ],
+  "SOD-123": [
+   {
+    "box": [
+     1.375,
+     -0.31,
+     1.925,
+     0.31
+    ]
+   },
+   {
+    "box": [
+     -1.925,
+     -0.31,
+     -1.375,
+     0.31
     ]
    }
   ],
@@ -572,6 +594,14 @@
   },
   {
    "mpn": [
+    "BZT52C15-7-F"
+   ],
+   "footprint": "D_SOD-123",
+   "metal": "SOD-123",
+   "sheet": "Diodes BZT52C, p. 4"
+  },
+  {
+   "mpn": [
     "SBR10U100P5-13"
    ],
    "footprint": "D_PowerDI-5",
@@ -629,11 +659,12 @@
   {
    "mpn": [
     "LM4050AIM3-5.0/NOPB",
-    "2N7002,215"
+    "2N7002,215",
+    "DMN10H220L-7"
    ],
    "footprint": "SOT-23",
    "metal": "SOT-23",
-   "sheet": "TI DBZ0003A / Nexperia SOT23"
+   "sheet": "TI DBZ0003A / Nexperia SOT23 / Diodes SOT23"
   },
   {
    "mpn": [

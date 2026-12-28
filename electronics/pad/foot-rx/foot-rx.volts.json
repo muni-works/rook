@@ -146,6 +146,11 @@
    "fault": 5.1,
    "why": "3.3 V logic/ADC"
   },
+  "ID_SRC": {
+   "high": 58,
+   "fault": 66,
+   "why": "common-source node between back-to-back CSD19532Q5B Q3A/Q3B (0.7 V in fault, 42-50.4 V charging)"
+  },
   "ID_VS": {
    "high": 58,
    "fault": 66,
@@ -199,7 +204,12 @@
   "Q3_G": {
    "high": 70,
    "fault": 78,
-   "why": "high-side bootstrap/gate (bus + 12 V)"
+   "why": "high-side charge-pump gate drive for back-to-back Q3A/Q3B (bus + 12 V; pulled to RX_GND on HW_FAULT)"
+  },
+  "U6_G": {
+   "high": 70,
+   "fault": 78,
+   "why": "LM5050-1 GATE output before R34/D13 isolation network"
   },
   "RX_GND": {
    "high": 0,

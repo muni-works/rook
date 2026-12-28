@@ -1,10 +1,10 @@
-# nerv pro: the power board of rook full
+# nerv pro: the fleet power board (`rook full` and `rook mini`)
 
-**Full circuit, routed on 6 layers. Nothing is measured or ordered.** The mini keeps [`nerv`](../nerv) unchanged. Cam's yes to a bigger board: 2026-12-26.
+**Full circuit, routed on 6 layers. Nothing is measured or ordered.** Single fleet PCB SKU for both `rook full` and `rook mini` (Cam approved 2026-12-28; `rook mini` uses the [Mini DNP BOM variant](#mini-dnp-bom-variant), superseding the 8-layer [`nerv`](../nerv) spin). Cam's yes to the 6-layer board: 2026-12-26.
 
 ![Block diagram and board](plan.svg)
 
-- [`nerv-pro.loon`](nerv-pro.loon): the circuit, 517 parts, the placement and all copper.
+- [`nerv-pro.loon`](nerv-pro.loon): the circuit, 513 parts, the placement and all copper.
 - [`build.sh`](build.sh) exports it and runs all checks. [`drc.sh`](drc.sh) is its last step: KiCad's design rules with our own on top ([`nerv-pro.kicad_dru`](nerv-pro.kicad_dru)).
 - [`picture.ts`](picture.ts) writes `plan.svg`; the board in it is read from the Loon file.
 
@@ -19,6 +19,7 @@ Simulated walk with shoves ([`mini/walk/new-legs`](../../mini/walk/new-legs)), s
 - **What the plugs take:** the battery's XT90 45 A for good, at 85 C of warming ([Amass](https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf)). The leg's XT90(2+2) only 30 A for good and 60 A for one minute ([Amass](https://datasheet.lcsc.com/datasheet/pdf/a11713f8aff3715867398e4b36c74373.pdf?productCode=C3040694)). The leg's slow trip at 45.6 A is after 0.65 s, so it fits. Lasting current, 35 A in all and 20 A per leg, is watched by the program as on nerv.
 - Arms and waist take nerv's leg branch as it is: 17.9 A after 0.35 s, 52 A at once.
 - **Leg wire:** two 14 AWG silicone wires per pole. At the trip each carries 22.5 A, by scaling about as warm as the mini's 16 AWG at 16 A.
+- **Breaker `CS-` symmetry fix (2026-12-28):** `U2` pin 17 (`CS-`) connects directly to `HS_SNSN` (`0 Ω`, matching `U11..U15` and TI `SLUSEE5E` Sec. 9.2). The earlier unbalanced `10 Ω` `R107` (+ `C36`/`C37`/`C39`) filter on `CS-` caused `U2`'s `~183 µA` `CS-` input bias current to drop `~1.83 mV` across `0.5 mΩ`, shifting the `50.1 A` slow trip down by `-3.6 A` (`~43 A` worst case, colliding with `37–43 A` shove peaks) and biasing `HS_IMON` by `+3.6 A`. Removing `R107`/`C36`/`C37`/`C39` restores `0.00 mV` sense offset, exact `50.1 A` nominal slow trip, and unbiased `HS_IMON` telemetry.
 
 ## Standing on one leg with a bent knee
 By hand from the joint torques of rook full, trunk level, +-30 %. The leg's slow trip is at 45.6 A.
@@ -45,7 +46,7 @@ By hand from the joint torques of rook full, trunk level, +-30 %. The leg's slow
 | Capacitors against the peak | 3 before the breaker | 4 before it, 2 behind it |
 | Leg branches | 1 + 1 transistors, 2 mOhm, XT30 | 2 + 2, 1 mOhm, XT90 with CAN pins |
 | Arms, waist | 2 branches | 3, same circuit |
-| Brake | 1 channel | nerv's channel twice, one resistor each |
+| Brake | 1 channel | nerv's channel twice, 2 × TE HCF80J4R7J (4.7 Ω) in parallel per channel (2.35 Ω / ch, 4 resistors on full; 1 ch / 2 resistors on mini) |
 | CAN | 4 buses | 5 |
 | Head | 48 V out, bought module | 16.8 V made on the board |
 | Start | pulse through resistors, one per branch | one charger for all |
@@ -116,7 +117,7 @@ One plug (`J8`, "FANS") for both fans of rook full, on or off together. Cam's ye
 
 ## Room and heat
 **110 x 100 mm, flat on top of the battery** (rose), 31 mm high in all. Tall parts and plugs down, transistors and small parts up towards rose's aluminium plate.
-- **All 517 parts fit without overlap** in KiCad. It's tight: about three quarters of the front is taken.
+- **All 513 parts fit without overlap** in KiCad. It's tight: about three quarters of the front is taken.
 - **The back isn't flat:** the transistors are 2.3 mm high. The plate needs a soft heat pad over them, about 3 mm more height.
 - **Cables, 25 mm free left and right: the XT90 fits.** Plugged in it reaches 13.5 mm past the board's plug ([Amass](https://www.china-amass.net/uploads/XT90PW-M-SPEC.pdf)), which leaves 11 mm for the bend of two 14 AWG. Shrink tube instead of Amass' rear cover, the cover takes 5 mm more.
 - **Arm wire, planned:** two pairs of 20 AWG side by side, same length, joined at both ends (lymb). At 17.9 A for good about 70 C over the air, calculated. Not drawn yet.
@@ -212,6 +213,19 @@ Compared on 2026-12-26 by the drawer. The coordinator looked at both plugs too a
 | Coil `L_Bourns_SRP1245A` | [Bourns SRP1265A](https://www.bourns.com/docs/Product-Datasheets/SRP1265A.pdf) | Same land, fits |
 | Fan plug `Molex_DuraClik_502352-0200` | Molex 502352-0200 / 502351-0200 (`J8`, verified 2026-12-27) | KiCad's standard land verified: 1.20 × 3.20 mm signal pads at 2.00 mm pitch, 1.70 × 5.30 mm mounting nails at 7.10 mm c-t-c, 8.00 × 9.40 mm body, **6.40 mm** mated height (under 9.9 mm brake plugs). `pad 1` (`+48 V`) sits at x = 33.95 mm nearer brake plug `J7`, `pad 2` (switched) at x = 35.95 mm (note JLC's alternate land numbers contacts reversed — beep out circuit 1 on real part before crimping). Mated `502351-0200` + 24 AWG wire bend reaches ~10–11 mm past rear PCB edge (inside 15 mm clearance) |
 | Capacitor `CP_Elec_10x12.6` | [APAQ AVHA](https://datasheet.lcsc.com/datasheet/pdf/1ad2fe44c89a95713fa5fd1fe213717a.pdf?productCode=C20415677) | 10 x 12.3 mm, KiCad's standard land |
+
+## Mini DNP BOM variant
+Approved 2026-12-28 for `rook mini`. One bare 6-layer `nerv-pro` PCB (`110 × 100 × 31 mm`, 0 consigned parts) serves both `rook full` and `rook mini`. It fits inside `rook mini`'s `112 × 105 × 38 mm` chest bay and supersedes the 8-layer `nerv` spin, its 5 consigned overseas parts, the `$8.16` external mini 48 V → 16.8 V head buck, and the `J2` 48 V vs 16.8 V cross-plug hazard (both robots now carry `16.8 V` on `J2`).
+
+| Block | `rook full` (full BOM) | `rook mini` (Mini DNP BOM variant) |
+|---|---|---|
+| **Main battery fuse (`F1`)** | 80 A 58 V MIDI (`0498080.J`) | **40 A 58 V MIDI** (e.g. Littelfuse `0498040` / OptiFuse `MIDA-40A`) |
+| **Main breaker (`U2`, `RS1`/`RS2`)** | `RS1` ‖ `RS2` (`0.5 mΩ`), `R4 = 47.5k` (50.1 A slow), `R3 = 4.64k` (160 A inst), `R5 = 4.99k`; 3 FETs (`Q2`/`Q3`/`Q71`), 2 polarity FETs (`Q1`/`Q72`) | Populate `RS1` (`1 mΩ`) only (`RS2` DNP), **`R4 = 33.2k` (35.8 A slow)**, **`R3 = 4.64k` (79.6 A inst)**, **`R5 = 2.49k`** (`22.4 mV/A`); optional DNP `Q71`/`R186` & `Q72`/`R188` |
+| **Leg branches (`P1`, `P2`)** | `1 mΩ` shunts (`RS11`/`RS12`), 2+2 parallel FETs, 2 freewheel diodes/leg, `45.6 A` slow / `139 A` inst | **DNP parallel leg FETs & extra diodes** (`Q51`, `Q61`, `Q52`, `Q62`, `R335`, `R336`, `R435`, `R436`, `D61`, `D62`); stuff **`2 mΩ`** (`WSK25122L000FEA`) on `RS11`/`RS12` with **`RIWRN = 33.2k` (17.9 A slow)**, **`RISCP = 6.19k` (52 A inst)**, **`RIMON = 4.99k`**, `CTMR = 22 µF`, `RLATCH = 100k` |
+| **Port 5 (waist) & 5th CAN bus** | Populated (`U15`, `J15`, `U35`, `U38`, `U43`, `U44`, `Y5`) | **DNP** entire Port 5 (`RS15`, `Q15`, `Q25`, `Q35`, `Q45`, `U15`, `U35`, `U38`, `J15`, `D15`, `D25`, `D35`, `D55`, `R600..R634`, `C600..C607`) and 5th CAN bus (`U43`, `U44`, `Y5`, `CY5A`, `CY5B`, `C107`–`C109`, `R213`) |
+| **2nd brake channel (`J7`)** | Populated (2 channels, 4 × 4.7 Ω brake resistors total) | **DNP** (`F5`, `J7`, `Q18`, `D6`, `R193`–`R203`, `R214`–`R215`, `Q19`, `D7`, `C154`–`C156`, `C165`, `U41`, `U42`; keeps 1 brake channel on `J5` with 2 × 4.7 Ω resistors) |
+| **Thigh fan channel (`J8`)** | Populated | **DNP** (`F6`, `J8`, `R110`–`R112`, `C80`, `D56`, `Q46`) |
+| **Head supply (`U40`, `J2`) & pre-charger (`U39`)** | Populated (`16.8 V` on `J2`, LM5013 current-source pre-charger) | **Populated unchanged** (replaces mini's external `$8.16` buck and 14 pulse resistors) |
 
 ## Voltages
 Checked with [`voltage-check`](../../shared/voltage-check). 67 parts have a row over their rating, all of a kind known from nerv ([STATUS.md](../nerv/STATUS.md)): 48 V or 5 V on small pins after a chip or transistor has already failed, and clamps or Zeners that conduct on purpose. The reasons don't depend on the current, so they hold at 160 A too.

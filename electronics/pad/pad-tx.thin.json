@@ -2,7 +2,8 @@
  "by": "pad-tx, 2026-12-27",
  "wide": 1,
  "nets": [
-  "VIN48",
+  "VIN48_A",
+  "VIN48_B",
   "A_VINF",
   "A_VBUS",
   "A_SWA",
@@ -20,10 +21,14 @@
   {
    "net": "GND",
    "parts": [
-    "J1",
-    "D1",
-    "C1",
-    "C2",
+    "J1A",
+    "J1B",
+    "D1A",
+    "D1B",
+    "C1A",
+    "C1B",
+    "C2A",
+    "C2B",
     "A_CB1",
     "A_CB2",
     "A_CD1",
@@ -42,11 +47,18 @@
  ],
  "thin": [
   {
-   "net": "VIN48",
+   "net": "VIN48_A",
    "pads": [
-    "F3.1"
+    "D_AUX_A.2"
    ],
-   "why": "1 A auxiliary buck input fuse (< 150 mA)"
+   "why": "Ch A auxiliary housekeeping diode-OR anode (< 150 mA)"
+  },
+  {
+   "net": "VIN48_B",
+   "pads": [
+    "D_AUX_B.2"
+   ],
+   "why": "Ch B auxiliary housekeeping diode-OR anode (< 150 mA)"
   },
   {
    "net": "A_SWA",
