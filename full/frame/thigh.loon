@@ -6,8 +6,8 @@
 ; PARTS  thigh-tube   2x  stock tube 3.5 x 1/8 inch, 6061-T6, 163.3 long, sawn straight
 ;        thigh-head   2x  milled 7075. Hub in the sideways joint's bearing, goes down in front of the sideways motor, plugs into the thigh tube
 ;        fork-block   2x  milled 7075, plugs into the thigh tube's lower end, side plates left and right
-;        fork-plate   4x  7075 sheet, 1/8 inch, laser cut
-;        knee-disc    4x  6061, turned, between a motor's output and the side plate
+;        fork-plate   2x out, 2x in (mirrored: fork-plate-out, fork-plate-in), 7075 sheet, 1/8 inch (3.175 mm), laser cut
+;        knee-disc    4x  7075-T6 sheet, 4.0 thick, flat laser cut (nested with shin-sheet/knee-plate, zero lathe work), between a motor's output and the side plate
 ;        SCREWS, class 12.9, thread glue: tube to head and to block 8x M5x8 countersunk each. Side plate to block 5x M4x12 countersunk. Side plate and disc to the motor 6x M5x12 countersunk, 4.8 of 6.5 in the motor. The middle one of each three stays empty, the heads would touch
 ;        fan-holder   2x  TPU, printed. Pressed into the thigh tube, no hole in the tube. Holds a 60 x 60 x 25 fan with four fan screws, cables pass in the slots left and right
 ;        fan-foam     2x  soft foam 20 thick, cut flat, slit once. Glued round the thigh tube, closes the gap to the cover so the air can't run in a circle
@@ -96,3 +96,4 @@
   [difference [cz [- R_T 0.25] 600.0 640.0]]
   [difference [bx -70.0 -0.5 600.0 -40.0 0.5 640.0]]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4]
+[root thigh-tube "al"] [root thigh-head "al"] [root fork-block "al"] [root fork-plate-out "al"] [root fork-plate-in "al"] [root knee-disc-out "al"] [root knee-disc-in "al"] [root fan-holder "al"] [root fan-foam "al"]

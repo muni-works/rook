@@ -2,7 +2,7 @@
 ;
 ; waist.loon -- rook full, waist joint: turns on the pelvis, leans on a cross joint. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
-; PARTS  waist-saddle  2x  7075, milled. Sits on the pelvis tube, in front and mirrored behind. 5x M5 from inside the tube, their countersinks are drawn there, hip.loon
+; PARTS  waist-saddle  2x  7075, milled (100% symmetric: rear is front rotated 180 deg Z). Sits on the pelvis tube, 5x M5 from inside the tube, their countersinks are drawn there, hip.loon
 ;        waist-cage    1x  7075, turned, then milled. Holds the RS03's front and the bearing, two fingers go down between the motor's lugs to the saddles
 ;        waist-keeper  1x  stainless sheet 1.5, laser cut. Holds the bearing down, 8x M2.5
 ;        waist-hub     1x  7075, turned, then milled. Sits in the bearing, its two ears carry the cross at the sides, two horns in front carry the rods' lower joints
@@ -57,7 +57,7 @@
   [difference [ky 0.0 Z_P T_O -40.0 40.0 128]]
   [difference [fold-u [map [fn [p] [translate 0.0 [nth p 1] Z_P [rotate 0.0 [nth p 0] 0.0 [translate 0.0 0.0 60.0 [cylinder-n 2.1 [if [< [nth p 0] 40.0] 14.0 30.0] 24]]]]] tube-spots]]]
   [difference [fold-u [map [fn [p] [kx [nth p 0] [nth p 1] 2.1 30.0 60.0 24]] finger-spots]]]]]
-[let waist-saddle-rear [mirror 0.0 0.0 0.0 1.0 0.0 0.0 waist-saddle-front]]
+[let waist-saddle-rear [rotate 0.0 0.0 180.0 waist-saddle-front]]
 
 ; ---- cage
 ; two fingers. Between the motor's lugs 30 wide; outside them they get wider toward the top

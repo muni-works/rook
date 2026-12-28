@@ -4,7 +4,7 @@
 ;
 ; PARTS  lean-plate      2x  left and mirrored, 7075 plate 6, laser cut. Hold the lean motors by their rear rings, yoke below and beam on top between them
 ;        chest-beam      1x  7075 bar. Between the lean plates' top edges, the floor is screwed down on it
-;        chest-floor     1x  7075 sheet 3, laser cut. The battery stands on it
+;        chest-floor     1x  7075 sheet 3, laser cut. The battery stands on it; integral side heatsink wings carry the 4x aluminum-housed brake resistors directly (8x M4 through-holes, 39.7 x 21.4 mm pattern each side, back-to-back pair per side)
 ;        chest-crossbar  2x  7075 bar 10 x 23. Bolted across the beam's ends, 4x M4 and 2 pins each: they carry the sideways load. The same in front and behind, turned round. Under the floor's front and back edge, front and back sheet are screwed on
 ;        chest-front     1x  7075 sheet 3, laser cut
 ;        chest-back      1x  7075 sheet 3, laser cut
@@ -14,8 +14,6 @@
 ;        tie-back        2x  left and mirrored. The same to the back sheet, on shoulder-back, two long M4 go through both
 ;        neck-riser      1x  6061, turned. On nerv pro's plate, carries the head's lock (arm-chest-lathe, 6x M4 on a 24 circle)
 ;        plug-holder     1x  5052-H32 sheet 2, laser cut, one bend, inside radius 2. On nerv pro's plate, two M3x5 from above. Carries the charging plug, XT60E-F, two M3 from behind the cap
-;        resistor-plate  2x  6061 sheet 2, laser cut. Outside the brake resistors, on the rail and on two blocks under the floor
-;        resistor-block  4x  6061 bar 10 x 9
 ;        shoulder-plate  2x  left and mirrored, 7075 plate 6, laser cut, countersunk. Carry the shoulder motors
 ;        shoulder-front  2x  7075 plate, cut as an outline, drilled. Shoulder plate to front sheet, the same left and right
 ;        shoulder-back   2x  the same to the back sheet, with a notch for the arm's wires
@@ -84,11 +82,13 @@
 [let chest-crossbar-front [crossbar [- X_F 9.95]]] [let chest-crossbar-back [crossbar [+ X_B 0.05]]]
 [let sink [fn [x y] [translate x y [- [+ Z_D 3.0] 2.1] [cone 1.9 5.0 3.1]]]]   ; M4 countersunk from above, 8 across at the face
 [let sink5 [fn [x y] [translate x y [- [+ Z_D 3.0] 2.7] [cone 2.6 5.7 3.1]]]]
-[let tab-x #[-57.0 37.0]]                               ; tabs for the resistor blocks
-[let Y_T 69.5]
-[let floor-spots [concat [map [fn [y] #[[- X_F bar-in] y]] bar-y] [concat [map [fn [y] #[[+ X_B bar-in] y]] bar-y] [flatten [map [fn [x] #[#[x [- 0.0 Y_T]] #[x Y_T]]] tab-x]]]]]
-[let chest-floor [pipe [fold-u [concat #[[bx [+ X_B 0.05] -62.0 Z_D [- X_F 0.05] 62.0 [+ Z_D 3.0]]] [map [fn [x] [bx [- x 6.0] -78.0 Z_D [+ x 6.0] 78.0 [+ Z_D 3.0]]] tab-x]]]
+; integral side heatsink wings on chest-floor carry the 4x aluminum-housed brake resistors directly (2 per side, top & bottom, 39.7 x 21.4 mm M4 pattern centered at x -10, |y| 77.5)
+[let floor-spots [concat [map [fn [y] #[[- X_F bar-in] y]] bar-y] [map [fn [y] #[[+ X_B bar-in] y]] bar-y]]]
+[let res-spots #[#[-29.85 66.8] #[9.85 66.8] #[-29.85 88.2] #[9.85 88.2] #[-29.85 -66.8] #[9.85 -66.8] #[-29.85 -88.2] #[9.85 -88.2]]]
+[let floor-outline #[#[[+ X_B 0.05] -62.0] #[-38.0 -62.0] #[-38.0 -93.0] #[18.0 -93.0] #[18.0 -62.0] #[[- X_F 0.05] -62.0] #[[- X_F 0.05] 62.0] #[18.0 62.0] #[18.0 93.0] #[-38.0 93.0] #[-38.0 62.0] #[[+ X_B 0.05] 62.0]]]
+[let chest-floor [pipe [ext-z floor-outline Z_D [+ Z_D 3.0]]
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 1250.0 1270.0]] floor-spots]]]
+  [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 2.25 1250.0 1270.0]] res-spots]]]
   [holes [fold-u [map [fn [x] [hz x 0.0 2.75 1250.0 1270.0]] top-spots]]]
   [holes [fold-u [map [fn [x] [sink5 x 0.0]] top-spots]]]
   [holes [fold-u [map [fn [p] [sink [nth p 0] [nth p 1]]] floor-spots]]]]]
@@ -134,19 +134,11 @@
 [let chest-front [sheet front-half X_F [concat sheet-front-spots tie-front-spots]]]
 [let chest-back [sheet back-half [- X_B 3.0] sheet-back-spots]]
 
-; ---- rails, resistor plates
-[let rail-res #[-30.0 10.0]] [let rail-pack #[-64.0 46.0]]                 ; resistor plate's and battery's screws
+; ---- battery rails (resistor-plate, resistor-block, and 6.5 mm spacers deleted: brake resistors bolt straight to chest-floor 3 mm 7075 heatsink wings)
+[let rail-pack #[-64.0 46.0]]                           ; battery's screws
 [let chest-rail-left [pipe [bx [+ X_B 0.05] 63.5 1393.0 [- X_F 0.05] 72.9 1405.0]
   [holes [kx 68.2 1399.0 1.65 -90.0 -72.0 24]] [holes [kx 68.2 1399.0 1.65 55.0 75.0 24]]
-  [holes [fold-u [map [fn [x] [ky x 1399.0 1.65 60.0 80.0 24]] rail-res]]]
   [holes [fold-u [map [fn [x] [ky x 1399.0 2.25 60.0 80.0 24]] rail-pack]]]]]
-[let resistor-block-at [fn [x] [pipe [bx [- x 4.95] 65.0 1247.5 [+ x 4.95] 79.45 [- Z_D 0.05]]
-  [holes [hz x Y_T 1.65 1240.0 1270.0]] [holes [ky x 1252.0 1.65 74.0 85.0 24]]]]]
-[let resistor-block-front [resistor-block-at 37.0]] [let resistor-block-back [resistor-block-at -57.0]]
-[let resistor-plate-left [pipe [bx -62.0 79.5 1247.5 42.0 81.5 1404.0]
-  [holes [bx -52.0 70.0 1262.0 32.0 90.0 1308.0]] [holes [bx -52.0 70.0 1328.0 32.0 90.0 1384.0]]     ; windows, a rim of 10 stays round each resistor
-  [holes [fold-u [map [fn [x] [ky x 1399.0 2.25 70.0 90.0 24]] rail-res]]]                               ; spacers 6.5 long to the rail
-  [holes [fold-u [map [fn [x] [ky x 1252.0 2.25 70.0 90.0 24]] tab-x]]]]]
 
 ; ---- nerv pro's plate, its ties, the neck's riser. Neck in the middle, x 0
 [let tie-front [pipe [ext-y #[#[67.95 1426.0] #[67.95 1474.0] #[37.0 1520.95] #[22.0 1520.95] #[22.0 1512.0] #[32.5 1512.0] #[61.5 1468.0] #[61.5 1426.0]] 63.5 73.5]
@@ -172,3 +164,5 @@
   [holes [translate 0.0 0.0 1520.0 [cylinder-n 22.0 28.5 96]]]
   [holes [fold-u [map [fn [p] [hz [nth p 0] [nth p 1] 1.65 1520.0 1536.0]] riser-spots]]]
   [holes [fold-u [map [fn [k] [let a [* D2R [* 60.0 k]] [hz [* 12.0 [cos a]] [* 12.0 [sin a]] 1.65 1540.0 1560.0]]] [range 0 6]]]]]]
+[material "al" 0.80 0.82 0.85 0.9 0.4]
+[root lean-plate-left "al"] [root lean-plate-right "al"] [root chest-beam "al"] [root chest-crossbar-front "al"] [root chest-crossbar-back "al"] [root chest-floor "al"] [root chest-front "al"] [root chest-back "al"] [root chest-rail-left "al"] [root shoulder-front "al"] [root shoulder-back "al"] [root shoulder-plate-left "al"] [root shoulder-plate-right "al"] [root tie-front "al"] [root tie-back "al"] [root tie-back-right "al"] [root nerv-plate "al"] [root plug-holder "al"] [root neck-riser "al"]

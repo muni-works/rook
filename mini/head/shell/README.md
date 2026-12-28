@@ -125,7 +125,7 @@ Cut at the seam. **On: front half first,** its two screws from below. Then the r
   - Each goes into a plain M3 nut in the arm, with a washer under it: 9 across in front, 7 behind.
 - Two screws alone don't do it: the rear half would hang on pegs with play, and 0.03 there is 0.2 at the top of the seam.
 - **The rear recesses open straight down,** so water runs out.
-- **Two pegs on the arms** sit in sockets at the back of the rear half, 0.3 of air.
+- ~~**Two pegs on the arms** sit in sockets at the back of the rear half, 0.3 of air.~~ *Deleted 2026-12-28 (`mini/head/neck/peg.loon`, `peg.stl` removed): whole-head FEA below proved the pegs never touch in any load case.*
 - **Tongue and slot** along six stretches of the seam (10–25, 42–65, 115–134, 155–169, 186–214 and 326–345 degrees, seen from the front about y 0, z 92, 0 is the robot's left). The front half's tongue reaches 4 into the rear half and is held from both sides, 0.15 of air in the drawing. Tongue 0.9 to 2.1 thick, as board and frame allow. Between the stretches the halves only butt.
 - `joint.rs` measures the room at every 3 degrees and writes the outlines (`joint.loon`):
 
@@ -202,7 +202,7 @@ The exported shell, arms, screws and hooks, down to the turn motor. 29 pushes, e
 - **Play in these figures: none.** 100 N opens it a bit more than twice as far as 50, so all of it is bending. The old round catch had 2.0 at 50 N, about 1.4 of that was play.
 - **Bottom ends of the seam, beside the neck:** a push on the crown opens them more, 0.48 at 50 N from the side, 0.90 at 100 N at a slant from behind. No tongue fits there, the neck and the screws need the room.
 - **It closes again by itself,** both hooks stay in: highest stress 32 MPa in the front half beside its left screw, 17 in the rear half, 22 in the arms, 115 in a screw. PA12 breaks at about 45, warm at about 31 by estimate, so **100 N on a warm head has no reserve beside that screw.** At 50 N 16 MPa.
-- **The two pegs at the back never touch** in any of these pushes; left out, two of the worst come out the same.
+- **The two pegs at the back never touch** in any of these pushes; left out, two of the worst come out the same. *(Both steel pegs `mini/head/neck/peg.loon` / `peg.stl` were deleted on 2026-12-28 based on this result.)*
 - Four screws also bend the computer's board less: its four posts move 0.18 to 0.30 against each other at 50 N, before 0.23 to 0.49.
 
 ## Older: push along the seam with the shell's points held still (`seam_push.rs`)
