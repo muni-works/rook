@@ -26,11 +26,12 @@
 [let level [fn [i] [let t [nth T i]] [difference [steps [+ 68.4 t] [- 54.8 t]] [intersection [slope t] [intersection [round-top [nth TOPS i]] [skin-of [nth SKINS i]]]]]]]
 [let soft [fold-u [map level #[6 5 4 3 2 1 0]]]]
 ; hollow: the walls beside and under the steps stay 1.8, the knee tube's ends stick out through them
-[let hollow [union [ky 64.7 -70.0 70.0] [difference [steps 70.22 53.02] [intersection [round-top TOP7] [skin-of SHIN-IN]]]]]
+; outside the 90 mm upper gel zone (|y| > 46.5), bore 63.95 keeps >= 0.9 mm wall at the rear knee band and 0.45 air to the 63.5 tube
+[let hollow [union [union [ky 64.7 -46.5 46.5] [ky 63.95 -70.0 70.0]] [difference [steps 70.22 53.02] [intersection [round-top TOP7] [skin-of SHIN-IN]]]]]
 ; groove for the bead of the soft sleeve (sleeve.loon), 0.6 deep, 4 to 8 above the lower edge
 [let groove [intersection [skin-of SHIN-120] [slab #[#[-90.0 84.7] #[90.0 138.7] #[90.0 143.3] #[-90.0 89.3]] -80.0 80.0]]]
 ; beside the ankle rods the wall is 1.2: at least 1 of air over the foot's whole range
-[let rod-room [intersection [skin-of SHIN-120] [union [bx -38.0 -10.0 20.0 90.0 104.0 340.0] [bx -38.0 -10.0 -90.0 -20.0 104.0 250.0]]]]
+[let rod-room [intersection [skin-of SHIN-120] [union [bx -38.0 -10.0 20.0 90.0 90.0 340.0] [bx -38.0 -10.0 -90.0 -20.0 90.0 250.0]]]]
 ; the wires come out of the knee tube's notch at 329 degrees, 0 is forward, 270 down. Both sides, 12 wide, behind the thigh's disc at every bend
 [let wire-way [both [fn [s] [translate 0.0 0.0 K [rotate 0.0 31.0 0.0 [scale 1.0 s 1.0 [bx 58.0 65.6 50.3 56.0 -6.0 6.0]]]]]]]
 [let wall [difference [union wire-way [union rod-room [union groove hollow]]] soft]]
@@ -50,13 +51,20 @@
 ; beside the wings
 [let stop [fn [s] [scale 1.0 s 1.0 [intersection [bx -30.0 30.0 50.25 53.5 370.0 400.0] [difference [ky 65.0 40.0 60.0] [ky 69.0 40.0 60.0]]]]]]
 ; the wings pass here when the shell goes on: no step on this side, only the wall, its edge 0.5 further back
-[let pass [union [intersection [ky 68.95 -90.0 -49.0] [bx -52.2 52.2 -90.0 -49.0 360.0 420.0]] [intersection T16 [intersection [ky 70.3 -90.0 -49.9] [bx -63.1 63.1 -90.0 -49.0 360.0 440.0]]]]]
-[pub let shell [difference [union pass [post 1.25 -45.0 -14.6]] [union [intersection [outer 0.1] wall] [intersection [outer 0.1] [union [union ribs [stop 1.0]] [intersection T16 [union rests [union [post 3.7 -28.9 -13.0] [fin -28.9 -13.0]]]]]]]]]
+; also blunt the shell's hidden inner seam feather at x 41..45.2 where the diagonal line grazes SHIN-IN
+[let shell-blunt [intersection [bx 40.0 45.3 -60.0 -45.0 368.0 398.0] [inner -0.9]]]
+[let pass [union [intersection [ky 68.95 -90.0 -49.0] [bx -52.2 52.2 -90.0 -49.0 360.0 420.0]] [intersection T16 [intersection [ky 70.3 -90.0 -49.9] [bx -54.0 54.0 -90.0 -49.0 360.0 412.0]]]]]
+[pub let shell [difference [union [union pass shell-blunt] [post 1.25 -45.0 -14.6]] [union [intersection [outer 0.1] wall] [intersection [outer 0.1] [union [union ribs [stop 1.0]] [intersection T16 [union rests [union [post 3.7 -28.9 -13.0] [fin -28.9 -13.0]]]]]]]]]
 ; ---- lid
-[let tongue [fold-u [map [fn [p] [let t [nth p 0]] [union [slab t -29.3 -26.0] [intersection T16 [translate [nth p 1] 0.0 0.13 [slab t -33.0 -29.2]]]]] #[#[SHIN-F -0.03] #[SHIN-F2 -0.03] #[SHIN-R 0.03]]]]]
-; hooks: up behind the shell's edge beside the curve
-[let where [fn [y0 y1] [union [bx 38.0 80.0 y0 y1 340.0 390.0] [bx -80.0 -42.0 y0 y1 340.0 390.0]]]]
-[let hooks [intersection [difference [skin-of SHIN-T53] [skin-of SHIN-T39]] [intersection [where -51.0 -36.0] [inner -1.8]]]]
-[let hookfeet [intersection [difference [skin-of SHIN-T53] T16] [intersection [where -51.03 -36.03] [difference [inner 5.0] [inner 0.2]]]]]
-[pub let lid [difference [union [post 1.7 -80.0 -20.0] [post 3.3 -80.0 -31.6]] [union [union tongue [union hooks hookfeet]] [intersection [inner 0.1] [union wall [union [stop -1.0] [intersection T16 [union [post 4.4 -60.0 -29.1] [fin -60.0 -29.1]]]]]]]]]
+; anchor tongue roots cleanly without a 0.05 mm step so zero flakes form
+[let tongue [fold-u [map [fn [t] [union [slab t -29.3 -26.0] [intersection T16 [slab t -33.0 -29.1]]]] #[SHIN-F SHIN-F2 SHIN-R]]]]
+; hooks: up behind the shell's edge beside the curve, ended cleanly in z so no thin triangular tips form
+[let where-h [union [bx 38.0 80.0 -60.0 -25.0 344.0 368.0] [bx -80.0 -42.0 -60.0 -25.0 354.0 378.0]]]
+[let where-f [union [bx 38.0 80.0 -60.0 -25.0 344.5 367.5] [bx -80.0 -42.0 -60.0 -25.0 354.5 377.5]]]
+[let hooks [intersection [difference [skin-of SHIN-T53] [skin-of SHIN-T39]] [intersection where-h [inner -1.8]]]]
+[let hookfeet [intersection [difference [skin-of SHIN-T53] T16] [intersection where-f [difference [inner 5.0] [inner 0.2]]]]]
+; blunt the lid's knee-step wedge (y -55.5..-52.5, r < 68.5) and front feather tip (x > 45.2)
+[let lid-wall [difference [union [ky 68.5 -55.5 -52.5] [bx 45.2 52.0 -65.0 -47.0 372.0 402.0]] [intersection [inner 0.1] wall]]]
+[let stop-lid [scale 1.0 -1.0 1.0 [intersection [bx -30.0 12.0 50.25 53.5 370.0 400.0] [difference [ky 65.0 40.0 60.0] [ky 69.0 40.0 60.0]]]]]
+[pub let lid [difference [union [post 1.7 -80.0 -20.0] [post 3.3 -80.0 -31.6]] [union [union tongue [union hooks hookfeet]] [union lid-wall [intersection [inner 0.1] [union stop-lid [intersection T16 [union [post 4.4 -60.0 -29.1] [fin -60.0 -29.1]]]]]]]]]
 [root shell "print"] [root [translate 0.0 -40.0 0.0 lid] "print"]

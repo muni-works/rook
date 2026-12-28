@@ -48,17 +48,17 @@
 [let fore [difference [union fore-in fore-open] [soft [fn [i] [cut-y [nth OWN6 i]]]]]]
 [let fposts [fn [r y0 y1] [intersection T16S [both [fn [s] [union [rod [* s 27.5] -401.0 r y0 y1] [scale s 1.0 1.0 [bx 27.5 50.0 y0 y1 -402.5 -399.5]]]]]]]]
 [let fholes [fn [r y0 y1] [both [fn [s] [rod [* s 27.5] -401.0 r y0 y1]]]]]
-[pub let fore-shell [difference [fholes 1.25 -30.0 -11.5] [union [intersection shellside fore] [fposts 4.2 -21.9 -10.0]]]]
+[pub let fore-shell [difference [fholes 1.25 -30.0 -11.5] [intersection shellside [union fore [fposts 4.2 -23.0 -10.0]]]]]
 ; one pad on a2, beside the wires: they lie flat in this 3.4 slot on the other half
 [let fpads [intersection T16S [bx 20.0 23.5 -40.0 -30.85 -430.0 -418.0]]]
-[pub let fore-lid [difference [union [fholes 1.7 -60.0 -15.0] [fholes 3.3 -60.0 -26.2]] [union [intersection lidside fore] [union fpads [intersection lidside [fposts 4.6 -40.0 -22.1]]]]]]
+[pub let fore-lid [difference [union [fholes 1.7 -60.0 -15.0] [fholes 3.3 -60.0 -26.2]] [intersection lidside [union fore [union fpads [fposts 4.6 -40.0 -21.0]]]]]]
 
 ; ---- middle ----
 [let mid-in [intersection IN [intersection [cut-y [nth OTH6 7]] [cut-x [nth OWN7 7]]]]]
 ; rooms cut from inside stop 1.25 under the second joint's cut and the skin (IN12), between two of the soft edge's steps
 [let UNDER7 [cut-x [nth OWN7 8]]]
 ; open toward the first joint: a rim of 5 stays all round. Behind the cheek for a3, at the corners for a3 and the wires. On the 1.6 skin, not the 1.8 of the hollow, and moved 0.03 where a3's room below has the same limits: bodies that share a surface take minutes to cut, or leave gaps
-[let mid-open6 #[[intersection IN5 [c6 37.0 -60.0 27.5]] [intersection T16S [c6 31.2 25.0 27.7]] [translate 0.02 0.0 0.03 [intersection T16S [intersection UNDER7 [union [bx -23.6 19.0 13.0 31.2 -475.0 -441.0] [bx -31.0 -5.0 -38.0 -29.3 -475.0 -442.0]]]]]]]
+[let mid-open6 #[[intersection IN5 [c6 37.0 -60.0 27.5]] [intersection T16S [c6 31.2 25.0 27.7]] [translate 0.02 0.04 0.03 [intersection T16S [intersection UNDER7 [union [bx -23.6 19.0 13.0 31.2 -475.0 -441.0] [bx -31.0 -5.0 -38.0 -29.3 -475.0 -442.0]]]]]]]
 ; the second motor's front end. At the rear the knuckle is an open ring, the hand's cheek lies flat over it: in between the wires swing with the palm. They come in at the top on the body's side, through the ring and leave with the hand, 77 degrees to each side
 [let wire-out [intersection [sec7 193.0 347.0] [c7 36.0 -33.7 -30.9]]]
 [let loc [fn [b] [translate 0.02 0.0 0.03 [intersection UNDER7 [intersection IN12 b]]]]]
@@ -66,11 +66,11 @@
 ; free for the cheek: everything behind the ring. Beside the cheek's edges the ring is closed by two flat pieces, down to where the wires pass with the palm at 70, on the outside up to a3's corner, with a slanted end
 [let rear-free [difference [loft [map ring-x REAR-OWN]] [bx -50.0 -32.5 -45.0 45.0 -540.0 -440.0]]]
 ; the knuckle's rear face runs out smoothly toward the wires' opening, from x -32.5 at z -480 to -30.9 at z -495, no shelf. Taken away from the ring and, d deeper, from the closing pieces
-[let run-out [fn [d] [translate d 0.0 0.0 [slab #[#[-45.00 -480.50] #[-32.52 -480.50] #[-32.50 -481.38] #[-32.46 -482.26] #[-32.39 -483.14] #[-32.30 -484.02] #[-32.19 -484.91] #[-32.07 -485.79] #[-31.94 -486.67] #[-31.81 -487.55] #[-31.68 -488.43] #[-31.55 -489.31] #[-31.43 -490.19] #[-31.32 -491.07] #[-31.23 -491.96] #[-31.16 -492.84] #[-31.12 -493.72] #[-31.07 -494.60] #[-31.05 -496.20] #[-30.87 -497.00] #[-30.87 -512.00] #[-45.00 -512.00]] -45.0 45.0]]]]
+[let run-out [fn [d] [translate d 0.0 0.0 [slab #[#[-45.00 -480.50] #[-32.52 -480.50] #[-32.50 -481.38] #[-32.46 -482.26] #[-32.39 -483.14] #[-32.30 -484.02] #[-32.19 -484.91] #[-32.07 -485.79] #[-31.94 -486.67] #[-31.81 -487.55] #[-31.68 -488.43] #[-31.55 -489.31] #[-31.43 -490.19] #[-31.32 -491.07] #[-31.23 -491.96] #[-31.16 -492.84] #[-31.12 -493.72] #[-31.07 -494.60] #[-31.05 -496.20] #[-30.94 -497.00] #[-30.94 -512.00] #[-45.00 -512.00]] -45.0 45.0]]]]
 ; the closing pieces stay under the ring's own soft edge, in two steps like the edge itself
 [let ring-fill [fn [x1] [difference [union [run-out 0.04] [union [bar #[#[0.0 -486.5] #[26.0 -486.5] #[28.0 -477.8] #[60.0 -477.8] #[60.0 -440.0] #[0.0 -440.0]] -40.0 -20.0] [union [bx -40.0 -20.0 -60.0 60.0 -560.0 -496.4] [bx -40.0 -20.0 -27.6 26.2 -540.0 -440.0]]]] [union [intersection [nth SKINS 5] [c7 31.75 -32.5 x1]] [intersection [nth SKINS 4] [c7 32.05 -32.5 x1]]]]]]
-; a wall right behind the wires, so nobody looks into the wrist beside the cheek: x -30.93 to -29.37, round a3's hub, on the outside only below a3. Open where the wires come round the corner from the body's side
-[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.75 -440.0] #[-13.75 -452.4] #[-21.6 -478.0] #[-21.6 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -461.4]]] [union [c7 32.3 -30.93 -29.37] [intersection [cut-x [nth OWN7 4]] [intersection [nth SKINS 3] [bx -30.93 -29.37 -40.0 0.0 -473.0 -450.0]]]]]]
+; a wall right behind the wires, so nobody looks into the wrist beside the cheek: x -30.85 to -29.35, round a3's hub, on the outside only below a3. Open where the wires come round the corner from the body's side
+[let web [difference [union [c7 24.7 -40.0 -20.0] [union [bar #[#[0.0 -501.3] #[20.8 -501.3] #[28.0 -494.9] #[31.2 -493.6] #[60.0 -493.6] #[60.0 -440.0] #[-13.75 -440.0] #[-13.75 -452.4] #[-21.6 -478.0] #[-21.6 -488.5]] -40.0 -20.0] [bx -40.0 -20.0 -60.0 -20.4 -470.4 -461.4]]] [union [c7 31.9 -30.85 -29.35] [intersection [cut-x [nth OWN7 4]] [intersection [nth SKINS 3] [bx -30.88 -29.32 -40.0 0.0 -473.0 -450.0]]]]]]
 ; inside, the strip above the knuckle goes with the lid too: the motor passes there when the shell goes on
 [let knuckle [fn [g] [union [intersection [c7 [+ 34.0 g] [- -33.0 g] [+ 25.0 g]] [bx -60.0 60.0 -60.0 60.0 -560.0 [+ -458.2 g]]] [bx [- -30.9 g] [+ 25.0 g] -22.0 0.0 -490.0 [+ -458.2 g]]]]]
 [let mshell [union [difference [knuckle 0.15] shellside] [bx -60.0 60.0 0.1 60.0 -600.0 -300.0]]]
@@ -89,8 +89,8 @@
 [let bite6 [c6 34.2 -60.0 25.6]]
 ; a3 comes close at the rear outer corner, thinner wall there
 [let a3-room [union [intersection T16S [bx -40.0 -23.0 -22.5 40.0 -451.7 -440.3]] [intersection [intersection IN12 UNDER7] [union [union [bx -40.0 -23.0 -14.0 40.0 -496.0 -441.0] [bx -40.0 -23.0 -22.5 40.0 -496.0 -451.5]] [union [union [bx -30.3 -23.0 25.3 40.0 -439.1 -435.4] [bx -31.0 -23.0 25.3 40.0 -440.5 -439.0]] [intersection [c6 31.3 25.3 40.0] [bx -40.0 -14.0 25.3 40.0 -441.1 -422.0]]]]]]]
-[pub let mid-shell [union [intersection [union [union [ring-fill -30.95] [difference [bx -40.0 -20.0 0.0 28.75 -540.0 -440.0] [ring-fill -30.1]]] web] [bx -40.0 -20.0 0.1 40.0 -540.0 -440.0]] [difference [union [nose 0.25] [mholes 1.25 -30.0 -14.8]] [union [difference a3-room [mid mshell -465.1]] [union [difference bite6 [mposts 3.6 -21.9 -14.0]] mpads]]]]]
-[pub let mid-lid [union [intersection [union [ring-fill -30.2] web] [bx -40.0 -20.0 -40.0 -0.1 -540.0 -450.7]] [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [mid mlid -465.33] [union tongue [intersection lidside [difference bite6 [mposts 4.0 -40.0 -22.1]]]]]]]]
+[pub let mid-shell [union [intersection [union [difference [bx -30.80 -20.0 0.0 28.75 -540.0 -440.0] [ring-fill -30.1]] web] [bx -40.0 -20.0 0.11 40.0 -540.0 -440.0]] [difference [union [nose 0.25] [mholes 1.25 -30.0 -14.8]] [union [difference a3-room [mid mshell -465.1]] [union [intersection shellside [difference bite6 [mposts 3.6 -22.5 -14.0]]] mpads]]]]]
+[pub let mid-lid [union [intersection [union [ring-fill -30.2] web] [bx -40.0 -20.0 -40.0 -0.11 -540.0 -450.7]] [difference [union [mholes 1.7 -60.0 -15.0] [mholes 3.0 -60.0 -27.5]] [union [mid mlid -465.33] [union tongue [intersection lidside [difference bite6 [mposts 4.0 -40.0 -21.0]]]]]]]]
 
 ; ---- end ----
 [let LK 31.15]
@@ -104,7 +104,7 @@
 ; the second cheek, at the rear: a flat plate from the hand's end up over the ring. 0.012 fuller than the wall, so no two faces coincide
 ; its upper corners are rounded, radius 8, into the round head. Below the head's circle the sides go on straight and flare into the hand's end
 [let cheek-line [bar #[#[30.90 -525.00] #[30.90 -513.40] #[28.50 -511.40] #[28.07 -510.33] #[27.57 -509.72] #[27.20 -509.03] #[26.98 -508.28] #[26.90 -507.50] #[26.90 -472.14] #[26.88 -471.57] #[26.82 -471.00] #[26.72 -470.44] #[26.58 -469.88] #[26.40 -469.34] #[26.18 -468.82] #[25.92 -468.31] #[25.63 -467.81] #[25.31 -467.35] #[24.95 -466.90] #[27.94 -464.31] #[27.94 -440.00] #[-27.94 -440.00] #[-27.94 -464.31] #[-24.95 -466.90] #[-25.31 -467.35] #[-25.63 -467.81] #[-25.92 -468.31] #[-26.18 -468.82] #[-26.40 -469.34] #[-26.58 -469.88] #[-26.72 -470.44] #[-26.82 -471.00] #[-26.88 -471.57] #[-26.90 -472.14] #[-26.90 -507.50] #[-26.98 -508.28] #[-27.20 -509.03] #[-27.57 -509.72] #[-28.07 -510.33] #[-28.50 -511.40] #[-30.90 -513.40] #[-30.90 -525.00]] -60.0 -20.0]]
-[let rear-cheek [intersection cheek-line [intersection [translate -0.012 0.0 0.0 [nth SKINS 6]] [union [loft [map ring-x REAR-OTH]] [bx -60.0 -33.51 -32.0 32.0 -525.0 -503.0]]]]]
+[let rear-cheek [intersection cheek-line [intersection [translate -0.012 0.0 0.0 [nth SKINS 6]] [union [translate 0.35 0.0 0.0 [loft [map ring-x REAR-OTH]]] [bx -60.0 -33.10 -32.0 32.0 -525.0 -503.0]]]]]
 ; flange between a4's floor and the lock's rim
 ; part of a ring, r0 to r1, from angle a0 to a1 (from the front toward the outside)
 [let ring [fn [r0 r1 a0 a1 z0 z1] [flat [flatten #[[arc 0.0 0.0 r1 a0 a1 24] [arc 0.0 0.0 r0 a1 a0 24]]] z0 z1]]]

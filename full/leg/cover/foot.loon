@@ -12,12 +12,16 @@
 [let cz [fn [x y r z0 z1] [translate x y z0 [cylinder-n r [- z1 z0] 48]]]]
 [let both [fn [o] [union o [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]]
 [let ground [bx -200.0 250.0 -100.0 100.0 -80.0 -58.2]]
-[let wall [difference [skin-of FOOT-OPEN] [difference [skin-of FOOT-IN] OUT]]]
+[let ext-z [fn [pts z0 z1] [extrude 0.0 0.0 [- z1 z0] [sketch 0.0 0.0 z0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten pts]]]]]]]
+; keep FOOT-IN open over the metal & sole footprint (+0.8 air), and lift its bottom +1.6 along the toe/heel rockers so no thin spots form at the toe or heel
+[let metal-half #[#[-69.8 20.5] #[-67.3 31.6] #[-61.7 41.2] #[-54.6 47.8] #[-46.4 51.3] #[-36.0 52.8] #[120.0 52.8] #[132.2 51.3] #[142.3 49.3] #[155.5 45.3] #[166.6 39.2] #[174.7 32.7] #[180.8 24.6] #[183.8 15.5]]]
+[let metal-room [ext-z [concat metal-half [map [fn [i] [let p [nth metal-half [- [- [len metal-half] 1] i]]] #[[nth p 0] [- 0.0 [nth p 1]]]] [range 0 [len metal-half]]]] -65.0 20.0]]
+[let cav [intersection [skin-of FOOT-IN] [union [union metal-room [bx -65.5 167.5 -80.0 80.0 -70.0 20.0]] [translate 0.0 0.0 1.8 OUT]]]]
+[let wall [difference [skin-of FOOT-OPEN] [difference cav OUT]]]
 ; a hair inside the outside, so nothing shows
 [let in-skin [translate 0.0 0.014 -0.11 [scale 0.996 0.99 0.99 OUT]]]
-; the toe's lips sit where the foot gets narrow: 10 ahead of their place they are clear of the pad and pass from above
-[let ext-z [fn [pts z0 z1] [extrude 0.0 0.0 [- z1 z0] [sketch 0.0 0.0 z0 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon [flatten pts]]]]]]]
-[let toe-lip [ext-z #[#[160.0 36.5] #[165.5 32.0] #[171.5 24.0] #[173.0 19.5] #[173.0 70.0] #[160.0 70.0]] -55.9 -54.2]]
+; the toe's lips sit where the foot gets narrow: 10 ahead of their place they are clear of the pad and pass from above; tip blunted to >= 0.7 mm
+[let toe-lip [ext-z #[#[160.0 36.5] #[165.5 32.0] #[171.5 24.0] #[172.3 20.5] #[173.0 20.5] #[173.0 70.0] #[160.0 70.0]] -55.9 -54.2]]
 [let lips [intersection in-skin [both [union [bx -90.0 -63.5 9.0 24.0 -55.9 -54.2] toe-lip]]]]
 ; ---- seam at x 15, 0.2 apart. The rear piece's tabs lie on the plate, past the seam they stay inside the front piece's wall (y 54.3). The front piece's blocks lie on the tabs, 0.4 in front of the front block
 [let tabs [intersection in-skin [both [union [bx 2.0 14.9 46.5 70.0 -37.8 -35.2] [union [bx 14.8 16.6 46.5 53.9 -37.8 -35.2] [bx 16.4 26.0 37.0 53.9 -37.81 -35.21]]]]]]
