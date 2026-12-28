@@ -4,7 +4,7 @@
 ; Measured from the knee, leg's middle: x forward, y left, z up, standing. The parts at the end are in their places above the floor
 ;
 ; PARTS  knee-tube    2x  the pelvis's 5 x 1/8 inch tube, 112.4 long. Both knee motors slide in, one from each side
-;        knee-plate   4x  7075 sheet, 4 thick, laser cut, edge drilled. Holds a motor's front in the tube
+;        knee-plate   4x  7075 sheet, 4 thick, laser cut, edge drilled. 100% flip-invariant (1 SKU: M4 CSKs at 9+36k deg, M2.5 edge holes at 27+36k deg, 18 deg midpoint). Holds a motor's front in the tube
 ;        shin-block   2x  7075, milled. Holds the tube from below over 100 mm with 12x M4 countersunk from inside, shin sheets left and right
 ;        shin-sheet   2x -a, 2x -b, 7075 sheet, 4 thick, laser cut. From the knee to the ankle, both ankle motors between them. a holds the upper motor, b the lower one
 ;        shin-box     2x  7075, milled, 50.8 x 38.1 x 96, walls 4.8. Closes the sheets below the motors: the foot twists with up to 212 N.m
@@ -48,8 +48,8 @@
   [difference [translate 20.0 0.0 -70.0 [cylinder-n 8.0 20.0 32]]]]]    ; cables, down through the block
 [let knee-plate0 [pipe [ky 0.0 0.0 [- T_I 0.05] 52.2 56.2]
   [difference [ky 0.0 0.0 46.0 50.0 60.0]]
-  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]
-  [difference [fold-u [map [fn [k] [let a [* D2R [+ 18.0 [* 36.0 k]]]] [translate [* 53.0 [cos a]] 54.26 [* 53.0 [sin a]] [rotate -90.0 0.0 0.0 [cone 2.28 4.24 1.96]]]] [range 0 10]]]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 9.0 [* 36.0 k]]]] [kh [* 53.0 [cos a]] [* 53.0 [sin a]] 2.25 50.0 60.0]] [range 0 10]]]]
+  [difference [fold-u [map [fn [k] [let a [* D2R [+ 9.0 [* 36.0 k]]]] [translate [* 53.0 [cos a]] 54.26 [* 53.0 [sin a]] [rotate -90.0 0.0 0.0 [cone 2.28 4.24 1.96]]]] [range 0 10]]]]
   [difference [edge-holes 1.025 54.2]]]]
 
 ; ---- block
@@ -90,7 +90,8 @@
 
 [let place [fn [o] [translate 0.0 Y_H Z_K o]]] [let other [fn [o] [mirror 0.0 0.0 0.0 0.0 1.0 0.0 o]]]
 [let knee-tube [place knee-tube0]]
-[let knee-plate-out [place knee-plate0]] [let knee-plate-in [place [other knee-plate0]]]
+[let knee-plate-out [place knee-plate0]] [let knee-plate-in [place [rotate 0.0 18.0 0.0 [rotate 0.0 0.0 180.0 knee-plate0]]]]
 [let shin-block [place shin-block0]] [let shin-box [place shin-box0]]
 [let shin-sheet-a [place [sheet Z_1 [rear -226.7 -248.7 30.0] spots-a]]] [let shin-sheet-b [place [other [sheet Z_2 [rear -240.7 -260.7 20.0] spots-b]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4]
+[root knee-tube "al"] [root knee-plate-out "al"] [root knee-plate-in "al"] [root shin-block "al"] [root shin-box "al"] [root shin-sheet-a "al"] [root shin-sheet-b "al"]

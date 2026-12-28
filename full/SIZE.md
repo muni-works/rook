@@ -61,9 +61,9 @@ Left hip, drawn in [`frame/hip.loon`](frame/hip.loon). **Draft, not for making.*
 | Part | Per robot | Made from | Weight each | Margin, goal 1.5 |
 |---|---:|---|---:|---:|
 | Pelvis tube, both forward/back motors inside | 1 | stock tube 5 x 1/8 inch, 6061 | 410 g | 2.0 with its rings |
-| Bearing ring | 4 | 6061, turned and drilled | 100 g | see tube and bracket |
-| Hip arm | 2 | 7075, milled | 390 g | 1.6, [all grids](#margins-on-every-grid) |
-| Bracket: a piece of the same tube with a turned hub | 2 | 6061 | 270 g, 370 with its ring | 1.5, [all grids](#margins-on-every-grid) |
+| Pelvis bearing ring | 2 | 6061, turned and drilled (identical L/R) | 100 g | see pelvis tube |
+| Hip arm | 2 | 7075, milled (100% symmetric, rotated 180° Z) | 390 g | 1.6, [all grids](#margins-on-every-grid) |
+| Monolithic `hip-bracket` (barrel + front ring + turn hub) | 2 | 7075-T651, milled monolithic (100% L/R symmetric; replaces old bracket-tube + bracket-hub + 2× ring, fixes unfastened hub joint, -4 parts, -20 M4 screws) | 395 g | ≥ 1.5 (was 1.5 in 6061) |
 | Drive sheets, 5 per joint | 30 | spring steel 0.2, laser cut | 8 g | see above |
 
 Margins are from the exported parts, at the hardest moments of both walks below, shoves included, calculated as if everything that touches were joined solidly. The hip arm on four grids down to 0.8 mm, the others on 1.5 or finer: 2 mm, used before, made them look up to twice as good.
@@ -170,10 +170,10 @@ Left leg, drawn in [`frame/thigh.loon`](frame/thigh.loon) and [`frame/shin.loon`
 | Thigh head, in front of the sideways motor | 2 | 7075, milled | 660 g | 2.2 |
 | Thigh tube | 2 | stock tube 3.5 x 1/8 inch, 6061, sawn straight, 163 long | 380 g | 2.3 |
 | Fork block, tube to side plates | 2 | 7075, milled | 320 g | 1.8 |
-| Side plate | 4 | 7075 sheet, 3.2 mm, laser cut | 60 g | 1.9 |
-| Disc between motor and side plate | 4 | 6061, turned, 4 mm | 15 g | not judged alone |
+| Fork side plates (`fork-plate-out` 2×, `fork-plate-in` 2×, chiral) | 4 | 7075 sheet, 3.2 mm, laser cut (2× out + 2× in) | 60 g | 1.9 |
+| Disc between motor and side plate (`knee-disc`) | 4 | 7075-T6 sheet, 4.0 mm, flat laser cut (nested w/ `shin-sheet`/`knee-plate`, zero lathe work) | 15 g | not judged alone |
 | Knee tube, both knee motors inside | 2 | the pelvis's tube, 112 long | 370 g | 1.7 |
-| Knee plate | 4 | 7075 sheet, 4 mm, laser cut | 50 g | 3.0 |
+| Knee plate (`knee-plate`, 100% flip-invariant, 1 SKU) | 4 | 7075 sheet, 4 mm, laser cut, edge drilled (9°/27° clocked) | 50 g | 3.0 |
 | Shin block, knee tube to shin sheets | 2 | 7075, milled | 380 g | 2.1 |
 | Shin sheets, knee to ankle | 2 of each | 7075 sheet, 4 mm, laser cut | 210 g | 1.5 |
 | Box between the sheets, low | 2 | 7075, milled, 96 long | 210 g | 1.5 |
@@ -460,7 +460,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 | Lean motors' plates | 2 | 7075, 6 | 131 |
 | Beam between them | 1 | 7075 bar 18.4 x 23 | 109 |
 | Crossbars at its ends | 2 | 7075 bar 10 x 23 | 70 |
-| Floor under the battery | 1 | 7075, 3 | 162 |
+| Floor under the battery (w/ integral brake-resistor heatsink wings) | 1 | 7075, 3 (direct M4 mount for 4× brake resistors, back-to-back pair per side) | ~185 |
 | Front sheet, back sheet | 1 + 1 | 7075, 3 | 361, 280 |
 | Shoulder plates | 2 | 7075, 6 | 138 |
 | Shoulder to front, shoulder to back | 2 + 2 | 7075, cut outlines | 39, 54 |
@@ -468,8 +468,7 @@ Drawing: [frame/chest.loon](frame/chest.loon), picture: [look/chest-layout.jpg](
 | nerv pro's plate | 1 | 6061, 4 | 150 |
 | Its ties to front and back sheet | 2 + 2 | 7075, cut outlines | 24, 37 |
 | Neck's riser | 1 | 6061, turned, 62 across, 31.5 high | 157 |
-| Resistor plates, their blocks | 2 + 4 | 6061 | 41, 3 |
-| **All** | **28** | | **2.4 kg** |
+| **All** *(2× `resistor-plate`, 4× `resistor-block`, 4× Al spacers deleted: -10 parts, -12 M4 screws, -94 g)* | **22** | | **2.3 kg** |
 
 - **Room to the outside,** cover included: 3.0 at the closest, shoulder to front sheet. nerv pro's plate has 1.5 to nerv pro, the battery at least 1.0 all round.
 - **Battery:** stands on 1 mm of insulation, its case is screwed to the rails from the sides with four M4. It comes out forward, after the cover and the front sheet.
@@ -546,7 +545,7 @@ Printed, PETG or ASA in the robot's color, 1.8 mm wall. Files in [`body/cover/`]
 | Cap of the charging plug | 1 | snaps in, fingernail notch | 0.2 to the shell |
 | Waist: ring below, collar above in two halves | 31, 13, 18 | cable tie on the waist cage, collar round the chest's yoke with two M3x10 | 0.2 ring, 0.3 collar |
 | Pelvis front, rear | 63, 63 | ribs on the tube, two hooks each, two M3x10 from below | 0.3 at ribs and hooks |
-| Hip, each side: cap, inner piece, carrier | 123, 25, 32 | carrier with four M4x16 on the turn motor's rear, the rest snaps on | 1.0, ledges 0.4 |
+| Hip, each side: cap, inner piece, carrier (`carrier` 2× identical, rotated 180° Z) | 123, 25, 32 | carrier with four M4x16 on the turn motor's rear, the rest snaps on | 1.0, ledges 0.4 |
 
 Together about 1.4 kg in PETG.
 

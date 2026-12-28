@@ -13,15 +13,15 @@ Prices are single-unit USD without shipping and tax, verified 2026-12-27 unless 
 | Bearings, rod ends & sleeve bushings | SKU + datasheet locked | 706.50 | All load & tilt gates verified |
 | 12S8P 21700 battery pack (1.73 kWh, 100 A BMS) | Cell + BMS SKU locked | 1,078.04 | Fits `≤ 140 × 124 × 227 mm` |
 | External 50.4 V 18 A charger (`NPB-1200-48`) | SKU + datasheet locked | 265.00 | Mean Well UL/CE programmable |
-| Power board (`nerv-pro`, 6-layer 1 oz PCBA) | Est. (1-robot share) | 750.00 | [electronics/nerv-pro/](../electronics/nerv-pro/) |
+| Power board (`nerv-pro`, 6-layer 1 oz PCBA) | Est. (1-robot share) | 750.00 | [electronics/nerv-pro/](../electronics/nerv-pro/) — single unified 6L PCB across `rook full` & `rook mini` (DNP variant for mini; 0 consigned parts) |
 | Brake resistors, fans, plugs, robot wire & thermal | SKU + datasheet locked | 693.50 | Continuous-flex wire, Chomerics gel, NT-H2 |
-| Covers (ASA/PETG/TPU filament) & waist stretch fabric | SKU locked | 229.00 | In-house FDM + Seattle Fabrics spandex |
-| Tallied fasteners, pins & hardware (+15% spares) | Audited (`bom_audit.ts`) | 305.30 | 92 SKUs, 1,335 robot pcs (1,618 w/ spares) |
+| Covers (ASA/PETG/TPU filament) & waist stretch fabric | SKU locked | 229.00 | In-house FDM + Seattle Fabrics spandex (`hip` cover `carrier` 2× symmetric, rotated 180° Z) |
+| Tallied fasteners, pins & hardware (+15% spares) | Audited (`bom_audit.ts`) | 295.12 | 89 SKUs, 1,299 robot pcs (1,574 w/ spares) |
 | Head compute/cameras/audio & 2× hand sub-BOMs | Sub-BOM rollup (est.) | 886.00 | Excl. motors & fasteners counted above |
-| **Subtotal — bought & in-house items** | **SKU-locked / est.** | **14,647.34** | **No remaining `open` items** |
+| **Subtotal — bought & in-house items** | **SKU-locked / est.** | **14,637.16** | **No remaining `open` items** |
 | Custom metal frame (hips, legs, feet, waist, chest, arms, neck) | **my guess (quote needed)** | ~11,940.00 | Formal CNC + laser quotes required |
-| **Whole-robot prototype estimate** | **Excl. shipping & tax** | **~26,587** | Likely **$24k–$30k** once CNC is quoted |
-| *Optional:* Wireless floor charging pad (`full/pad/`) | Draft v3 (separate) | ~1,110.00 | 2× `UHP-500-48`, `pad-tx`, 2× `foot-rx`, coils |
+| **Whole-robot prototype estimate** | **Excl. shipping & tax** | **~26,577** | Likely **$24k–$30k** once CNC is quoted |
+| *Optional (fab deferred):* Wireless floor charging pad (`full/pad/`) | Deferred until walk on wired `XT60E-F` | ~1,110.00 | 2× `UHP-500-48`, `pad-tx`, 2× `foot-rx`, coils (foot coil bay stays reserved) |
 
 ## Motors
 
@@ -42,12 +42,12 @@ Pieces per robot. Materials, tolerances, and screw lengths are documented in eac
 
 | Subsystem | Parts per robot | Drawing | Est. fab (my guess) |
 |---|---|---|---:|
-| Pelvis and hips | pelvis tube 1, ring 4, hip arm 2, bracket tube 2, bracket hub 2, drive sheet 30, spacer 6, washer 6 | [hip.loon](frame/hip.loon) | ~1,800 |
-| Thighs & shins | thigh tube 2, head 2, fork block 2, side plate 4, knee disc 4, knee tube 2, knee plate 4, shin block 2, shin sheets 4, box 2 | [thigh.loon](frame/thigh.loon), [shin.loon](frame/shin.loon) | ~2,600 |
+| Pelvis and hips | pelvis tube 1, pelvis ring 2 (identical), hip arm 2 (100% symmetric, rotated 180° Z), monolithic `hip-bracket` 2 (7075 CNC, 100% L/R symmetric; merges old bracket-tube + bracket-hub + 2× ring), drive sheet 30, spacer 6, washer 6 | [hip.loon](frame/hip.loon) | ~1,800 |
+| Thighs & shins | thigh tube 2, head 2, fork block 2, `fork-plate` 2× out + 2× in (chiral: `fork-plate-out`, `fork-plate-in`), `knee-disc` 4 (flat laser-cut 4.0 mm 7075-T6, nested w/ `shin-sheet`/`knee-plate`, zero lathe work), knee tube 2, `knee-plate` 4 (flip-invariant, 1 SKU), shin block 2, shin sheets 4 (2× `-a`, 2× `-b`), box 2 | [thigh.loon](frame/thigh.loon), [shin.loon](frame/shin.loon) | ~2,600 |
 | Ankles | upper rod 2, lower rod 2, crank 4, crank pin 4, rod pin 4 | [ankle-rods.loon](frame/ankle-rods.loon) | 610 |
 | Feet | foot plate 2, heel pad 2, toe pad 2, front block 2, rear block 2, cross 2, pin 2 | [foot.loon](frame/foot.loon) | 1,210 |
-| Waist | saddle 2, motor holder 1, keeper 1, hub 1, clamp 1, spacer 1, drive sheet 5, cross 1, yoke 1, stop plate 1, washer 2, crank 2, rod 2 | [waist.loon](frame/waist.loon) | 1,240 |
-| Chest | 28 flat/bar/turned parts + bent 5052 plug-holder | [chest.loon](frame/chest.loon), [SIZE.md](SIZE.md#chest-the-metal) | ~1,400 |
+| Waist | `waist-saddle` 2 (100% symmetric, rotated 180° Z), motor holder 1, keeper 1, hub 1, clamp 1, spacer 1, drive sheet 5, cross 1, yoke 1, stop plate 1, washer 2, crank 2, rod 2 | [waist.loon](frame/waist.loon) | 1,240 |
+| Chest | 22 flat/bar/turned parts + bent 5052 plug-holder (`resistor-plate` 2×, `resistor-block` 4×, and 4× Al spacers deleted; brake resistors bolt directly to `chest-floor` 3 mm 7075 heatsink wings) | [chest.loon](frame/chest.loon), [SIZE.md](SIZE.md#chest-the-metal) | ~1,400 |
 | Arms (both) | 1.05 kg finished 7075 per arm (~$480 raw plate + CNC/laser) | [arm/PARTS.md](arm/PARTS.md) | ~2,480 |
 | Neck & chuks | tray, chuk plate, sleeves, pivot, chest/arm chuk halves, 17-4PH latches, 17-7PH springs | [../mini/head/PARTS.md](../mini/head/PARTS.md) | ~600 |
 | **Metal fab subtotal** | | | **~11,940** |
@@ -86,10 +86,10 @@ All four mechanical datasheet gates (`GE 6 FW` tilt angle, `M6` waist rod end he
 |---|---|---:|---:|---:|---|
 | **12S8P 21700 battery pack** (1.728 kWh, `≤ 140 × 124 × 227 mm`) | **96 × Molicel `INR-21700-P50B`** (5.0 Ah, 3.6 V nom, 60 A cont/cell → 43.2 V nom / 50.4 V max, 40 Ah, **1.728 kWh**; budget alt: `P45B` 4.5 Ah @ $7.49 = $719) + **1 × JBD Smart BMS 12S 100 A** (compact `130 × 65 × 10 mm`, 100 A cont / 200 A peak, BT/UART/NTC) + nickel/copper-nickel busbars, FR4/Nomex insulation, 10 AWG leads, XT90-F discharge & XT60-M charge pigtails, case | 1 pack (96 cells + BMS + build) | 1,078.04 | 1,078.04 | Hex-packed 3 vertical layers × 32 cells (`131.5 × 116.8 × 210.6 mm` bare stack) + 10 mm top BMS + 2 mm walls = **`136 × 121 × 225 mm ≤ 140 × 124 × 227 mm`**. Cell price: [Liion Wholesale](https://liionwholesale.com/) $8.99/cell. Pack-level UL/UN38.3 testing & BMS trip calibration required before first power. |
 | **50.4 V external charger** | **Mean Well `NPB-1200-48`** (1200 W programmable CC/CV, 42–80 V set to **50.4 V**, **18 A**, 90–264 VAC, UL/CE/TUV, CANBus; optional `SBP-001` programmer ~$60). [Mean Well](https://www.meanwell.com/) | 1 | 265.00 | 265.00 | Charges 1.73 kWh pack in ~2.2 h via chest `XT60E-F`; Mouser/DigiKey ~$250–$285. |
-| **Power board (`nerv-pro`)** | Own 6-layer 1 oz PCB + 517 parts (JLCPCB bare 5× boards $130.30 + PCBA share; see [electronics/nerv-pro/README.md](../electronics/nerv-pro/README.md)) | 1 | 750.00 | 750.00 | Includes `JDT 0498080.J` 80 A MIDI fuse (hand-bolted w/ brass spacers in fastener table). |
-| **Charging port & mate** | **Amass `XT60E-F`** panel-mount female (flange `34.0 × 15.8 mm`, **verified `25.0 mm` M3 hole pitch** matching `chest.loon` `plug-holder`, 30 A cont / 500 VDC) + **Amass `XT60H-M`** charger cable mate | 1 pair | 4.00 | 4.00 | Measure physical flange depth before bending `plug-holder`. |
+| **Power board (`nerv-pro`)** | Single unified 6-layer 1 oz PCB + 517 parts (0 consigned parts; JLCPCB bare 5× boards $130.30 + PCBA share; shared across both `rook full` & `rook mini` via mini DNP variant, eliminating old 8-layer `nerv` spin & `J2` 48 V/16.8 V hazard; see [electronics/nerv-pro/README.md](../electronics/nerv-pro/README.md)) | 1 | 750.00 | 750.00 | Includes `JDT 0498080.J` 80 A MIDI fuse (hand-bolted w/ brass spacers in fastener table). |
+| **Charging port & mate** | **Amass `XT60E-F`** panel-mount female (flange `34.0 × 15.8 mm`, **verified `25.0 mm` M3 hole pitch** matching `chest.loon` `plug-holder`, 30 A cont / 500 VDC) + **Amass `XT60H-M`** charger cable mate | 1 pair | 4.00 | 4.00 | Measure physical flange depth before bending `plug-holder`. Primary wired charge path while WPT floor pad fab is deferred. |
 | **Thigh cooling fans** | **Orion Fans `OD6025-48HBIP68`** (60 × 60 × 25, 28–60 V, 5.3 W, 42 m³/h, IP68, [RS](https://us.rs-online.com/product/orion-fans/od6025-48hbip68/71732509/)) | 2 | 26.00 | 52.00 | Runs straight off `nerv-pro` switched 48 V (`J8`). |
-| **Brake resistors** (chest frame, 2 per side = 2 per `nerv-pro` channel) | **TE Connectivity `HCF80J4R7J`** (4.7 Ω ±5%, 75 W low-profile aluminum housed, `80 × 76 × 15 mm`, PTFE flying leads; 2 in parallel per channel = **2.35 Ω / 150 W** matching `nerv-pro.loon` `J5`/`J7`). *Compact drop-in alt:* **Ohmite/Arcol `HS50 4R7 J`** (`72.5 × 28.0 × 14.8 mm`, 50 W, ~$6 ea, clears `resistor-plate` 46/56 mm windows directly) | 4 | 20.00 | 80.00 | Verify `HCF80` 76 mm width vs `resistor-plate` cutout before cutting plates; measure inductance ($\le 5\,\mu\text{H}$ w/ twisted leads). |
+| **Brake resistors** (chest frame, 2 per side = 2 per `nerv-pro` channel) | **Ohmite/Arcol `HS50 4R7 J` / TT `WH50 4R7 J`** (4.7 Ω ±5%, 50 W aluminum-housed chassis mount, `49.1 × 28.0 × 14.8 mm` body, `39.7 × 21.4 mm` mounting pitch; 2 in parallel per channel = **2.35 Ω** matching `nerv-pro.loon` `J5`/`J7`; alt: TE `HCF80J4R7J` if re-pitched) | 4 | 20.00 | 80.00 | Bolts back-to-back directly onto `chest-floor` 3 mm 7075 heatsink wings (old 10-part `resistor-plate`/`resistor-block`/spacer subassembly deleted); verify pulse energy & inductance ($\le 5\,\mu\text{H}$ w/ twisted leads). |
 | **`nerv-pro` harness mating plugs** | `1× Amass XT90-F` (pack `J1`), `2× Amass XT90(2+2)-F` (legs `P1`/`P2`), `3× Amass XT30(2+2)-F` (arms/waist `P3`–`P5`), `2× Molex Micro-Fit 43645-0200` + `4× 43030-0007` (brakes `J5`/`J7`), `1× Molex Nano-Fit 105307-1202` + `2× 105300-1100` (head `J6`), `1× Molex DuraClik 502351-0200` + `4× 560085-0101` (DigiKey `5600850101-ND`, thigh fans `J8`) | 1 kit | 18.50 | 18.50 | Beep out `XT90(2+2)` CAN_H/CAN_L & polarity on real parts before crimping. |
 | **Motor connectors (35 actuators, daisy-chain)** | `34× Amass XT30U-F` power + `34× JST GHR-02V-S` (DigiKey `455-1592-ND`) + `80× JST SSHL-002T-P0.2` contacts (12× RS04 + 5× RS03); `32× Amass XT30(2+2)-F` (8× RS06 + 6× RS00 + 2× RS05 + 2× EL05) | 1 kit | 55.00 | 55.00 | RS03/RS04 use split `XT30APW-M` + `GH1.25-2PWT`; RS06/RS00/RS05/EL05 use `XT30PB(2+2)-M` (`shared/robstride.loon`). |
 | **Continuous-flex robot wire (knee & arm loops, 20 AWG)** | **Cooner Wire `CW5052-20` / `AS155-20`** (`259/44` = **0.05 mm strands**, OD **~1.50 mm**, min dynamic bend radius **≤ 9 mm** / 6× OD) *or* **Daburn `2671/20`** (`266/44` = **0.05 mm strands**, OD **1.60 mm**, 105 °C UL PVC) | 30 m (100 ft, red/blk) | 110.00 | 110.00 | Parallel pairs carry knee/arm power & 7 A foot wireless charging; bench flex-cycle test required before locking harness. |
@@ -128,7 +128,7 @@ node --experimental-strip-types full/bom_audit.ts
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x10` | A2-70 | 12 | **14** | $0.12 | $1.68 | Feet |
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x12` | 12.9 | 6 | **8** | $0.15 | $1.20 | Chest Frame |
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x16` | 12.9 | 12 | **14** | $0.18 | $2.52 | Arms (Metal) |
-| Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x16` | A2-70 | 12 | **14** | $0.14 | $1.96 | Chest Frame, Body Covers |
+| Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x16` | A2-70 | 20 | **23** | $0.14 | $3.22 | Chest Frame, Body Covers |
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x20` | 12.9 | 12 | **14** | $0.20 | $2.80 | Arms (Metal) |
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M4x30` | A2-70 | 8 | **10** | $0.18 | $1.80 | Thighs |
 | Socket Head Cap Screw (SHCS) | ISO 4762 | `M5x10` | 12.9 | 54 | **63** | $0.18 | $11.34 | Pelvis & Hips |
@@ -149,7 +149,7 @@ node --experimental-strip-types full/bom_audit.ts
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M3x12` | 12.9 | 20 | **23** | $0.14 | $3.22 | Arms (Metal), Head & Neck |
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M3x14` | A2-70 | 8 | **10** | $0.12 | $1.20 | Hands (2× gryp) |
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x8` | 12.9 | 71 | **82** | $0.14 | $11.48 | Shins, Head & Neck |
-| Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x10` | 12.9 | 92 | **106** | $0.15 | $15.90 | Ankle Rods & Cranks, Chest Frame, Arms (Metal) |
+| Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x10` | 12.9 | 88 | **102** | $0.15 | $15.30 | Ankle Rods & Cranks, Chest Frame, Arms (Metal) |
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x12` | 12.9 | 60 | **69** | $0.16 | $11.04 | Thighs, Chest Frame |
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x14` | 12.9 | 20 | **23** | $0.17 | $3.91 | Arms (Metal) |
 | Flat Head Countersunk Screw (FHCS) | ISO 10642 | `M4x16` | 12.9 | 14 | **17** | $0.18 | $3.06 | Waist, Chest Frame |
@@ -167,9 +167,7 @@ node --experimental-strip-types full/bom_audit.ts
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M3x8` | A2-70 | 4 | **6** | $0.10 | $0.60 | nerv-pro Power Board |
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M3x10` | 12.9 | 24 | **28** | $0.14 | $3.92 | Shins |
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M3x10` | A2-70 | 6 | **8** | $0.10 | $0.80 | Hands (2× gryp) |
-| Button Head Cap Screw (BHCS) | ISO 7380 | `M4x8` | 12.9 | 40 | **46** | $0.14 | $6.44 | Pelvis & Hips |
-| Button Head Cap Screw (BHCS) | ISO 7380 | `M4x10` | A2-70 | 12 | **14** | $0.12 | $1.68 | Chest Frame |
-| Button Head Cap Screw (BHCS) | ISO 7380 | `M4x16` | A2-70 | 4 | **6** | $0.14 | $0.84 | Chest Frame |
+| Button Head Cap Screw (BHCS) | ISO 7380 | `M4x8` | 12.9 | 20 | **23** | $0.14 | $3.22 | Pelvis & Hips |
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M5x8` | 12.9 | 24 | **28** | $0.18 | $5.04 | Shins |
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M5x12` | 12.9 | 24 | **28** | $0.20 | $5.60 | Shins |
 | Button Head Cap Screw (BHCS) | ISO 7380 | `M6x12` | 12.9 | 4 | **6** | $0.24 | $1.44 | Feet |
@@ -208,13 +206,12 @@ node --experimental-strip-types full/bom_audit.ts
 | Standoff / Spacer / Insert / Misc | Hex standoff (M-F) | `M3 x 5.0 brass standoff` | Brass | 4 | **6** | $0.65 | $3.90 | nerv-pro Power Board |
 | Standoff / Spacer / Insert / Misc | Murphy & Read | `MCE02001 spring (Ø4.57x6.35)` | Stainless | 4 | **6** | $1.50 | $9.00 | Head & Neck |
 | Standoff / Spacer / Insert / Misc | Round spacer | `Ø7 / Ø3.2 x 7.0 Al spacer` | 6061-T6 | 8 | **10** | $0.75 | $7.50 | Hands (2× gryp) |
-| Standoff / Spacer / Insert / Misc | Round spacer | `Ø8 / Ø4.2 x 6.5 Al spacer` | 6061-T6 | 4 | **6** | $0.85 | $5.10 | Chest Frame |
 | Standoff / Spacer / Insert / Misc | Conductive spacer | `Ø9.5 / Ø5.2 x 5.0 brass/Cu spacer` | C36000 Brass | 2 | **4** | $1.25 | $5.00 | nerv-pro Power Board |
-| **Total** | | **92 unique SKUs** | | **1,335** | **1,618** | | **$305.30** | |
+| **Total** | | **89 unique SKUs** | | **1,299** | **1,574** | | **$295.12** | |
 
-### Optional: Wireless Floor Charging Pad (`full/pad/` & `electronics/pad/`)
+### Optional (Fab Deferred): Wireless Floor Charging Pad (`full/pad/` & `electronics/pad/`)
 
-Tracked separately from the core wired-charge robot (see [pad/README.md](pad/README.md), [electronics/pad/README.md](../electronics/pad/README.md), and [electronics/pad/foot-rx/README.md](../electronics/pad/foot-rx/README.md)):
+**Fab deferred (2026-12-28):** WPT floor pad & foot-RX PCB fabrication is deferred off the critical path until `rook full` walks reliably on wired rear `XT60E-F` charging (saves ~$1,110–$2,100+, 2 PCBs, and +0.9 kg unsprung foot mass; foot coil bay stays reserved). Tracked separately from the core wired-charge robot (see [pad/README.md](pad/README.md), [electronics/pad/README.md](../electronics/pad/README.md), and [electronics/pad/foot-rx/README.md](../electronics/pad/foot-rx/README.md)):
 
 - **Bought PSUs:** `2 × Mean Well UHP-500-48` (`232 × 81 × 31 mm`, fanless conduction-cooled, 48 V / 500 W each = 1000 W total, DigiKey `1866-5081-ND`, ~$105 ea = **$210**).
 - **Electronics & coils:** `1 × pad-tx` PCBA + `2 × foot-rx` PCBA + Litz wire (`500×0.071` TX / `400×0.071` RX) + `4 × TDK PC95` ferrite plates + IEC C14 / XT90 bench ports (**~$450 est.**).
@@ -227,5 +224,5 @@ Before releasing metal fabrication or placing bulk orders:
 1. **Motors (`RS04`, `RS03`, `RS06`, `RS00`, `RS05`, `EL05`):** Measure one real unit of each for exact thread depths, pin diameters/protrusions, and connector polarity (`XT90(2+2)` CAN_H/CAN_L).
 2. **Stock aluminum tubes:** Measure real ID/OD of `5 × 1/8"` and `3.5 × 1/8"` 6061-T6 tubes before final-turning bearing rings and plugs (0.3 mm nominal motor clearance).
 3. **Aurora `AM-M6T` / `MM-M6T` rod ends:** Measure physical head OD (`19.0 mm` nominal) and neck fillet before machining `lean-crank`.
-4. **Amass `XT60E-F` & TE `HCF80J4R7J`:** Measure physical `XT60E-F` flange depth before bending `plug-holder`; verify `HCF80` 76 mm width vs `resistor-plate` cutouts (or drop in `HS50 4R7 J`) and measure brake resistor + lead inductance ($\le 5\,\mu\text{H}$).
+4. **Amass `XT60E-F` & aluminum-housed brake resistors (`HS50 4R7 J` / `WH50 4R7 J`):** Measure physical `XT60E-F` flange depth before bending `plug-holder`; verify resistor mounting pitch (`39.7 × 21.4 mm` on `chest-floor` wings), pulse energy, and twisted-lead inductance ($\le 5\,\mu\text{H}$).
 5. **High-flex robot wire (`CW5052-20` / `2671/20`):** Run a physical knee & shoulder hairpin flex-life bench test before locking harness cut lengths.

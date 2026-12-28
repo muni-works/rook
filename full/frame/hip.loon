@@ -3,22 +3,21 @@
 ; hip.loon -- rook full, hip metal, left side. Run with VCAD_LOON_PATH=<repo root>. mm. x forward, y left, z up from the floor, standing.
 ;
 ; PARTS  pelvis-tube   1x  stock tube 5 x 1/8 inch, 6061-T6, 128.6 long. Holds both forward/back motors
-;        ring          4x  6061, turned and drilled. Bearing seat and motor mount: 2 in the pelvis, 2 on the brackets. All the same
-;        hip-arm       1x left, 1x right (mirrored), milled 7075-T651
-;        bracket-tube  2x  the pelvis's tube, 51.1 long, its front 9 mm turned down to 122.4
-;        bracket-hub   2x  6061, turned, one curved cut with the tube's step
+;        ring          2x  6061, turned and drilled. Bearing seat and motor mount in the pelvis (both ends identical)
+;        hip-arm       2x  7075-T651, milled (100% symmetric: right side is left rotated 180 deg Z)
+;        hip-bracket   2x  7075-T651, milled monolithic (100% L/R symmetric). Combines sideways motor barrel, integral front bearing/motor ring, and top turn hub (replaces old bracket-tube + bracket-hub + 2x ring)
 ;        drive-sheet  30x  spring steel 0.2, laser cut, 5 per joint
 ;        drive-spacer  6x  6061, 1.5 thick, between a motor's output and its sheets
 ;        drive-washer  6x  steel, 2 thick, on top of the sheets, under the screws' heads
 ; SCREWS class 12.9, thread glue, every joint
 ;        sheets into hub    12x M3x8 button head, from the motor's side, before the hub goes into its bearing
 ;        sheets to output   9x M5x10 cap head, through the hollow hub, 5.5 of 6.5 in the motor
-;        ring or arm        10x M4x10 cap head per motor, 4.5 of 5 in the motor
-;        ring in its tube   10x M4x8 button head. On the bracket each in a flat spot, 1.3 clear of the thigh's head
+;        ring, arm, bracket 10x M4x10 cap head per motor, 4.5 of 5 in the motor
+;        ring in pelvis     10x M4x8 button head per side (20 total)
 ; PULL   the bearing's inner ring is glued onto its hub (bearing glue), so the hub can't slide out downward. Hub, bearing and ring come off as one
 ; BUY    61816-2RS, 80 x 100 x 10, at least 13.3 kN static: 6x
-; MOTORS RS04. Front against the ring, 10x M4 from the bearing's side, heads sunk
-; HEAT   thin paste between each motor and its ring, and between ring and tube. No pads, the motors come out as before
+; MOTORS RS04. Front against the ring/arm/bracket, 10x M4 from the bearing's side, heads sunk. Sideways bearing & RS04 load from the open rear of hip-bracket after turn 9x M5 are fastened
+; HEAT   thin paste between each motor and its ring/arm/bracket, and between pelvis ring and tube. No pads, the motors come out as before
 ; FITS   bearing: 100 in ring and arm, 80 on arm and hub, snug. To be set for the bearing that arrives
 [use shared.robstride [RS04_FRONT_PTS RS04_OUT_PTS RS04_PIN_PTS]]
 [let D2R 0.017453292519943295]
@@ -87,20 +86,29 @@
   [difference [at-turn [spots 10 53.0 18.0 36.0 4.5 -1.0 12.0]]]
   [difference [at-turn [spots 10 53.0 18.0 36.0 7.5 5.5 12.0]]]]]
 
-; ---- bracket: tube round the sideways motor, ring in front, hub on top. The tube's front is turned down for the thigh's cover, the hub's foot follows that step
-[let R_C 61.2] [let Z_C 2.0]              ; radius in front, where it begins
-[let bracket-tube [pipe [at-side [cz T_O -40.1 11.0]]
-  [difference [at-side [cz T_I -42.0 12.0]]]
-  [difference [at-side [difference [cz R_C [- Z_C 1.0] 13.0] [cz 80.0 Z_C 12.0]]]]
-  ; ten M4 into the ring, flat spots for their heads
-  [difference [at-side [fold-u [map [fn [k] [rotate 0.0 0.0 [* 36.0 k] [translate 0.0 0.0 5.5 [rotate 0.0 90.0 0.0 [union [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]] [translate 0.0 0.0 [+ R_C 0.05] [cylinder-n 4.1 6.0 32]]]]]]] [range 0 10]]]]]
-  [difference [intersection [bx -40.0 100.0 [+ Z_S 40.0] 23.0 160.0 870.0] [turn-cz 24.5 [+ Z_S 40.0] 870.0]]]]]  ; reaching the 9x M5
-[let bracket-hub [pipe [at-turn [union [cz 40.0 3.0 50.0] [cz 43.0 10.2 50.0]]]
-  [difference [at-turn [hub-cuts 14.0]]]
-  [difference [at-side [cz T_O -100.0 Z_C]]]
-  [difference [at-side [cz R_C [- Z_C 1.0] 12.0]]]
+; ---- hip-bracket: monolithic 7075-T651 CNC part combining sideways motor barrel, integral front bearing/motor ring, and top turn hub.
+; 100% L/R symmetric (2x identical). Front 9 mm stepped to R_C = 61.2 for thigh-head & thigh cover clearance.
+; Assembly: bolt 5x drive-sheet to top hub -> seat hub in turn bearing -> fasten turn 9x M5 through rear barrel & top R24.5 bore -> slide sideways 61816-2RS & RS04 in from open rear -> 10x M4x10 from front -> thigh-head + drive-pack from front.
+[let R_C 61.2] [let Z_C 2.0]              ; front nose radius, where it begins
+[let bracket-hub-raw [pipe [at-turn [union [cz 40.0 3.0 20.0] [cz 43.0 10.2 42.0]]]
+  [difference [at-side [cz T_O -100.0 -40.1]]]
   [difference [at-side [cz T_O 11.0 100.0]]]
   [difference [bx -80.0 40.0 600.0 80.0 220.0 [+ Z_S 20.0]]]]]
+[let bracket-barrel [union [at-side [cz T_O -40.1 Z_C]] [at-side [cz R_C [- Z_C 1.0] 11.0]]]]
+[let hip-bracket [pipe [union bracket-barrel bracket-hub-raw]
+  ; sideways motor cavity (open at rear z = -40.1 up to motor front face z = 0.0)
+  [difference [at-side [cz T_I -42.0 0.0]]]
+  ; integral front bearing seat (Ø100 x 10 mm) and 1 mm retaining lip (Ø92)
+  [difference [at-side [cz 50.0 -1.0 10.0]]]
+  [difference [at-side [cz 46.0 -1.0 12.0]]]
+  ; 10x M4x10 SHCS through integral front ring into sideways RS04 front face (accessible from front before thigh-head)
+  [difference [at-side [spots 10 53.0 18.0 36.0 4.5 -1.0 12.0]]]
+  [difference [at-side [spots 10 53.0 18.0 36.0 7.5 5.5 12.0]]]
+  ; turn hub internal bore (R31 down to barrel roof) and 12x M3 tapped drive-sheet holes
+  [difference [at-turn [cz 31.0 -1.0 15.5]]]
+  [difference [at-turn [spots 12 35.5 15.0 30.0 2.5 2.0 11.0]]]
+  ; vertical access opening through barrel roof (x <= 20.0 clears integral front ring at x = 20.1) for turn 9x M5
+  [difference [intersection [bx -40.0 100.0 [+ Z_S 40.0] 20.0 160.0 850.0] [turn-cz 24.5 [+ Z_S 40.0] 850.0]]]]]
 
 ; ---- pelvis tube, open on top for the cables. Ten M5 to the waist's saddles, countersunk from inside: true 90 degree cones, 9.4 across at the inner face
 [let saddle-spots #[#[32.0 -20.0] #[32.0 20.0] #[44.0 0.0] #[56.0 -20.0] #[56.0 20.0] #[-32.0 -20.0] #[-32.0 20.0] #[-44.0 0.0] #[-56.0 -20.0] #[-56.0 20.0]]]   ; degrees from straight up, y
@@ -114,5 +122,6 @@
   [difference [fold-u [map [fn [y] [fold-u [map [fn [k] [translate 0.0 y Z_P [rotate 0.0 [* 36.0 k] 0.0 [rotate 0.0 90.0 0.0 [translate 0.0 0.0 55.0 [cylinder-n 2.25 12.0 24]]]]]] [range 0 10]]]] #[-58.7 58.7]]]]]]
 [material "al" 0.80 0.82 0.85 0.9 0.4] [material "al7" 0.93 0.52 0.16 0.9 0.4] [material "blue" 0.36 0.62 0.80 0.9 0.4]
 ; in their places, for checks and pictures
-[let ring-side [at-side ring]] [let ring-pitch [at-pitch ring]]
+[let ring-pitch [at-pitch ring]]
 [let ring-pitch-r [mirror 0.0 0.0 0.0 0.0 1.0 0.0 ring-pitch]]
+[root pelvis-tube "al"] [root ring-pitch "al"] [root hip-arm "al7"] [root hip-bracket "al7"] [root drive-sheet "blue"] [root drive-spacer "al"] [root drive-washer "al"]
