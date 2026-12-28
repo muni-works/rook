@@ -1,8 +1,13 @@
 {
-  "J1": {
+  "J1A": {
     "ends": "without a net: MP",
     "by": "pad",
-    "why": "mechanical mounting feet of Amass XT90PW-M, soldered for mechanical retention only"
+    "why": "mechanical mounting feet of Amass XT90PW-M (Ch A), soldered for mechanical retention only"
+  },
+  "J1B": {
+    "ends": "without a net: MP",
+    "by": "pad",
+    "why": "mechanical mounting feet of Amass XT90PW-M (Ch B), soldered for mechanical retention only"
   },
   "U3": {
     "ends": "without a net: 19 (NC/PA9), 21 (NC/PA10)",

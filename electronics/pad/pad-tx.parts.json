@@ -14,6 +14,13 @@
   "lcsc": "C1983700"
  },
  {
+  "value": "SS510 100V 5A",
+  "footprint": "D_SMC",
+  "maker": "MDD",
+  "mpn": "SS510C",
+  "lcsc": "C19229"
+ },
+ {
   "value": "47u 100V polymer 35mR",
   "footprint": "CP_Elec_10x12.6",
   "maker": "APAQ",

@@ -9,6 +9,7 @@
   "BK_SW",
   "VBK_OUT",
   "VCHG_SW",
+  "ID_SRC",
   "VCHG_OUT",
   "CHG_POS"
  ],
@@ -59,6 +60,13 @@
     "R11.1"
    ],
    "why": "LM5050-1 IN sense pin (0.95 mm pitch) and 100 ohm VS filter resistor"
+  },
+  {
+   "net": "ID_SRC",
+   "pads": [
+    "D12.2"
+   ],
+   "why": "15 V gate-source Zener anode (< 5 mA fault clamp)"
   },
   {
    "net": "VCHG_OUT",

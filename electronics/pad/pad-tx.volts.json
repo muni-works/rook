@@ -26,6 +26,11 @@
    "fault": 12.6,
    "why": "LM5164 feedback"
   },
+  "AUX_OR": {
+   "high": 52,
+   "fault": 65,
+   "why": "Diode-OR 48 V housekeeping rail from VIN48_A and VIN48_B (D_AUX_A/B)"
+  },
   "AUX_PG": {
    "high": 3.4,
    "fault": 5.1,
@@ -416,10 +421,15 @@
    "fault": 5.1,
    "why": "3.3 V logic/ADC"
   },
-  "VIN48": {
+  "VIN48_A": {
    "high": 52,
    "fault": 65,
-   "why": "48 V PSU bus (TVS clamped < 65 V)"
+   "why": "Channel A independent 48 V PSU bus (UHP-500-48 #1, TVS clamped < 65 V)"
+  },
+  "VIN48_B": {
+   "high": 52,
+   "fault": 65,
+   "why": "Channel B independent 48 V PSU bus (UHP-500-48 #2, TVS clamped < 65 V)"
   },
   "VREF5": {
    "high": 5.1,

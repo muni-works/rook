@@ -140,6 +140,20 @@
   "lcsc": "C65189"
  },
  {
+  "value": "DMN10H220L-7 100V",
+  "footprint": "SOT-23",
+  "maker": "Diodes Incorporated",
+  "mpn": "DMN10H220L-7",
+  "lcsc": "C102615"
+ },
+ {
+  "value": "BZT52C15",
+  "footprint": "D_SOD-123",
+  "maker": "Diodes Incorporated",
+  "mpn": "BZT52C15-7-F",
+  "lcsc": "C177014"
+ },
+ {
   "value": "BAV21WS",
   "footprint": "D_SOD-323",
   "maker": "Diodes Incorporated",

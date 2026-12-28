@@ -7,7 +7,9 @@
   "from": 5.5,
   "fault": 10,
   "nets": [
-   "VIN48",
+   "VIN48_A",
+   "VIN48_B",
+   "AUX_OR",
    "A_VINF",
    "A_VBUS",
    "A_SWA",
@@ -25,7 +27,10 @@
    "AUX_BST"
   ],
   "parts": [
-   "D1",
+   "D1A",
+   "D1B",
+   "D_AUX_A",
+   "D_AUX_B",
    "F1",
    "F2",
    "F3",
@@ -447,11 +452,12 @@
   },
   {
    "mpn": [
-    "8.0SMDJ54CA"
+    "8.0SMDJ54CA",
+    "SS510C"
    ],
    "footprint": "D_SMC",
    "metal": "SMC",
-   "sheet": "Littelfuse 8.0SMDJ, p. 5"
+   "sheet": "Littelfuse 8.0SMDJ, p. 5 / MDD SS510C, p. 1"
   },
   {
    "mpn": [
