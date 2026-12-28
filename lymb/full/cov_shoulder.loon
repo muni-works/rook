@@ -1,0 +1,4 @@
+; Re-export shim for full/arm/cover/shoulder.loon (avoids symbol clash with arm_plates [front rear])
+[use full.arm.cover.shoulder [front rear]]
+[pub let sh-front front]
+[pub let sh-rear rear]

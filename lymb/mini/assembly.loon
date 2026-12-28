@@ -1,0 +1,77 @@
+; lymb mini v2: complete 6-DoF standalone desk arm assembly (pedestal + 6 motors + 17 metal parts + 11 smooth/shared covers + chuk).
+; Matches full/arm/arm.loon convention (canonical arm frame, 100% cache-friendly individual [root ...] solids).
+; Reuses full/arm's a3, a4, calm wrist covers (mid-shell, mid-lid, end), and arm-rs00-lathe chuk 1:1.
+; To mount upright on a Z-up workbench, rotate the assembly +90 deg about X and translate +132.0 in Z (see desk-base.loon).
+[use shared.robstride [rs02-body rs06-body rs00-body]]
+[use lymb.mini.lib [cyz]]
+[use lymb.mini.desk-base [base-plate j1-deck gusset-l gusset-r bulkhead]]
+[use lymb.mini.frame [J1_FACE_Y J2_FACE_X J3_FACE_Z J4_Z J4_FACE_Y W6_MINI W7_MINI
+  bracket arm-front arm-rear ring block tie elbow-leg elbow-back a2-mini a3-mini a4-mini pin s-j1 s-j2a s-j2b s-j3 s-j4]]
+[use lymb.mini.cover [turret-front turret-rear upper-shell upper-lid elbow-shell elbow-lid fore-collar fore-cheek mid-shell-mini mid-lid-mini end-mini]]
+
+[let y-out  [fn [y z o] [translate 0.0 y z [rotate -90.0 0.0 0.0 o]]]]
+[let y-neg  [fn [y z o] [translate 0.0 y z [rotate  90.0 0.0 0.0 o]]]]
+[let x-out  [fn [x z o] [translate x 0.0 z [rotate 0.0 90.0 0.0 o]]]]
+; Place Z-up desk pedestal flush against J1 RS02 front mounting face (J1_FACE_Y = -62.0)
+[let on-j1  [fn [o] [rotate -90.0 0.0 0.0 [translate 0.0 0.0 -132.0 o]]]]
+; Exact manufacturing chuk CAD is mini/head/neck/chuk/arm-rs00-lathe.loon (bolted to a4 at z = -349.5)
+[let chuk-vis [union [cyz 31.0 -359.0 -349.5] [cyz 28.4 -365.0 -359.0]]]
+
+[material "pedestal" 0.22 0.24 0.27 0.85 0.35]
+[material "al7075"   0.78 0.80 0.83 0.90 0.25]
+[material "motor"    0.07 0.07 0.08 0.35 0.42]
+[material "shell"    0.93 0.92 0.89 0.04 0.38]
+
+; Link 0: Desk pedestal + J1 RS02 stator
+[root [on-j1 base-plate] "pedestal"]
+[root [on-j1 j1-deck]    "pedestal"]
+[root [on-j1 gusset-l]   "pedestal"]
+[root [on-j1 gusset-r]   "pedestal"]
+[root [on-j1 bulkhead]   "pedestal"]
+[root [y-out J1_FACE_Y 0.0 rs02-body] "motor"]
+
+; Link 1: J1 yaw (bracket, spacers, pin, turret collar)
+[root bracket "al7075"]
+[root [y-out -58.0 0.0 s-j1] "al7075"]
+[root [x-out -37.5 0.0 pin]  "al7075"]
+[root [x-out 26.5 0.0 s-j2a] "al7075"]
+[root [x-out 32.5 0.0 s-j2b] "al7075"]
+[root turret-front "shell"]
+[root turret-rear  "shell"]
+
+; Link 2: J2 pitch (RS06, symmetric arm plates, J3 ring, RS00, smooth upper-arm covers)
+[root [x-out J2_FACE_X 0.0 rs06-body] "motor"]
+[root arm-front "al7075"]
+[root arm-rear  "al7075"]
+[root [translate 0.0 0.0 J3_FACE_Z [rotate 180.0 0.0 0.0 ring]] "al7075"]
+[root [translate 0.0 0.0 J3_FACE_Z [rotate 180.0 0.0 0.0 rs00-body]] "motor"]
+[root upper-shell "shell"]
+[root upper-lid   "shell"]
+
+; Link 3: J3 roll (s-j3, block, tie, flat elbow plates, J4 RS00, smooth elbow covers)
+[root [translate 0.0 0.0 -107.0 s-j3]  "al7075"]
+[root [translate 0.0 0.0 -115.0 block] "al7075"]
+[root [translate 0.0 0.0 -144.0 tie]   "al7075"]
+[root elbow-leg  "al7075"]
+[root elbow-back "al7075"]
+[root [y-neg J4_FACE_Y J4_Z rs00-body] "motor"]
+[root elbow-shell "shell"]
+[root elbow-lid   "shell"]
+
+; Link 4: J4 elbow (s-j4, flat a2-mini w/ 4 A fuse bay, J6 RS00, smooth forearm covers)
+[root [y-out -26.25 J4_Z s-j4] "al7075"]
+[root a2-mini "al7075"]
+[root [y-out 24.75 W6_MINI rs00-body] "motor"]
+[root fore-collar "shell"]
+[root fore-cheek  "shell"]
+
+; Link 5: J6 wrist yaw (1:1 shared full/arm a3 + J7 RS00 + calm wrist mid covers)
+[root a3-mini "al7075"]
+[root [x-out 24.75 W7_MINI rs00-body] "motor"]
+[root mid-shell-mini "shell"]
+[root mid-lid-mini   "shell"]
+
+; Link 6: J7 wrist pitch (1:1 shared full/arm a4 + calm wrist end cover + arm-rs00-lathe chuk)
+[root a4-mini  "al7075"]
+[root chuk-vis "al7075"]
+[root end-mini "shell"]

@@ -1,0 +1,90 @@
+; lymb full: complete 7-DoF standalone desk arm assembly (heavy-duty pedestal + 7 motors + 100% of full/arm's 19 metal parts & 14 covers).
+; Matches full/arm/arm.loon convention (canonical arm frame, 100% cache-friendly individual [root ...] solids).
+; To mount upright on a Z-up workbench, rotate the assembly +90 deg about X and translate +169.3 in Z (see desk-base.loon).
+[use shared.robstride [rs03-body rs06-body rs00-body]]
+[use lymb.mini.lib [cyz]]
+[use lymb.full.desk-base [base-plate j1-deck gusset-l gusset-r bulkhead]]
+[use full.arm.shoulder_bracket [bracket]]
+[use full.arm.arm_plates [front rear]]
+[use full.arm.elbow_leg [leg back]]
+[use full.arm.small_parts [s5 t5 t3 t6 ring pin block tie]]
+[use full.arm.forearm [a1 a2 a3 a4]]
+[use lymb.full.cov_shoulder [sh-front sh-rear]]
+[use lymb.full.cov_top [top-shell top-lid]]
+[use lymb.full.cov_upper [up-shell up-lid]]
+[use lymb.full.cov_elbow [el-shell el-lid el-strip]]
+[use full.arm.cover.wrist [fore-shell fore-lid mid-shell mid-lid end]]
+
+[let ZE -291.0] [let W6 -426.5] [let W7 -488.5]
+[let y-out [fn [y z o] [translate 0.0 y z [rotate -90.0 0.0 0.0 o]]]]
+[let x-out [fn [x z o] [translate x 0.0 z [rotate 0.0 90.0 0.0 o]]]]
+; Place Z-up desk pedestal flush against J1 RS03 front mounting face (y = -77.3)
+[let on-j1 [fn [o] [rotate -90.0 0.0 0.0 [translate 0.0 0.0 -169.3 o]]]]
+[let chuk-vis [union [cyz 31.0 -536.5 -527.0] [cyz 28.4 -542.5 -536.5]]]
+
+[material "pedestal" 0.22 0.24 0.27 0.85 0.35]
+[material "al7075"   0.78 0.80 0.83 0.90 0.25]
+[material "motor"    0.07 0.07 0.08 0.35 0.42]
+[material "shell"    0.93 0.92 0.89 0.04 0.38]
+
+; Link 0: Heavy-duty desk pedestal + J1 RS03 stator
+[root [on-j1 base-plate] "pedestal"]
+[root [on-j1 j1-deck]    "pedestal"]
+[root [on-j1 gusset-l]   "pedestal"]
+[root [on-j1 gusset-r]   "pedestal"]
+[root [on-j1 bulkhead]   "pedestal"]
+[root [y-out -77.3 0.0 rs03-body] "motor"]
+
+; Link 1: J1 yaw (100% full/arm)
+[root bracket "al7075"]
+[root [y-out -74.8 0.0 s5] "al7075"]
+[root [x-out -41.0 0.0 pin] "al7075"]
+[root [x-out 31.0 0.0 s5] "al7075"]
+[root [x-out 36.0 0.0 s5] "al7075"]
+[root sh-front "shell"]
+[root sh-rear  "shell"]
+
+; Link 2: J2 pitch
+[root [x-out 28.5 0.0 rs03-body] "motor"]
+[root front "al7075"]
+[root rear  "al7075"]
+[root [translate 0.0 0.0 -106.0 [rotate 180.0 0.0 0.0 ring]] "al7075"]
+[root [translate 0.0 0.0 -106.0 [rotate 180.0 0.0 0.0 rs06-body]] "motor"]
+[root top-shell "shell"]
+[root top-lid   "shell"]
+
+; Link 3: J3 roll
+[root [translate 0.0 0.0 -112.5 t5]    "al7075"]
+[root [translate 0.0 0.0 -115.5 t3]    "al7075"]
+[root [translate 0.0 0.0 -123.5 block] "al7075"]
+[root [translate 0.0 0.0 -242.0 tie]   "al7075"]
+[root leg  "al7075"]
+[root back "al7075"]
+[root [y-out 19.5 ZE rs06-body] "motor"]
+[root up-shell "shell"]
+[root up-lid   "shell"]
+
+; Link 4: J4 elbow
+[root [y-out 21.0 ZE t6] "al7075"]
+[root a1 "al7075"]
+[root [translate 0.0 0.0 -392.1 [rotate 180.0 0.0 0.0 rs00-body]] "motor"]
+[root el-shell "shell"]
+[root el-lid   "shell"]
+[root el-strip "shell"]
+
+; Link 5: J5 forearm roll
+[root a2 "al7075"]
+[root [y-out 24.75 W6 rs00-body] "motor"]
+[root fore-shell "shell"]
+[root fore-lid   "shell"]
+
+; Link 6: J6 wrist yaw
+[root a3 "al7075"]
+[root [x-out 24.75 W7 rs00-body] "motor"]
+[root mid-shell "shell"]
+[root mid-lid   "shell"]
+
+; Link 7: J7 wrist pitch
+[root a4 "al7075"]
+[root chuk-vis "al7075"]
+[root end "shell"]

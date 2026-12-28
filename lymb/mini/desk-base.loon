@@ -1,0 +1,79 @@
+; lymb mini v2: standalone desk pedestal for horizontal J1 RS02 yaw mounting (~$45 SendCutSend).
+; FRAME     pedestal world frame: z = 0 is the workbench top, +z up = J1 yaw axis.
+;           J1 RS02 front mounting face sits at z = 70.0 (body hangs z = 28.5..70.0, 18.5 mm wire/plug air above base plate).
+; METAL     flat laser-cut 6061-T6 plate (zero welding, zero bending, zero 3D milling):
+;           base-plate  10 mm 6061-T6, 180 x 180 mm, 4x M8 bench thru-bolts (140x140) + 2x C-clamp wings (x +-62..+-90)
+;           j1-deck      8 mm 6061-T6, 112 x 112 mm, RS02 front 9x M3 CSK + 3x 3.0 loc holes + 43.2 centring bore
+;           gusset-l/r   8 mm 6061-T6, 2x identical vertical trapezoid ribs at x = +-48.0 (edge-tapped M5 top & bottom, M4 rear)
+;           bulkhead     4 mm 6061-T6, rear panel at y = -64.0..-60.0 with 22.3 mm E-stop knockout + XT30(2+2)-M mount
+; SCREWS    12.9 steel: 9x M3x12 FHCS (J1 RS02 front), 8x M5x16 FHCS (gussets to base & deck), 4x M4x12 FHCS (bulkhead)
+;           Bench hold-down: 4x M8 thru-bolts (140x140 mm) OR 2x heavy desk C-clamps on the +-X clamping wings.
+[use shared.robstride [RS02_FRONT_PTS RS02_LOC_PTS]]
+[use lymb.mini.lib [flat bar slab rrect cyz cyy hz hy kz ky]]
+
+[pub let J1_FACE_Z 70.0]
+[let BASE_T 10.0]
+[let DECK_T 8.0]
+[let DECK_Z0 [- J1_FACE_Z DECK_T]]      ; 62.0
+[let GUS_X 48.0]                         ; gusset centre x (+-48.0), thickness 8.0 -> x = +-44.0..+-52.0
+[let GUS_T 8.0]
+
+; Shared hole patterns
+[let BENCH_M8  #[#[-70.0 -70.0] #[70.0 -70.0] #[70.0 70.0] #[-70.0 70.0]]]
+[let GUS_BOT_M5 #[#[-48.0 -40.0] #[-48.0 40.0] #[48.0 -40.0] #[48.0 40.0]]]
+[let GUS_TOP_M5 #[#[-48.0 -36.0] #[-48.0 36.0] #[48.0 -36.0] #[48.0 36.0]]]
+[let BLK_M4     #[#[-48.0 22.0] #[-48.0 50.0] #[48.0 22.0] #[48.0 50.0]]]
+
+; ---- 1. Base plate: 180 x 180 x 10 mm 6061-T6 (z = 0..10) ----
+; 4x M8 bench thru-holes + 4x M5 bottom CSK into gussets + 2x wide C-clamp landing zones along +-X edges
+[let base-cuts [union
+  [hz BENCH_M8 9.0 -2.0 12.0]
+  [union
+    [union [hz GUS_BOT_M5 5.5 -2.0 12.0] [kz GUS_BOT_M5 5.5 10.4 2.45 -2.0]]
+    [cyz 14.0 -2.0 12.0]]]]
+[pub let base-plate [difference base-cuts [flat [rrect -90.0 90.0 -90.0 90.0 12.0] 0.0 BASE_T]]]
+
+; ---- 2. J1 RS02 mounting deck: 112 x 112 x 8 mm 6061-T6 (z = 62..70) ----
+; Bore 43.2 locates RS02 fixed ring (43.0 0/-0.1); 9x M3 CSK flush on top face z=70 (6 mm into RS02 8 mm threads); 4x M5 CSK into gussets
+[let deck-cuts [union
+  [cyz 21.6 60.0 72.0]
+  [union
+    [union [hz RS02_FRONT_PTS 3.4 60.0 72.0] [kz RS02_FRONT_PTS 3.4 6.4 [- J1_FACE_Z 1.6] 72.0]]
+    [union
+      [hz RS02_LOC_PTS 3.0 60.0 72.0]
+      [union [hz GUS_TOP_M5 5.5 60.0 72.0] [kz GUS_TOP_M5 5.5 10.4 [- J1_FACE_Z 2.55] 72.0]]]]]]
+[pub let j1-deck [difference deck-cuts [flat [rrect -56.0 56.0 -56.0 56.0 12.0] DECK_Z0 J1_FACE_Z]]]
+
+; ---- 3. Vertical gusset ribs (2x identical, 8 mm 6061-T6, z = 10..62, y = -60..+60) ----
+; Trapezoid widest at base (y = -60..+60), tapering to deck edge (y = -52..+52) with top/bottom M5 & rear M4 tapped holes
+[let gus-prof #[#[-60.0 10.0] #[60.0 10.0] #[52.0 62.0] #[-52.0 62.0] #[-60.0 54.0]]]
+[let gus-at [fn [xc]
+  [let x0 [- xc [/ GUS_T 2.0]]]
+  [let x1 [+ xc [/ GUS_T 2.0]]]
+  [let taps-bot [hz #[#[xc -40.0] #[xc 40.0]] 4.2 8.0 24.0]]
+  [let taps-top [hz #[#[xc -36.0] #[xc 36.0]] 4.2 48.0 64.0]]
+  [let taps-rear [hy #[#[xc 22.0] #[xc 50.0]] 3.3 -62.0 -48.0]]
+  ; light oval cable-access window in side of gusset (R8 ends)
+  [let win [translate [- x0 2.0] 0.0 0.0 [bar [rrect -22.0 22.0 22.0 48.0 8.0] -2.0 [+ GUS_T 4.0]]]]
+  [difference [union [union taps-bot taps-top] [union taps-rear win]] [bar gus-prof x0 x1]]]]
+[pub let gusset-l [gus-at [- 0.0 GUS_X]]]
+[pub let gusset-r [gus-at GUS_X]]
+
+; ---- 4. Rear safety & power/CAN bulkhead: 4 mm 6061-T6 (y = -64..-60, x = -56..+56, z = 10..56) ----
+; Left cutout: standard 22.3 mm E-stop panel hole (IDEC XW1E-BV402M-R) + 3.2x1.8 anti-rotation notch
+; Right cutout: XT30(2+2)-M panel mount (15.6 x 8.2 rounded rect + 2x M2.5 mounting holes at +-10.5 mm)
+[let estop-cut [union
+  [translate -22.0 0.0 34.0 [cyy 11.15 -66.0 -58.0]]
+  [slab #[#[-23.6 43.5] #[-20.4 43.5] #[-20.4 46.8] #[-23.6 46.8]] -66.0 -58.0]]]
+[let xt30-cut [union
+  [slab [rrect 14.2 29.8 29.9 38.1 2.0] -66.0 -58.0]
+  [hy #[#[11.5 34.0] #[32.5 34.0]] 2.8 -66.0 -58.0]]]
+[let blk-holes [union [hy BLK_M4 4.5 -66.0 -58.0] [ky BLK_M4 4.5 8.4 -61.8 -66.0]]]
+[pub let bulkhead [difference [union [union estop-cut xt30-cut] blk-holes] [slab [rrect -56.0 56.0 10.0 56.0 6.0] -64.0 -60.0]]]
+
+[material "al6061" 0.75 0.77 0.80 0.88 0.28]
+[root base-plate "al6061"]
+[root j1-deck "al6061"]
+[root gusset-l "al6061"]
+[root gusset-r "al6061"]
+[root bulkhead "al6061"]
