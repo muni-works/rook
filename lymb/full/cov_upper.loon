@@ -1,0 +1,4 @@
+; Re-export shim for full/arm/cover/upper.loon
+[use full.arm.cover.upper [shell lid]]
+[pub let up-shell shell]
+[pub let up-lid lid]

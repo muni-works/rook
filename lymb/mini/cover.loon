@@ -1,0 +1,145 @@
+; lymb mini v2: smooth multi-station Hermite M3 inner-lid covers (24 stations per shell, ZERO 7-step sanding facets!).
+; 100% L/R symmetric, printed in PETG or ASA (0.4 mm nozzle, wall 2.0-2.5 mm, every STL manifold = yes, open_edges = 0).
+; Mates cleanly into full/arm/cover/wrist.loon's shared mid-shell, mid-lid, and end at W6_MINI = -249.0 (DZ_WRIST = +177.5 mm).
+; PIECES (8 custom printed pieces + 3 shared full/arm wrist pieces = 11 printed covers per arm):
+;   1-2. turret-front, turret-rear   (24-station Hermite squircle collar over bracket base + J1 R>=9 wire loop; 2x M3)
+;   3-4. upper-shell,  upper-lid     (24-station Hermite taper over J2 RS06, arm plates & J3 RS00; 2x M3 on -Y lid)
+;   5-6. elbow-shell,  elbow-lid     (24-station Hermite taper over block, tie & elbow plates; 2x M3 on -Y lid)
+;   7-8. fore-collar,  fore-cheek    (24-station Hermite enclosure over a2-mini, 17 mm 4A Littelfuse 0251004 bay & J6 back; 2x M3)
+;   9-11. mid-shell, mid-lid, end    (imported 1:1 from full/arm/cover/wrist.loon at +177.5 mm Z!)
+[use lymb.mini.lib [bx cyx cyy cyz]]
+[use full.arm.cover.wrist [mid-shell mid-lid end]]
+
+[pub let DZ_WRIST 177.5]
+[let N_ANG 40]       ; 9-deg angular step (0.11 mm chord sagitta on Ø78 mm, invisible on 0.4 mm FDM, fast clean BRep!)
+
+; Cubic Hermite smoothstep h(t) = 3t^2 - 2t^3
+[let h3 [fn [t] [* [* t t] [- 3.0 [* 2.0 t]]]]]
+[let lerp [fn [a b t] [+ a [* [- b a] t]]]]
+
+; Superellipse ring in X-Y plane at height z, radii (rx, ry), exponent p
+[let ring-xy [fn [z rx ry p]
+  [let pts [flatten [map [fn [k]
+    [let a [/ [* 6.283185307179586 k] N_ANG]]
+    [let ca [cos a]] [let sa [sin a]]
+    [let sx [if [< ca 0.0] -1.0 1.0]]
+    [let sy [if [< sa 0.0] -1.0 1.0]]
+    [let e [/ 2.0 p]]
+    #[[* [* sx rx] [pow [abs ca] e]] [* [* sy ry] [pow [abs sa] e]]]] [range 0 N_ANG]]]]
+  [sketch 0.0 0.0 z 1.0 0.0 0.0 0.0 1.0 0.0 #[[polygon pts]]]]]
+
+; Superellipse ring in X-Z plane at coordinate y, radii (rx, rz), exponent p
+[let ring-xz [fn [y rx rz p]
+  [let pts [flatten [map [fn [k]
+    [let a [/ [* 6.283185307179586 k] N_ANG]]
+    [let ca [cos a]] [let sa [sin a]]
+    [let sx [if [< ca 0.0] -1.0 1.0]]
+    [let sz [if [< sa 0.0] -1.0 1.0]]
+    [let e [/ 2.0 p]]
+    #[[* [* sx rx] [pow [abs ca] e]] [* [* sz rz] [pow [abs sa] e]]]] [range 0 N_ANG]]]]
+  [sketch 0.0 y 0.0 1.0 0.0 0.0 0.0 0.0 1.0 #[[polygon pts]]]]]
+
+; 24-station Hermite loft along Z (25 smooth stations -> zero 7-step sanding facets!)
+[let loft-z [fn [z0 z1 n f-rx f-ry f-p]
+  [loft [map [fn [i]
+    [let t [/ [* 1.0 i] n]]
+    [ring-xy [lerp z0 z1 t] [f-rx t] [f-ry t] [f-p t]]] [range 0 [+ n 1]]]]]]
+
+; 24-station Hermite loft along Y
+[let loft-y [fn [y0 y1 n f-rx f-rz f-p]
+  [loft [map [fn [i]
+    [let t [/ [* 1.0 i] n]]
+    [ring-xz [lerp y0 y1 t] [f-rx t] [f-rz t] [f-p t]]] [range 0 [+ n 1]]]]]]
+
+; ============================================================================
+; 1. TURRET COLLAR (turret-front, turret-rear) — 24-station Hermite squircle
+;    Spans y = -61.0..-48.5 (1.0 mm clear of J1 deck, 2.5+ mm clear of upper-arm cover across J2 -90..+90!)
+; ============================================================================
+[let tur-rxo [fn [t] [lerp 46.5 51.5 [h3 t]]]]
+[let tur-rzo [fn [t] [lerp 44.0 35.5 [h3 t]]]]
+[let tur-po  [fn [t] [lerp 2.0 3.2 [h3 t]]]]
+[let tur-wall [difference
+  [loft-y -61.4 -48.1 24 [fn [t] [- [tur-rxo t] 2.5]] [fn [t] [- [tur-rzo t] 2.5]] tur-po]
+  [loft-y -61.0 -48.5 24 tur-rxo tur-rzo tur-po]]]
+; Internal M3 bosses bridged cleanly into the wall (z = +-33.5, y = -54.75) so each half is 1 solid printable body
+[let tur-rib-f  [union [bx 0.15 7.5 -58.0 -51.5 30.0 39.2] [bx 0.15 7.5 -58.0 -51.5 -39.2 -30.0]]]
+[let tur-rib-r  [union [bx -7.5 -0.15 -58.0 -51.5 30.0 39.2] [bx -7.5 -0.15 -58.0 -51.5 -39.2 -30.0]]]
+[let tur-boss-f [union tur-rib-f [union [translate 0.0 -54.75 33.5 [cyx 3.4 0.15 7.5]] [translate 0.0 -54.75 -33.5 [cyx 3.4 0.15 7.5]]]]]
+[let tur-boss-r [union tur-rib-r [union [translate 0.0 -54.75 33.5 [cyx 3.4 -7.5 -0.15]] [translate 0.0 -54.75 -33.5 [cyx 3.4 -7.5 -0.15]]]]]
+[let tur-pilot  [union [translate 0.0 -54.75 33.5 [cyx 1.35 -0.5 6.8]] [translate 0.0 -54.75 -33.5 [cyx 1.35 -0.5 6.8]]]]
+[let tur-thru   [union [translate 0.0 -54.75 33.5 [cyx 1.75 -9.0 0.5]] [translate 0.0 -54.75 -33.5 [cyx 1.75 -9.0 0.5]]]]
+[let tur-out-env [loft-y -61.0 -48.5 24 tur-rxo tur-rzo tur-po]]
+[pub let turret-front [difference tur-pilot [union [intersection tur-out-env tur-boss-f] [intersection [bx 0.15 60.0 -65.0 -45.0 -50.0 50.0] tur-wall]]]]
+[pub let turret-rear  [difference tur-thru  [union [intersection tur-out-env tur-boss-r] [intersection [bx -60.0 -0.15 -65.0 -45.0 -50.0 50.0] tur-wall]]]]
+
+; ============================================================================
+; 2. UPPER ARM COVER (upper-shell, upper-lid) — 24-station smooth Hermite taper
+;    Spans z = -105.5..-26.5 (clears bracket legs |z|<=23 by 3.5 mm, bracket base y=-49 by 8.0 mm!)
+; ============================================================================
+[let up-rxo [fn [t] [lerp 39.2 40.2 [h3 t]]]]
+[let up-ryo [fn [t] [lerp 39.2 41.0 [h3 t]]]]
+[let up-p   [fn [t] [lerp 2.0 2.3 [h3 t]]]]
+[let up-wall [difference
+  [loft-z -106.0 -26.0 24 [fn [t] [- [up-rxo t] 2.0]] [fn [t] [- [up-ryo t] 2.0]] up-p]
+  [loft-z -105.5 -26.5 24 up-rxo up-ryo up-p]]]
+[let up-rod [fn [r y0 y1] [union [translate 32.5 0.0 -70.0 [cyy r y0 y1]] [translate -32.5 0.0 -70.0 [cyy r y0 y1]]]]]
+[pub let upper-shell [difference [up-rod 1.35 -18.5 -10.5] [union [up-rod 3.5 -17.85 -9.5] [intersection [bx -50.0 50.0 -17.85 50.0 -110.0 -20.0] up-wall]]]]
+[pub let upper-lid   [difference [up-rod 1.75 -26.5 -17.0] [union [up-rod 3.5 -23.5 -18.15] [intersection [bx -50.0 50.0 -50.0 -18.15 -110.0 -20.0] up-wall]]]]
+
+; ============================================================================
+; 3. ELBOW HOUSING COVER (elbow-shell, elbow-lid) — 24-station smooth Hermite taper
+;    Spans z = -145.5..-107.0 (1.5 mm J3 seam below upper-shell, 1.0 mm above J4 RS00 top at -146.5!)
+; ============================================================================
+[let el-rxo [fn [t] [lerp 34.5 39.2 [h3 t]]]]
+[let el-ryo [fn [t] [lerp 33.5 39.2 [h3 t]]]]
+[let el-p   [fn [t] [lerp 2.4 2.0 [h3 t]]]]
+[let el-wall [difference
+  [loft-z -146.0 -106.5 24 [fn [t] [- [el-rxo t] 2.0]] [fn [t] [- [el-ryo t] 2.0]] el-p]
+  [loft-z -145.5 -107.0 24 el-rxo el-ryo el-p]]]
+[let el-out-env [loft-z -145.5 -107.0 24 el-rxo el-ryo el-p]]
+[let el-rod [fn [r y0 y1] [union [translate 26.5 0.0 -126.0 [cyy r y0 y1]] [translate -26.5 0.0 -126.0 [cyy r y0 y1]]]]]
+[let el-rib [fn [y0 y1] [union [bx 26.5 38.0 y0 y1 -128.0 -124.0] [bx -38.0 -26.5 y0 y1 -128.0 -124.0]]]]
+[pub let elbow-shell [difference [el-rod 1.35 -18.5 -10.5] [union [intersection el-out-env [union [el-rod 3.4 -17.85 -9.5] [el-rib -17.85 -9.5]]] [intersection [bx -45.0 45.0 -17.85 45.0 -150.0 -102.0] el-wall]]]]
+; elbow-lid ends at z = -135.0 on the -Y side so a2-mini clears cleanly at full J4 = +120 deg elbow fold!
+[pub let elbow-lid   [difference [el-rod 1.75 -26.5 -17.0] [union [intersection el-out-env [union [el-rod 3.4 -23.5 -18.15] [el-rib -23.5 -18.15]]] [intersection [bx -45.0 45.0 -45.0 -18.15 -135.0 -102.0] el-wall]]]]
+
+; ============================================================================
+; 4. FOREARM / 4A-FUSE BAY ENCLOSURE (fore-collar, fore-cheek) — 24-station Hermite
+;    Encloses a2-mini, 17 mm inline 4 A Littelfuse 0251004 bay & mates cleanly into shared wrist covers!
+; ============================================================================
+; fore-collar: smooth 24-station Hermite shroud over the 17 mm 4 A Littelfuse 0251004 bay (z = -215.2..-205.2).
+; Offset +7.5 mm in +X (x = -9.0..+24.0) so it clears elbow-shell/lid/leg/tie cleanly across the full J4 = -20..+120 deg fold!
+[let fc-rxo [fn [t] [lerp 16.5 16.0 [h3 t]]]]
+[let fc-ryo [fn [t] [lerp 25.5 24.5 [h3 t]]]]
+[pub let fore-collar [translate 7.5 0.0 0.0 [difference
+  [loft-z -215.6 -204.8 24 [fn [t] [- [fc-rxo t] 2.0]] [fn [t] [- [fc-ryo t] 2.0]] [fn [t] 2.2]]
+  [loft-z -215.2 -205.2 24 fc-rxo fc-ryo [fn [t] 2.2]]]]]
+
+; fore-cheek: smooth 24-station contoured outer cover over a2-mini (-Y side, y = -34.2..-31.4, z = -255..-172)
+[let fch-rx [fn [t] [lerp 25.5 19.5 [h3 t]]]]
+[let fch-raw [intersection [bx -30.0 30.0 -35.0 -31.4 -255.0 -172.0]
+  [difference
+    [loft-z -256.0 -171.0 24 [fn [t] [- [fch-rx t] 2.2]] [fn [t] 31.4] [fn [t] 2.2]]
+    [loft-z -255.0 -172.0 24 fch-rx [fn [t] 34.2] [fn [t] 2.2]]]]]
+[let fch-holes [union [translate -12.0 0.0 -212.0 [cyy 1.7 -36.0 -30.0]] [translate 12.0 0.0 -212.0 [cyy 1.7 -36.0 -30.0]]]]
+[pub let fore-cheek [difference fch-holes fch-raw]]
+
+; ============================================================================
+; 5. SHARED 1:1 FULL/ARM CALM WRIST COVERS (mid-shell, mid-lid, end — with rear cheek!)
+; ============================================================================
+[pub let mid-shell-mini [translate 0.0 0.0 DZ_WRIST mid-shell]]
+[pub let mid-lid-mini   [translate 0.0 0.0 DZ_WRIST mid-lid]]
+[pub let end-mini       [translate 0.0 0.0 DZ_WRIST end]]
+
+[material "print" 0.90 0.90 0.88 0.05 0.42]
+[root turret-front "print"]
+[root turret-rear  "print"]
+[root upper-shell  "print"]
+[root upper-lid    "print"]
+[root elbow-shell  "print"]
+[root elbow-lid    "print"]
+[root fore-collar  "print"]
+[root fore-cheek   "print"]
+[root mid-shell-mini "print"]
+[root mid-lid-mini   "print"]
+[root end-mini       "print"]

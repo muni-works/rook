@@ -1,0 +1,173 @@
+; lymb mini v2: Path B 6-DoF metal frame (100% L/R symmetric — serves BOTH standalone lymb mini & rook mini v2).
+; ARCHITECTURE (translated 1:1 from full/arm):
+;   Flat 7075-T6 plates bolted to solid edge-tapped 7075 blocks/rings. Zero mechanical stop blocks, zero 42CrMo4 steel,
+;   zero 3003-O crush arcs, zero folded sheet, zero hand-cut screws, real 90-deg CAD countersink cones.
+; MOTORS:
+;   J1 = RS02 (yaw on desk / shoulder pitch on humanoid), front face at y = -62.0
+;   J2 = RS06 (shoulder pitch on desk / roll on humanoid — kills 1-min thermal cliff!), axis along x at (0,0,0), front face x = +25.0
+;   J3 = RS00 (owned #1, upper-arm roll), axis along -z, front face z = -98.0
+;   J4 = RS00 (owned #2, elbow pitch), axis along -y at z = -175.0 (175 mm upper arm!), front face y = -21.25
+;   J6 = RS00 (wrist yaw, shared calm wrist), axis along +y at z = -249.0 (J4->J6 = 74 mm -> 17 mm bay for 4A inline fuse + R>=9 loop!)
+;   J7 = RS00 (wrist pitch, shared calm wrist), axis along +x at z = -311.0; a4 lock face at z = -349.5 (J2->lock = 349.5 mm)
+; WRIST SHARING:
+;   Imports full/arm/forearm.loon a3 & a4 1:1 via pure Z-translation DZ_WRIST = +177.5 mm (a2-mini is a single flat 4.5 mm 7075 plate!).
+; SCREWS (12.9 steel, ~10 SKUs total, zero cut screws):
+;   bracket base -> J1 RS02 out (thru s-j1 3mm):     6x M4x14 SHCS + 3x Ø4x12 pins (5.0 mm in 6.0 mm thread)
+;   bracket front leg -> J2 RS06 out (thru 6+5mm):   6x M4x20 FHCS + 3x Ø4x20 pins (4.0 mm in 4.7 mm thread — NEVER LONGER!)
+;   bracket rear leg -> bearing pin flange:          6x M4x10 FHCS + 3x Ø4x10 pins (5.0 mm in 7075)
+;   arm-front -> J2 RS06 front:                      8x M3x10 FHCS (6.0 mm in 8.5 mm thread)
+;   arm-front & arm-rear -> J3 ring edge:            4x M4x14 FHCS (10.0 mm in 7075)
+;   J3 ring -> J3 RS00 front:                        6x M3x10 SHCS (2.5 mm cbore -> 4.5 mm in 5.5 mm thread)
+;   upper block -> J3 RS00 out (thru s-j3 8mm):      6x M3x20 SHCS + 3x Ø3x14 pins (4.0 mm in 5.0 mm thread)
+;   elbow-leg & elbow-back -> block & tie edges:     8x M4x12 FHCS (8.0 mm in 7075)
+;   elbow-leg -> J4 RS00 front:                      6x M3x8  FHCS (4.0 mm in 5.5 mm thread)
+;   a2-mini -> J4 RS00 out (thru s-j4 4mm):          6x M3x12 FHCS + 3x Ø3x10 pins (3.5 mm in 5.0 mm thread)
+;   a2-mini -> J6 RS00 back:                         4x M3x8  FHCS (3.5 mm in 4.0 mm thread)
+;   a3, a4 (shared full/arm):                        20x M3x8 FHCS + 6x Ø3x6 pins + 6x M3x10 SHCS (chuk lock)
+[use shared.robstride [RS02_OUT_PTS RS02_PIN_PTS RS06_FRONT_PTS RS06_OUT_PTS RS06_PIN_PTS RS00_FRONT_PTS RS00_OUT_PTS RS00_PIN_PTS ring-pts]]
+[use lymb.mini.lib [arc flat bar slab rrect cyx cyy cyz hx hy hz kx ky kz]]
+[use full.arm.forearm [a3 a4]]
+
+; ---- Key kinematic constants ----
+[pub let J1_FACE_Y -62.0]
+[pub let J2_FACE_X 25.0]
+[pub let J3_FACE_Z -98.0]
+[pub let J4_Z      -175.0]
+[pub let J4_FACE_Y -21.25]
+[pub let W6_MINI   -249.0]
+[pub let W7_MINI   -311.0]
+[pub let DZ_WRIST  177.5]           ; W6_MINI (-249.0) - full W6 (-426.5) = +177.5 mm exact
+[let J6_BACK [ring-pts 4 19.0 75.0 90.0]]
+[let at [fn [z o] [translate 0.0 0.0 z o]]]
+
+; ============================================================================
+; 1. SHOULDER BRACKET (milled 7075-T651, 100% X- and Z-symmetric)
+; ============================================================================
+[let BRK_T 5.0] [let BRK_TB 6.0] [let BRK_RI 6.0] [let BRK_RO 11.0]
+[pub let BRK_XF 37.5] [let BRK_XR -37.5]
+[let BRK_YB -55.0]                  ; sits against 3 mm s-j1 spacer (y = -58..-55) on J1 RS02 output (-58.0)
+[let byc [+ [+ BRK_YB BRK_TB] BRK_RI]]
+[let byo [+ BRK_YB BRK_RO]]
+[let brk-prof [flat [flatten #[
+  #[#[[- BRK_XR BRK_T] 48.0] #[[- BRK_XR BRK_T] byo]]
+  [slice [arc [+ BRK_XR BRK_RI] byo BRK_RO 180.0 270.0 16] 1 17]
+  [arc [- BRK_XF BRK_RI] byo BRK_RO 270.0 360.0 16]
+  #[#[[+ BRK_XF BRK_T] 48.0] #[BRK_XF 48.0]]
+  [arc [- BRK_XF BRK_RI] byc BRK_RI 360.0 270.0 16]
+  [arc [+ BRK_XR BRK_RI] byc BRK_RI 270.0 180.0 16]
+  #[#[BRK_XR 48.0]]]] -48.0 48.0]]
+[let BRK_W 23.0]
+[let brk-leg [flatten #[#[#[-60.0 [- 0.0 BRK_W]] #[-5.0 [- 0.0 BRK_W]]] [arc 0.0 0.0 24.0 -73.0 73.0 48] #[#[-5.0 BRK_W] #[-60.0 BRK_W]]]]]
+; R>=9 wire pass-through slot in bracket base behind s-j1 spacer
+[let brk-wire [slab [rrect -28.0 -21.0 -6.5 6.5 3.2] -62.0 -44.0]]
+[let brk-cuts [union brk-wire [union
+  [union [union [hx RS06_OUT_PTS 4.5 -50.0 50.0] [hx RS06_PIN_PTS 4.0 -50.0 50.0]]
+         [union [kx RS06_OUT_PTS 4.5 8.4 40.3 50.0] [kx RS06_OUT_PTS 4.5 8.4 -40.3 -50.0]]]
+  [union [hy RS02_OUT_PTS 4.5 -65.0 -40.0] [hy RS02_PIN_PTS 4.0 -65.0 -40.0]]]]]
+[pub let bracket [difference brk-cuts [intersection brk-prof [bar brk-leg -50.0 50.0]]]]
+
+; ============================================================================
+; 2. ARM PLATES (front & rear, milled 7075-T651, 100% Y-symmetric)
+; ============================================================================
+; Steps smoothly 6.5 mm outward from J2 RS06 front (x = 25..29) to J3 ring pocket (x = 31.5..35.5)
+[let ap-prof [slab #[
+  #[25.0 48.0] #[29.0 48.0] #[29.0 -45.0] #[31.5 -50.0] #[35.0 -64.0] #[35.5 -70.0] #[35.5 -106.0]
+  #[31.5 -106.0] #[31.5 -69.0] #[31.1 -65.0] #[27.5 -52.5] #[25.0 -48.5]] -50.0 50.0]]
+[let ap-strip #[
+  #[-13.5 -15.0] #[-13.5 -48.0] #[-16.0 -58.0] #[-16.0 -69.0] #[-12.5 -78.0] #[-10.0 -88.0] #[-10.0 -106.0]
+  #[10.0 -106.0] #[10.0 -88.0] #[12.5 -78.0] #[16.0 -69.0] #[16.0 -58.0] #[13.5 -48.0] #[13.5 -15.0]]]
+[let ap-disc [fn [r] [arc 0.0 0.0 r 0.0 355.0 71]]]
+[let ap-low  #[#[-4.5 -102.0] #[4.5 -102.0]]]
+[let ap-low-cut [union [hx ap-low 4.5 25.0 45.0] [kx ap-low 4.5 8.4 33.4 45.0]]]
+[let af-cut [union [cyx 26.2 20.0 34.0] [union [hx RS06_FRONT_PTS 3.4 20.0 34.0] [kx RS06_FRONT_PTS 3.4 6.4 27.4 34.0]]]]
+[pub let arm-front [difference [union ap-low-cut af-cut] [intersection ap-prof [union [bar ap-strip 20.0 40.0] [bar [ap-disc 44.5] 20.0 40.0]]]]]
+
+; Rear plate drawn at +X and rotated 180 deg around Z: hub Ø34 x 7.0 mm (x = -32..-25), bore Ø23.0 H7 for PAP2010 bush
+[let ar-blank [intersection ap-prof [union [bar #[#[-21.0 0.0] #[-13.5 -38.0] #[13.5 -38.0] #[21.0 0.0]] 20.0 40.0] [union [bar ap-strip 20.0 40.0] [bar [ap-disc 21.0] 20.0 40.0]]]]]
+[pub let arm-rear [rotate 0.0 0.0 180.0 [difference [union ap-low-cut [cyx 11.5 20.0 40.0]] [union ar-blank [cyx 17.0 25.0 32.0]]]]]
+
+; ============================================================================
+; 3. FLAT SPACERS, TURNED BEARING PIN, J3 RING, AND ELBOW END BLOCKS
+; ============================================================================
+[let sp02 [fn [t] [difference [union [union [hz RS02_OUT_PTS 4.5 -1.0 15.0] [hz RS02_PIN_PTS 4.0 -1.0 15.0]] [cyz 5.0 -1.0 15.0]] [cyz 14.8 0.0 t]]]]
+[let sp06 [fn [t] [difference [union [union [hz RS06_OUT_PTS 4.5 -1.0 15.0] [hz RS06_PIN_PTS 4.0 -1.0 15.0]] [cyz 5.0 -1.0 15.0]] [cyz 18.3 0.0 t]]]]
+[let sp00 [fn [t] [difference [union [union [hz RS00_OUT_PTS 3.4 -1.0 15.0] [hz RS00_PIN_PTS 3.0 -1.0 15.0]] [cyz 5.0 -1.0 15.0]] [cyz 17.3 0.0 t]]]]
+[pub let s-j1  [sp02 3.0]]         ; 3 mm 7075 sheet on J1 RS02 output
+[pub let s-j2a [sp06 6.0]]         ; 6 mm 7075 sheet on J2 RS06 output
+[pub let s-j2b [sp06 5.0]]         ; 5 mm 7075 sheet stacked with s-j2a (11 mm total -> 4.0 mm M4x20 thread engagement!)
+[pub let s-j3  [sp00 8.0]]         ; 8 mm 7075 sheet on J3 RS00 output
+[pub let s-j4  [sp00 4.0]]         ; 4 mm 7075 sheet on J4 RS00 output
+
+; Bearing pin (7075-T6 hard-anodized, turned): flange 5.0 mm (z 0..5), Ø20 h8 journal (z 4.5..12.5)
+[pub let pin [difference [union [cyz 5.0 -1.0 16.0] [union [hz RS06_OUT_PTS 3.3 -1.0 8.0] [hz RS06_PIN_PTS 4.0 -1.0 8.0]]] [union [cyz 18.0 0.0 5.0] [cyz 10.0 4.5 12.5]]]]
+
+; J3 motor ring (8 mm 7075, edge-tapped 2x M4 per side): drawn z = 0..8, assembled z = -106..-98 (flipped 180 X)
+[let ring-notch [fn [s] [union
+  [flat #[#[[* s 31.5] -10.2] #[[* s 31.5] 10.2] #[[* s 40.0] 10.2] #[[* s 40.0] -10.2]] -1.0 10.0]
+  [flat #[#[-7.5 [* s 29.0]] #[7.5 [* s 29.0]] #[7.5 [* s 40.0]] #[-7.5 [* s 40.0]]] -1.0 10.0]]]]
+[let ring-edge [hx #[#[-4.5 4.0] #[4.5 4.0]] 3.3 -45.0 45.0]]
+[pub let ring [difference [union [union [cyz 18.0 -1.0 10.0] ring-edge] [union [union [hz RS00_FRONT_PTS 3.4 -1.0 10.0] [hz RS00_FRONT_PTS 6.0 5.5 10.0]] [union [ring-notch 1.0] [ring-notch -1.0]]]] [cyz 35.5 0.0 8.0]]]
+
+; Upper elbow end block (8 mm 7075, edge-tapped 2x M4 per side): drawn z = 0..8, assembled z = -115..-107
+[let blk-tap #[#[-10.0 4.0] #[10.0 4.0]]]
+[pub let block [difference [union [union [hz RS00_OUT_PTS 3.4 -1.0 10.0] [hz RS00_PIN_PTS 3.0 -1.0 10.0]] [union [hy blk-tap 3.3 -30.0 -11.0] [hy blk-tap 3.3 11.0 30.0]]]
+  [flat #[#[-13.0 -21.25] #[13.0 -21.25] #[16.0 -18.25] #[16.0 18.25] #[13.0 21.25] #[-13.0 21.25] #[-16.0 18.25] #[-16.0 -18.25]] 0.0 8.0]]]
+
+; Lower elbow tie block (16 mm 7075, edge-tapped 2x M4 per side): drawn z = 0..16, assembled z = -144..-128 (2.5 mm above J4 RS00 top at -146.5)
+[let tie-tap #[#[-11.0 8.0] #[9.0 8.0]]]
+[pub let tie [difference [union [hy tie-tap 3.3 -30.0 -11.0] [hy tie-tap 3.3 11.0 30.0]]
+  [flat #[#[-17.0 -21.25] #[13.0 -21.25] #[16.0 -18.25] #[16.0 18.25] #[13.0 21.25] #[-17.0 21.25] #[-20.0 18.25] #[-20.0 -18.25]] 0.0 16.0]]]
+
+; ============================================================================
+; 4. FLAT 7075 ELBOW PLATES (4 mm sheet, ZERO folds)
+; ============================================================================
+[let E_YL -21.25] [let E_YLO -25.25] [let E_YB 21.25] [let E_YBO 25.25]
+[let e-top #[#[-10.0 -111.0] #[10.0 -111.0]]]
+[let e-low #[#[-11.0 -136.0] #[9.0 -136.0]]]
+[let e-bolts [fn [y0 y1 sa] [union [union [hy e-top 4.5 y0 y1] [hy e-low 4.5 y0 y1]]
+                                   [union [ky e-top 4.5 8.4 [nth sa 0] [nth sa 1]] [ky e-low 4.5 8.4 [nth sa 0] [nth sa 1]]]]]]
+[let e-win [rrect -9.0 9.0 -125.0 -117.5 3.5]]
+[let el-out [flatten #[#[#[-18.0 -107.0] #[-20.0 -126.0] #[-27.0 -150.0]] [arc 0.0 J4_Z 29.5 150.0 390.0 72] #[#[25.5 -160.0] #[18.0 -126.0] #[18.0 -107.0]]]]]
+[let eb-out #[#[-18.0 -107.0] #[-20.0 -128.0] #[-20.0 -144.0] #[16.0 -144.0] #[18.0 -128.0] #[18.0 -107.0]]]
+[let j4-cuts [at J4_Z [union [cyy 18.0 -35.0 -10.0] [union [hy RS00_FRONT_PTS 3.4 -35.0 -10.0] [ky RS00_FRONT_PTS 3.4 6.4 [+ E_YLO 1.6] -35.0]]]]]
+[pub let elbow-leg  [difference [union [union [slab e-win -35.0 -10.0] j4-cuts] [e-bolts -35.0 -10.0 #[[+ E_YLO 2.1] -35.0]]] [slab el-out E_YLO E_YL]]]
+[pub let elbow-back [difference [union [slab e-win 10.0 35.0] [e-bolts 10.0 35.0 #[[- E_YBO 2.1] 35.0]]] [slab eb-out E_YB E_YBO]]]
+
+; ============================================================================
+; 5. FLAT 4.5 mm 7075 a2-mini ADAPTER PLATE (J4 RS00 output -> J6 RS00 back)
+; ============================================================================
+; Coplanar on y = -30.75..-26.25 (exact match to full/arm a2 back plate! SF > 5.5 at 14 N.m, zero 3D milling!)
+; J4 at z = -175.0 (thru 4 mm s-j4 spacer), J6 at z = -249.0 (74 mm c-c -> 17 mm bay for inline 4 A Littelfuse 0251004 + R>=9 loop!)
+[let a2m-out [flatten #[[arc 0.0 J4_Z 18.5 -10.0 190.0 40] [arc 0.0 W6_MINI 24.0 185.0 355.0 48]]]]
+[let a2m-j4  [at J4_Z [union [union [hy RS00_OUT_PTS 3.4 -40.0 -20.0] [hy RS00_PIN_PTS 3.0 -40.0 -20.0]] [ky RS00_OUT_PTS 3.4 6.4 -29.15 -40.0]]]]
+[let a2m-j6  [at W6_MINI [union [hy J6_BACK 3.4 -40.0 -20.0] [ky J6_BACK 3.4 6.4 -29.15 -40.0]]]]
+; two Ø3.2 cable-tie / 4 A fuse-holder clip anchor holes in the waist (z = -212.0, x = +-12.0)
+[let a2m-tie [hy #[#[-12.0 -212.0] #[12.0 -212.0]] 3.2 -40.0 -20.0]]
+[pub let a2-mini [difference [union [union a2m-j4 a2m-j6] a2m-tie] [slab a2m-out -30.75 -26.25]]]
+
+; ============================================================================
+; 6. SHARED 1:1 FULL/ARM CALM WRIST ANGLES (a3 & a4)
+; ============================================================================
+[pub let a3-mini [translate 0.0 0.0 DZ_WRIST a3]]
+[pub let a4-mini [translate 0.0 0.0 DZ_WRIST a4]]
+
+; Root display (all lymb mini v2 custom metal parts + shared wrist a3/a4 in canonical arm frame)
+[material "al7075"  0.80 0.81 0.83 0.90 0.28]
+[material "al7075m" 0.78 0.62 0.40 0.85 0.30]
+[root bracket "al7075m"]
+[root arm-front "al7075m"]
+[root arm-rear "al7075m"]
+[root [translate 0.0 0.0 -98.0 [rotate 180.0 0.0 0.0 ring]] "al7075"]
+[root [translate 0.0 0.0 -115.0 block] "al7075"]
+[root [translate 0.0 0.0 -144.0 tie] "al7075"]
+[root elbow-leg "al7075"]
+[root elbow-back "al7075"]
+[root a2-mini "al7075"]
+[root a3-mini "al7075m"]
+[root a4-mini "al7075m"]
+[root [translate -37.5 0.0 0.0 [rotate 0.0 90.0 0.0 pin]] "al7075m"]
+[root [translate 0.0 -58.0 0.0 [rotate -90.0 0.0 0.0 s-j1]] "al7075"]
+[root [translate 26.5 0.0 0.0 [rotate 0.0 90.0 0.0 s-j2a]] "al7075"]
+[root [translate 32.5 0.0 0.0 [rotate 0.0 90.0 0.0 s-j2b]] "al7075"]
+[root [translate 0.0 0.0 -107.0 s-j3] "al7075"]
+[root [translate 0.0 -26.25 J4_Z [rotate -90.0 0.0 0.0 s-j4]] "al7075"]

@@ -1,0 +1,4 @@
+; Re-export shim for full/arm/cover/top.loon (avoids symbol clash with upper/elbow [shell lid])
+[use full.arm.cover.top [shell lid]]
+[pub let top-shell shell]
+[pub let top-lid lid]

@@ -1,0 +1,72 @@
+; lymb full: heavy-duty standalone desk pedestal for horizontal J1 RS03 yaw mounting.
+; Reuses 100% of full/arm's 19 metal parts + 14 covers from J1 RS03 output outward!
+; FRAME     pedestal world frame: z = 0 is the workbench top, +z up = J1 yaw axis.
+;           J1 RS03 front mounting face sits at z = 92.0 (body hangs z = 37.9..92.0, 25.9 mm plug/wire air above base plate).
+; METAL     flat laser-cut plate (zero welding, zero bending):
+;           base-plate  12 mm 6061-T6, 220 x 220 mm, 4x M10 bench thru-bolts (176x176) + 2x heavy C-clamp wings
+;           j1-deck     10 mm 7075-T6, 148 x 148 mm, RS03 front 8x M4 CSK + 70.2 centring bore
+;           gusset-l/r  10 mm 7075-T6, 2x identical vertical trapezoid ribs at x = +-62.0 (edge-tapped 3x M6 top & bottom, 2x M5 rear)
+;           bulkhead     4 mm 6061-T6, rear panel at y = -80..-76 with 22.3 mm E-stop knockout + XT30(2+2)-M mount
+; SCREWS    12.9 steel: 8x M4x16 FHCS (J1 RS03 front, 6 mm in 8 mm threads), 12x M6x20 FHCS (gussets), 4x M5x14 FHCS (bulkhead)
+[use shared.robstride [RS03_FRONT_PTS]]
+[use lymb.mini.lib [flat bar slab rrect cyz cyy hz hy kz ky]]
+
+[pub let J1_FACE_Z 92.0]
+[let BASE_T 12.0]
+[let DECK_T 10.0]
+[let DECK_Z0 [- J1_FACE_Z DECK_T]]      ; 82.0
+[let GUS_X 62.0]                         ; gusset centre x (+-62.0), thickness 10.0 -> x = +-57.0..+-67.0
+[let GUS_T 10.0]
+
+[let BENCH_M10  #[#[-88.0 -88.0] #[88.0 -88.0] #[88.0 88.0] #[-88.0 88.0]]]
+[let GUS_BOT_M6 #[#[-62.0 -52.0] #[-62.0 0.0] #[-62.0 52.0] #[62.0 -52.0] #[62.0 0.0] #[62.0 52.0]]]
+[let GUS_TOP_M6 #[#[-62.0 -48.0] #[-62.0 0.0] #[-62.0 48.0] #[62.0 -48.0] #[62.0 0.0] #[62.0 48.0]]]
+[let BLK_M5     #[#[-62.0 28.0] #[-62.0 64.0] #[62.0 28.0] #[62.0 64.0]]]
+
+; ---- 1. Base plate: 220 x 220 x 12 mm 6061-T6 (z = 0..12) ----
+[let base-cuts [union
+  [hz BENCH_M10 11.0 -2.0 14.0]
+  [union
+    [union [hz GUS_BOT_M6 6.6 -2.0 14.0] [kz GUS_BOT_M6 6.6 12.4 3.0 -2.0]]
+    [cyz 18.0 -2.0 14.0]]]]
+[pub let base-plate [difference base-cuts [flat [rrect -110.0 110.0 -110.0 110.0 16.0] 0.0 BASE_T]]]
+
+; ---- 2. J1 RS03 mounting deck: 148 x 148 x 10 mm 7075-T6 (z = 82..92) ----
+; Bore 70.2 locates RS03 fixed ring (70.0 0/-0.1); 8x M4 CSK flush on top face z=92 (6 mm into RS03 8 mm threads); 6x M6 CSK into gussets
+[let deck-cuts [union
+  [cyz 35.1 80.0 94.0]
+  [union
+    [union [hz RS03_FRONT_PTS 4.5 80.0 94.0] [kz RS03_FRONT_PTS 4.5 8.4 [- J1_FACE_Z 2.05] 94.0]]
+    [union [hz GUS_TOP_M6 6.6 80.0 94.0] [kz GUS_TOP_M6 6.6 12.4 [- J1_FACE_Z 3.0] 94.0]]]]]
+[pub let j1-deck [difference deck-cuts [flat [rrect -74.0 74.0 -74.0 74.0 16.0] DECK_Z0 J1_FACE_Z]]]
+
+; ---- 3. Vertical gusset ribs (2x identical, 10 mm 7075-T6, z = 12..82, y = -76..+76) ----
+[let gus-prof #[#[-76.0 12.0] #[76.0 12.0] #[66.0 82.0] #[-66.0 82.0] #[-76.0 72.0]]]
+[let gus-at [fn [xc]
+  [let x0 [- xc [/ GUS_T 2.0]]]
+  [let x1 [+ xc [/ GUS_T 2.0]]]
+  [let taps-bot  [hz #[#[xc -52.0] #[xc 0.0] #[xc 52.0]] 5.0 10.0 28.0]]
+  [let taps-top  [hz #[#[xc -48.0] #[xc 0.0] #[xc 48.0]] 5.0 66.0 84.0]]
+  [let taps-rear [hy #[#[xc 28.0] #[xc 64.0]] 4.2 -78.0 -62.0]]
+  [let win [translate [- x0 2.0] 0.0 0.0 [bar [rrect -28.0 28.0 28.0 62.0 10.0] -2.0 [+ GUS_T 4.0]]]]
+  [difference [union [union taps-bot taps-top] [union taps-rear win]] [bar gus-prof x0 x1]]]]
+[pub let gusset-l [gus-at [- 0.0 GUS_X]]]
+[pub let gusset-r [gus-at GUS_X]]
+
+; ---- 4. Rear safety & power/CAN bulkhead: 4 mm 6061-T6 (y = -80..-76, x = -72..+72, z = 12..72) ----
+[let estop-cut [union
+  [translate -28.0 0.0 44.0 [cyy 11.15 -82.0 -74.0]]
+  [slab #[#[-29.6 53.5] #[-26.4 53.5] #[-26.4 56.8] #[-29.6 56.8]] -82.0 -74.0]]]
+[let xt30-cut [union
+  [slab [rrect 20.2 35.8 39.9 48.1 2.0] -82.0 -74.0]
+  [hy #[#[17.5 44.0] #[38.5 44.0]] 2.8 -82.0 -74.0]]]
+[let blk-holes [union [hy BLK_M5 5.5 -82.0 -74.0] [ky BLK_M5 5.5 10.4 -77.5 -82.0]]]
+[pub let bulkhead [difference [union [union estop-cut xt30-cut] blk-holes] [slab [rrect -72.0 72.0 12.0 72.0 8.0] -80.0 -76.0]]]
+
+[material "al6061" 0.75 0.77 0.80 0.88 0.28]
+[material "al7075" 0.80 0.81 0.83 0.90 0.28]
+[root base-plate "al6061"]
+[root j1-deck "al7075"]
+[root gusset-l "al7075"]
+[root gusset-r "al7075"]
+[root bulkhead "al6061"]

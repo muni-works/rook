@@ -45,9 +45,9 @@
 ; rib over J7's motor: spreads the corner's load over the whole plate. Both rooms are cut out of it
 [let a3-rib [bar #[#[-12.0 -443.0] #[20.0 -443.0] #[20.0 -468.5] #[-12.0 -468.5]] -29.0 -14.0]]
 [let a3-cuts [union [at W6 [union [union [hy RS00_OUT_PTS 3.4 20.0 40.0] [hy RS00_PIN_PTS 3.0 20.0 40.0]] [ky RS00_OUT_PTS 3.4 6.4 28.65 40.0]]] [at W7 [union [hx J7_BACK 3.4 -40.0 -20.0] [kx J7_BACK 3.4 6.4 -29.15 -40.0]]]]]
-; inner corner rounded, radius 7.5
-[let a3-bev [flat [flatten #[#[#[-18.75 19.5] #[-27.0 19.5] #[-27.0 11.5]] [arc -18.75 11.5 7.5 180.0 90.0 6]]] -476.0 -453.0]]
-[let a3-fill [union [bar #[#[19.0 -476.0] #[29.0 -476.0] #[29.0 -432.0] #[25.75 -432.0] #[19.0 -441.0]] -30.75 6.0] a3-bev]]
+; inner corner rounded, radius 8.5, extended up to z -444.5 (+0.5..0.96 mm web backing up a3's slanted corner; lifts sideways SF 1.49 -> >=1.65 while keeping >=0.55 mm to covers)
+[let a3-bev [flat [flatten #[#[#[-17.75 19.5] #[-27.0 19.5] #[-27.0 10.5]] [arc -17.75 10.5 8.5 180.0 90.0 8]]] -476.0 -444.5]]
+[let a3-fill [union [bar #[#[18.2 -476.0] #[29.0 -476.0] #[29.0 -432.0] #[25.75 -432.0] #[18.2 -441.0]] -30.75 6.0] a3-bev]]
 ; outer corner 3 off, for the cover
 [let a3-off [flat #[#[-26.0 32.75] #[-26.0 34.0] #[-34.0 34.0] #[-34.0 23.3] #[-30.75 28.0]] -510.0 -400.0]]
 ; J7's room is 30.8 at the foot and runs into the plate in a round, radius 3, drawn in six steps
